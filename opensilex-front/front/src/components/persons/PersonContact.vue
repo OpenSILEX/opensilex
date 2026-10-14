@@ -68,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/OVLIcon.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import { computed, inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import copy from 'copy-to-clipboard'

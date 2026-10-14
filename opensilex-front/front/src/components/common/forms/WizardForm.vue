@@ -119,8 +119,8 @@ import OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import { useI18n } from 'vue-i18n'
 import { NModal, NSteps, NStep, NButton, NSpace } from 'naive-ui'
 import HelpButton from "@/components/common/buttons/HelpButton.vue";
-import OVLButton from "opensilex-vue-library/components/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/OVLIcon.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 
 export type WizardStep = {
   component: any

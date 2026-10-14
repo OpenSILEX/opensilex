@@ -53,8 +53,8 @@ export const FAVORITE_TYPES = [
 ];
 </script>
 <script setup lang="ts">
-import OVLButton from "opensilex-vue-library/components/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/OVLIcon.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import { ref, onMounted, inject } from "vue";
 import { SecurityService } from "opensilex-security/api/security.service";
 import FavoritesHelp from "./FavoritesHelp.vue";

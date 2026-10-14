@@ -80,8 +80,8 @@
 </template>
 
 <script lang="ts">
-import OVLButton from "opensilex-vue-library/components/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/OVLIcon.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import { ref, watchEffect, onMounted, inject, nextTick } from "vue";
 import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";
 import HistogramSettings from "./HistogramSettings.vue";

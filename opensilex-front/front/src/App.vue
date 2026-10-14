@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import OVLButton from "opensilex-vue-library/components/OVLButton.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
 import {ref, computed, onMounted, watch, inject, getCurrentInstance} from 'vue';
 import {useRoute, useRouter} from 'vue-router';
 import {useStore} from 'vuex';

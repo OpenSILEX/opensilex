@@ -13,7 +13,7 @@
 <script setup lang="ts">
 
 import { useI18n } from "vue-i18n";
-import OVLButton from "opensilex-vue-library/components/OVLButton.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
 
 const { t } = useI18n();
 

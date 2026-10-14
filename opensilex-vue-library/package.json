@@ -1,0 +1,30 @@
+{
+    "name": "opensilex-vue-library",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Librairie interne de composants Vue d'OpenSILEX (consommée en sources par opensilex-front)",
+    "scripts": {
+        "build": "vite build",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
+    },
+    "peerDependencies": {
+        "@fortawesome/fontawesome-svg-core": "^6.7.2",
+        "@fortawesome/vue-fontawesome": "^3.0.8",
+        "vue": "3.5.21"
+    },
+    "devDependencies": {
+        "@fortawesome/fontawesome-svg-core": "^6.7.2",
+        "@fortawesome/free-solid-svg-icons": "^6.7.2",
+        "@fortawesome/vue-fontawesome": "^3.0.8",
+        "@storybook/vue3-vite": "^10.6.1",
+        "@vitejs/plugin-vue": "^6.0.8",
+        "bootstrap": "^5.3.6",
+        "bootstrap-icons": "^1.13.1",
+        "storybook": "^10.6.1",
+        "typescript": "^5.8.3",
+        "vite": "^8.2.2",
+        "vue": "3.5.21"
+    }
+}

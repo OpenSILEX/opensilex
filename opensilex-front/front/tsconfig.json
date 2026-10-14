@@ -20,8 +20,7 @@
             "@/*": [  "src/*" ],
             "opensilex-security/*": ["../../opensilex-security/front/src/*"],
             "opensilex-core/*": ["../../opensilex-core/front/src/*"],
-            "opensilex-vue-library": ["src/opensilex-vue-library"],
-            "opensilex-vue-library/*": ["src/opensilex-vue-library/*"]
+            "opensilex-vue-library/*": ["../../opensilex-vue-library/src/*"]
         },
         "lib": [
             "esnext",

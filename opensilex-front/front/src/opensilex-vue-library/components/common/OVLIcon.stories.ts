@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import OVLIcon from "../components/OVLIcon.vue";
+import OVLIcon from "./OVLIcon.vue";
 
 const meta = {
   title: "Library/OVLIcon",

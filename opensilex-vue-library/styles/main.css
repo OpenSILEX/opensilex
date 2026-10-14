@@ -1,13 +1,8 @@
+
+
 /*********************************
 * GLOBAL STYLE
 *********************************/
-
-@property --couleur-test {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: red;
-}
-
 .bg-phis-green {
     background-color: var(--main-color-theme)
 }

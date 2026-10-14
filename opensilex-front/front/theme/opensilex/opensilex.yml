@@ -1,5 +1,4 @@
 stylesheets:
-    - variables.css
     - _mixins.scss
     - _settings.scss
     - _cards.scss
@@ -7,7 +6,6 @@ stylesheets:
     - _tables.scss
     - _badges.scss
     - _navigation.scss
-    - _buttons.scss
     - _modal.scss
     - _forms.scss
     - _carousel.scss
@@ -17,7 +15,6 @@ stylesheets:
     - _range-slider.scss
     - _layout.scss
     - _main.scss
-    - main.css
     - auth.css
     - fix.css
     - hamburgers.css

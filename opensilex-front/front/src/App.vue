@@ -231,7 +231,7 @@ defineExpose({
 
 <style lang="scss">
 @use "./styles/common.scss" as *;
-@import "./../theme/opensilex/main.css";
+@import "../../../opensilex-vue-library/styles/main.css";
 
 .toast-container {
   z-index: 9999 !important;

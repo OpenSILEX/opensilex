@@ -18,8 +18,8 @@ const meta = {
     disabled: { control: "boolean" },
   },
   args: {
-    onClick: fn(),
-  },
+    onclick: () => alert("button clicked")
+},
 } satisfies Meta<typeof OVLButton>;
 
 export default meta;

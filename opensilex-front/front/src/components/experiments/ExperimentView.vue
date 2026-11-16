@@ -14,6 +14,7 @@
     <PageActions
         :tabs="true"
         :returnButton="true"
+        returnTo="/experiments"
     >
       <template v-slot>
         <router-link
@@ -99,11 +100,14 @@ import {useRoute} from 'vue-router';
 import {useStore} from 'vuex';
 import OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin';
 import HttpResponse, {OpenSilexResponse} from 'opensilex-core/HttpResponse';
-import {ExperimentsService, ScientificObjectsService} from 'opensilex-core';
+import {ExperimentsService, FactorsService, ScientificObjectsService} from 'opensilex-core';
 import type {ExperimentGetDTO} from 'opensilex-core';
 import PageContent from "@/components/layout/PageContent.vue";
 import PageActions from "@/components/layout/PageActions.vue";
 import PageHeader from "@/components/layout/PageHeader.vue";
+import ExperimentFactors from "@/components/experiments/views/ExperimentFactors.vue";
+import ExperimentScientificObjects from "@/components/experiments/views/ExperimentScientificObjects.vue";
+import ExperimentData from "@/components/experiments/views/ExperimentData.vue";
 
 const route = useRoute();
 const store = useStore();
@@ -111,6 +115,7 @@ const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!;
 
 const service = opensilex.getService<ExperimentsService>('opensilex.ExperimentsService');
 const scientificObjectsService = opensilex.getService<ScientificObjectsService>('opensilex.ScientificObjectsService');
+const factorsService = opensilex.getService<FactorsService>('opensilex.FactorsService');
 
 const uri = ref<string | null>(null);
 const name = ref('');
@@ -151,8 +156,9 @@ function isExperimentTab(tab: ExperimentTab): boolean {
  */
 const currentTabProps = computed(() => {
   switch (Object.values(ExperimentTab).find(isExperimentTab)) {
-    case ExperimentTab.DETAILS:
     case ExperimentTab.FACTORS:
+      return {uri: uri.value, onFactorsUpdated: loadFactorsCount};
+    case ExperimentTab.DETAILS:
     case ExperimentTab.SCIENTIFIC_OBJECTS:
     case ExperimentTab.DATA:
     case ExperimentTab.MAP:
@@ -207,8 +213,22 @@ onMounted(() => {
         .catch((error) => {
           opensilex.errorHandler(error);
         });
+
+    loadFactorsCount();
   }
 });
+
+function loadFactorsCount() {
+  factorsService
+      .countFactors(uri.value)
+      .then((http: HttpResponse<OpenSilexResponse<number>>) => {
+        factors.value = http.response.result;
+        factorsCountIsLoading.value = false;
+      })
+      .catch((error) => {
+        opensilex.errorHandler(error);
+      });
+}
 
 
 </script>

@@ -9,7 +9,7 @@
   >
     <template #header>
       <div class="modal-title">
-        <opensilex-Icon icon="fa#vials" />
+        <OVLIcon icon="fa#vials" />
         {{ t('component.variable.modal-title') }}
       </div>
     </template>
@@ -48,6 +48,7 @@
 import { ref, nextTick} from 'vue'
 import { NModal, NButton, NSpace } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 
 const { t } = useI18n()
 

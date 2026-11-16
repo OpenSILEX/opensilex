@@ -109,7 +109,6 @@ import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeprecatedButton from "@/components/common/buttons/DeprecatedButton.vue";
-import Button from "@/components/common/buttons/Button.vue";
 
 const props = defineProps({
   uri: [String, Array] as unknown as () => string | string[] | undefined,

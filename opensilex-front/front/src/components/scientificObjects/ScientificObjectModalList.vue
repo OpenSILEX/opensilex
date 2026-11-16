@@ -9,7 +9,7 @@
   >
     <template #header>
       <div class="modal-title">
-        <Icon icon="bi#bi-bullseye" />
+        <OVLIcon icon="bi#bi-bullseye" />
         {{ t('component.scientificObjects.modal-title') }}
       </div>
     </template>
@@ -185,7 +185,7 @@ import DateForm from "@/components/common/forms/DateForm.vue";
 import FactorLevelSelector from "@/components/experiments/factors/FactorLevelSelector.vue";
 import GermplasmSelector from "@/components/germplasm/GermplasmSelector.vue";
 import ScientificObjectTypeSelector from "@/components/scientificObjects/ScientificObjectTypeSelector.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 
 type ScientificObjectFilter = {
   name: string

@@ -3,7 +3,7 @@
       <div class="card">
         <div v-if="showTitle" class="card-header">
           <h3 class="mr-3">
-            <Icon class="search-icon" icon="ik#ik-search"/>
+            <OVLIcon class="search-icon" icon="ik#ik-search"/>
             {{ $t(label) }}
           </h3>
         </div>
@@ -57,23 +57,23 @@
         <div class="row">
           <div class="col-md-12 text-right">
             <slot name="clear">
-              <Button
-                label="component.common.search.clear-button"
+              <OVLButton
+                :label="$t('component.common.search.clear-button')"
                 icon="ik#ik-x"
                 @click="emit('clear', $event)"
                 variant="light"
                 class="mr-3"
                 :small="false"
-              ></Button>
+              ></OVLButton>
             </slot>
             <slot name="search">
-              <Button
-                :label="searchButtonLabel"
+              <OVLButton
+                :label="$t(searchButtonLabel)"
                 @click="validateAndSearch($event)"
                 icon="ik#ik-search"
                 class="greenThemeColor createButton"
                 :small="false"
-              ></Button>
+              ></OVLButton>
             </slot>
           </div>
         </div>
@@ -84,8 +84,8 @@
 <script setup lang="ts">
 
 import {ref} from "vue";
-import Button from "@/components/common/buttons/Button.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 
 const props = withDefaults(defineProps<{
   label: string;

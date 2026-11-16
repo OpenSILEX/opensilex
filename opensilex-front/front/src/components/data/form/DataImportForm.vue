@@ -3,7 +3,7 @@
     <template #header>
       <i>
         <h4>
-          <Icon icon="bi#bi-bar-chart" />
+          <OVLIcon icon="bi#bi-bar-chart" />
           {{ t("component.data.dataImportForm.create") }}
         </h4>
       </i>
@@ -136,7 +136,7 @@ import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {DataService} from "opensilex-core/api/data.service";
 import {OntologyService} from "opensilex-core/api/ontology.service";
 import Modal from "@/components/common/views/Modal.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import FormField from "@/components/common/forms/FormField.vue";
 import {NSwitch, NUpload, NUploadDragger} from "naive-ui";
 import type {UploadFileInfo} from "naive-ui";

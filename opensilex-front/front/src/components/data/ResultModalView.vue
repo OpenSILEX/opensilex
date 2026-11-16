@@ -3,7 +3,7 @@
     <div class="d-flex align-items-start justify-content-between mb-3">
       <i>
         <h4>
-          <Icon icon="fa#list"/>
+          <OVLIcon icon="fa#list"/>
           {{ t("component.data.resultModal.title") }}
         </h4>
       </i>
@@ -58,7 +58,7 @@
 
 import ProvenanceDetails from "@/components/data/ProvenanceDetails.vue";
 import BatchDetails from "@/components/data/BatchDetails.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import {useI18n} from "vue-i18n";
 import {ref, useTemplateRef} from "vue";
 import Modal from "@/components/common/views/Modal.vue";

@@ -3,7 +3,7 @@
     <template #header>
       <i>
         <h4>
-          <Icon icon="fa#list" />
+          <OVLIcon icon="fa#list" />
           {{ t("component.data.export.title") }}
         </h4>
       </i>
@@ -50,7 +50,7 @@ import type {DataSearchDTO} from "opensilex-core/model/dataSearchDTO";
 import type OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import FormField from "@/components/common/forms/FormField.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import Modal from "@/components/common/views/Modal.vue";
 import FormFooter from "@/components/common/forms/FormFooter.vue";
 

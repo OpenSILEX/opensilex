@@ -36,7 +36,6 @@ import { ref, watch, onMounted, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";
 import FormInputLabelHelper from "@/components/common/forms/FormInputLabelHelper.vue";
-import Icon from "@/components/common/views/Icon.vue";
 
 // Props
 const {

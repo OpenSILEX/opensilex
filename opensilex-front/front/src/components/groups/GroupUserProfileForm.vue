@@ -25,7 +25,7 @@ import type { DataTableColumns, PaginationProps, SelectOption } from 'naive-ui'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type { SecurityService, ProfileGetDTO, GroupUserProfileDTO } from 'opensilex-security/index'
 import AccountSelector from '@/components/account/AccountSelector.vue'
-import Icon from '@/components/common/views/Icon.vue'
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 
 /** Account picked in the AccountSelector */
 interface SelectedAccount {
@@ -66,7 +66,7 @@ const selectedFields = computed<DataTableColumns<GroupUserProfileDTO>>(() => [
       h(
         NButton,
         { quaternary: true, type: 'error', size: 'tiny', onClick: () => unselectUserProfile(row) },
-        { icon: () => h(Icon, { icon: 'fa#trash-alt' }) }
+        { icon: () => h(OVLIcon, { icon: 'fa#trash-alt' }) }
       )
   },
   {

@@ -118,7 +118,7 @@
           <OVLButton
             :disabled="!images_rdf_types.includes(data.item.rdf_type)"
             @click="showImage(data.item)"
-            label="component.datafile.list.displayImage"
+            :label="t('component.datafile.list.displayImage')"
             :small="true"
             icon="fa#image"
             variant="outline-info"
@@ -131,7 +131,7 @@
           />
           <OVLButton
             @click="deleteDatafile(data.item.uri)"
-            label="component.common.delete"
+            :label="t('component.common.delete')"
             :small="true"
           />
         </n-button-group>

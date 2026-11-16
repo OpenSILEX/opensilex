@@ -165,7 +165,7 @@
               v-if="!data.item.source"
               component="opensilex-DocumentDetails"
               @click="() => loadFile(data.item.uri, data.item.title, data.item.format)"
-              label="component.document.download"
+              :label="t('component.document.download')"
               :small="true"
               icon="bi-download"
               variant="outline-info"
@@ -173,7 +173,7 @@
             <OVLButton
               v-if="data.item.source"
               @click="() => browseSource(data.item.source)"
-              label="component.document.browseSource"
+              :label="t('component.document.browseSource')"
               :small="true"
               icon="bi-link-45deg"
               variant="outline-info"

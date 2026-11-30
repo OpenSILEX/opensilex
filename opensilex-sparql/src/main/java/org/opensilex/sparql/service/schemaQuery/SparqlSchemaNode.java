@@ -29,6 +29,8 @@ import org.opensilex.sparql.service.SPARQLService;
 import org.opensilex.sparql.service.SPARQLStatement;
 import org.opensilex.sparql.utils.Ontology;
 import org.opensilex.utils.ClassUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -41,6 +43,8 @@ import static org.opensilex.sparql.service.SPARQLQueryHelper.makeVar;
  * @author mhart
  */
 public class SparqlSchemaNode<T extends SPARQLResourceModel> extends SparqlSchemaSimpleNode<T>{
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(SparqlSchemaNode.class);
 
     //Final attributes
     private final boolean isListField;
@@ -187,7 +191,15 @@ public class SparqlSchemaNode<T extends SPARQLResourceModel> extends SparqlSchem
 
                 if(!CollectionUtils.isEmpty(uriValues)){
                     uriValues.forEach(uri -> {
-                        modelsToSet.add(modelsAndRelations.modelsPerUriOfCorrectField.get(uri));
+                        SPARQLResourceModel childModel = modelsAndRelations.modelsPerUriOfCorrectField.get(uri);
+                        // The child can be missing, e.g. if it is stored in another graph than the one searched.
+                        // Skip it rather than adding null to the list
+                        if (childModel == null) {
+                            LOGGER.warn("{} {} : could not load {} from field {}, it was ignored. It may not exist, or not be in the graph {}",
+                                    nodeModel.getClass().getSimpleName(), nodeModel.getUri(), uri, childNode.getFieldName(), childNode.graph);
+                            return;
+                        }
+                        modelsToSet.add(childModel);
                     });
                 }
             }

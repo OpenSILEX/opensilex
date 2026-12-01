@@ -207,8 +207,7 @@ async function searchDocuments() {
 }
 
 // Appelé quand VariableDetails émet onUpdate
-function updateVariable(updated: VariableDetailsDTO) {
-  uri.value = updated.uri as string;
+function updateVariable() {
   loadVariable(uri.value, undefined);
   // rafraîchir badges
   annotationsCountIsLoading.value = true;

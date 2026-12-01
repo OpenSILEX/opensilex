@@ -94,7 +94,7 @@
       <EntitySelector
         v-model:selected="filter.entity"
         @handlingEnterKey="applyFilters"
-        :placeholder="$t('component.variable.entity.entity-placeholder')"
+        :placeholder="t('component.variable.entity.entity-placeholder')"
       />
     </n-form-item>
 
@@ -104,7 +104,7 @@
         v-model:selected="filter.characteristic"
         :sharedResourceInstance="filter.sharedResourceInstance"
         @handlingEnterKey="applyFilters"
-        :placeholder="$t('component.variable.characteristic.characteristic-placeholder')"
+        :placeholder="t('component.variable.characteristic.characteristic-placeholder')"
       />
     </n-form-item>
 
@@ -147,7 +147,7 @@
           <InterestEntitySelector
             v-model:selected="filter.entityOfInterest"
             @handlingEnterKey="applyFilters"
-            :placeholder="$t('component.variable.entityOfInterest.entityOfInterest-placeholder')"
+            :placeholder="t('component.variable.entityOfInterest.entityOfInterest-placeholder')"
           />
         </n-form-item>
 
@@ -155,7 +155,7 @@
           <MethodSelector
             v-model:selected="filter.method"
             @handlingEnterKey="applyFilters"
-            :placeholder="$t('component.variable.method.method-placeholder')"
+            :placeholder="t('component.variable.method.method-placeholder')"
           />
         </n-form-item>
 
@@ -163,7 +163,7 @@
           <UnitSelector
             v-model:selected="filter.unit"
             @handlingEnterKey="applyFilters"
-            :placeholder="$t('component.variable.unit.unit-placeholder')"
+            :placeholder="t('component.variable.unit.unit-placeholder')"
           />
         </n-form-item>
 
@@ -171,7 +171,7 @@
           <VariableDataTypeSelector
             v-model:selected="filter.dataType"
             @handlingEnterKey="applyFilters"
-            :placeholder="$t('component.variable.dataType.datatype-placeholder')"
+            :placeholder="t('component.variable.dataType.datatype-placeholder')"
           />
         </n-form-item>
 
@@ -179,7 +179,7 @@
           <VariableTimeIntervalSelector
             v-model:selected="filter.timeInterval"
             @handlingEnterKey="applyFilters"
-            :placeholder="$t('component.variable.timeInterval.time-interval-placeholder')"
+            :placeholder="t('component.variable.timeInterval.time-interval-placeholder')"
            timeinterval=""/>
         </n-form-item>
 
@@ -187,7 +187,7 @@
           <SpeciesSelector
             v-model:selected="filter.species"
             :multiple="true"
-            :placeholder="$t('component.variable.species.select-multiple-placeholder')"
+            :placeholder="t('component.variable.species.select-multiple-placeholder')"
           />
         </n-form-item>
       </n-collapse-item>
@@ -219,7 +219,7 @@
     :required="true"
     :multiple="true"
     @onValidate="editGroupVariable"
-    @onValidateEmpty="$opensilex?.showWarningToast($t('component.group.no-group-selected'))"
+    @onValidateEmpty="$opensilex?.showWarningToast(t('component.group.no-group-selected'))"
   />
 
   <GroupVariablesForm
@@ -263,6 +263,7 @@ import InterestEntitySelector from "@/components/variables/form/InterestEntitySe
 import CharacteristicSelector from "@/components/variables/form/CharacteristicSelector.vue";
 import GroupVariablesSelector from "@/components/groupVariable/GroupVariablesSelector.vue";
 import CheckboxForm from "@/components/common/forms/CheckboxForm.vue";
+import FormFooter from "@/components/common/forms/FormFooter.vue";
 import UnitSelector from "@/components/variables/form/UnitSelector.vue";
 import VariableDataTypeSelector from "@/components/variables/form/VariableDataTypeSelector.vue";
 
@@ -781,14 +782,24 @@ async function importVariablesOnLocal() {
     confirmMessage.push(h('p', t('component.sharedResourceInstances.variable-warning-already-imported')))
   }
   const confirm = await new Promise<boolean>(resolve => {
-    dialog.info({
+    const dialogInstance = dialog.info({
       content: () => h('div', confirmMessage),
-      negativeText: t('component.common.cancel'),
-      positiveText: t('component.sharedResourceInstances.import'),
-      onPositiveClick: () => resolve(true),
-      onNegativeClick: () => resolve(false),
       onClose: () => resolve(false),
-      onMaskClick: () => resolve(false)
+      onMaskClick: () => resolve(false),
+      showIcon: false,
+      closable: false,
+      action: () =>
+        h(FormFooter, {
+          submitLabel: 'component.sharedResourceInstances.import',
+          onCancel: () => {
+            resolve(false)
+            dialogInstance.destroy()
+          },
+          onSubmit: () => {
+            resolve(true)
+            dialogInstance.destroy()
+          }
+        })
     })
   })
 

@@ -41,8 +41,8 @@
                 path="entity"
                 ref="entitySelector"
                 label="component.variable.entity.entity"
-                :placeholder="$t('component.variable.entity.entity-placeholder')"
-                :helpMessage="$t('component.variable.entity.entity-help')"
+                :placeholder="t('component.variable.entity.entity-placeholder')"
+                :helpMessage="t('component.variable.entity.entity-help')"
                 v-model:selected="modalFormLogic.form.value.entity"
                 :multiple="false"
                 :required="true"
@@ -63,10 +63,10 @@
               <InterestEntitySelector
                 ref="interestEntitySelector"
                 label="component.variable.entityOfInterest.entityOfInterest"
-                :placeholder="$t('component.variable.entityOfInterest.entityOfInterest-placeholder')"
+                :placeholder="t('component.variable.entityOfInterest.entityOfInterest-placeholder')"
                 v-model:selected="modalFormLogic.form.value.entity_of_interest"
                 :actionHandler="modalFormLogic.isEditMode.value ? undefined : showInterestEntityCreateForm"
-                :helpMessage="$t('component.variable.entityOfInterest.interestEntity-help')"
+                :helpMessage="t('component.variable.entityOfInterest.interestEntity-help')"
               />
             <AgroportalEntityOfInterestForm
               ref="interestEntityForm"
@@ -82,13 +82,13 @@
                 path="characteristic"
                 ref="characteristicSelector"
                 label="component.variable.characteristic.characteristic"
-                :placeholder="$t('component.variable.characteristic.characteristic-placeholder')"
+                :placeholder="t('component.variable.characteristic.characteristic-placeholder')"
                 v-model:selected="modalFormLogic.form.value.characteristic"
                 :multiple="false"
                 :required="true"
                 @selectionChange="updateCharacteristic"
                 :actionHandler="modalFormLogic.isEditMode.value ? undefined : showCharacteristicCreateForm"
-                :helpMessage="$t('component.variable.characteristic.characteristic-help')"
+                :helpMessage="t('component.variable.characteristic.characteristic-help')"
               />
             <AgroportalCharacteristicForm
               ref="characteristicForm"
@@ -103,7 +103,7 @@
               <SpeciesSelector
                 v-if="!isGermplasmMenuExcluded"
                 label="component.variable.species.species"
-                :placeholder="$t('component.variable.species.select-multiple-placeholder')"
+                :placeholder="t('component.variable.species.select-multiple-placeholder')"
                 :multiple="true"
                 :checkable="true"
                 v-model:selected="modalFormLogic.form.value.species"
@@ -116,11 +116,11 @@
                 path="method"
                 ref="methodSelector"
                 label="component.variable.method.method"
-                :placeholder="$t('component.variable.method.method-placeholder')"
+                :placeholder="t('component.variable.method.method-placeholder')"
                 :multiple="false"
                 :required="true"
                 v-model:selected="modalFormLogic.form.value.method"
-                :helpMessage="$t('component.variable.method.method-help')"
+                :helpMessage="t('component.variable.method.method-help')"
                 :actionHandler="modalFormLogic.isEditMode.value ? undefined : showMethodCreateForm"
                 @selectionChange="updateMethod"
               />
@@ -164,12 +164,12 @@
                 path="unit"
                 ref="unitSelector"
                 label="component.variable.unit.unit"
-                :placeholder="$t('component.variable.unit.unit-placeholder')"
+                :placeholder="t('component.variable.unit.unit-placeholder')"
                 :multiple="false"
                 :required="true"
                 v-model:selected="modalFormLogic.form.value.unit"
                 @selectionChange="updateUnit"
-                :helpMessage="$t('component.variable.unit.unit-help')"
+                :helpMessage="t('component.variable.unit.unit-help')"
                 :actionHandler="modalFormLogic.isEditMode.value ? undefined : showUnitCreateForm"
               />
             <AgroportalUnitForm
@@ -213,9 +213,9 @@
                 path="datatype"
                 v-model:selected="modalFormLogic.form.value.datatype"
                 :label="'component.variable.dataType.data-type'"
-                :placeholder="$t('component.variable.dataType.datatype-placeholder')"
+                :placeholder="t('component.variable.dataType.datatype-placeholder')"
                 :required="true"
-                :helpMessage="$t('component.variable.dataType.datatype-help')"
+                :helpMessage="t('component.variable.dataType.datatype-help')"
                 :itemLoadingMethod="loadDataType"
                 :conversionMethod="objectToSelectNode"
                 :options="datatypesNodes"
@@ -227,7 +227,7 @@
               <VariableTimeIntervalSelector
                 label="component.variable.timeInterval.time-interval"
                 v-model:selected="modalFormLogic.form.value.time_interval"
-                :placeholder="$t('component.variable.timeInterval.time-interval-placeholder')"
+                :placeholder="t('component.variable.timeInterval.time-interval-placeholder')"
               />
           </div>
 
@@ -238,8 +238,8 @@
                 v-model:selected="modalFormLogic.form.value.sampling_interval"
                 :multiple="false"
                 :options="sampleList"
-                :placeholder="$t('component.variable.samplingInterval.sampling-interval-placeholder')"
-                :helpMessage="$t('component.variable.samplingInterval.sampling-interval-help')"
+                :placeholder="t('component.variable.samplingInterval.sampling-interval-placeholder')"
+                :helpMessage="t('component.variable.samplingInterval.sampling-interval-help')"
               />
           </div>
 

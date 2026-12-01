@@ -104,6 +104,7 @@ import PageContent from "@/components/layout/PageContent.vue";
 import VariableDetails from "@/components/variables/VariableDetails.vue";
 import DocumentTabList from "@/components/documents/DocumentTabList.vue";
 import AnnotationList from "@/components/annotations/list/AnnotationList.vue";
+import VariableVisualizationTab from "@/components/variables/views/VariableVisualizationTab.vue";
 
 const { t } = useI18n();
 const store = useStore();

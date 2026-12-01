@@ -29,13 +29,13 @@
             </template>
 
             <template #suffix>
-              <n-space :wrap="false" :size="[0, 0]">
-                <opensilex-EditButton
+              <n-button-group size="small" class="btn-group btn-group-sm">
+                <EditButton
                   :label="t('component.common.list.buttons.update')"
                   :small="true"
                   @click="(e) => { e?.stopPropagation?.(); showEditForm(entity); }"
                 />
-              </n-space>
+              </n-button-group>
             </template>
           </n-list-item>
         </n-list>
@@ -54,22 +54,22 @@
 
     <!-- Détails de l'entité sélectionnée -->
     <div v-if="selected" class="entityDetails">
-      <opensilex-VariableStructureDetails :selected="selected" />
+      <VariableStructureDetails :selected="selected" />
 
       <div>
-        <opensilex-Card
+        <Card
           label="component.skos.ontologies-references-label"
           icon="fa#globe-americas"
           :no-footer="true"
         >
           <template #body>
-            <opensilex-ExternalReferencesDetails :skosReferences="selected" />
+            <ExternalReferencesDetails :skosReferences="selected" />
           </template>
-        </opensilex-Card>
+        </Card>
       </div>
 
       <!-- Formulaire édition entité -->
-      <opensilex-AgroportalEntityForm
+      <AgroportalEntityForm
         v-if="showForm"
         ref="entityFormRef"
         :createTitle="'component.variable.entity.add-entity'"
@@ -90,7 +90,12 @@ import { VariablesService, NamedResourceDTO } from 'opensilex-core/index'
 import HttpResponse, { OpenSilexResponse } from '../../../lib/HttpResponse'
 import OpenSilexVuePlugin from "../../../models/OpenSilexVuePlugin"
 import { useRoute } from 'vue-router'
-import { NInput, NList, NListItem, NSpace } from 'naive-ui'
+import {NButtonGroup, NInput, NList, NListItem, NSpace} from 'naive-ui'
+import EditButton from "@/components/common/buttons/EditButton.vue";
+import AgroportalEntityForm from "@/components/variables/agroportal/AgroportalEntityForm.vue";
+import ExternalReferencesDetails from "@/components/common/external-references/ExternalReferencesDetails.vue";
+import VariableStructureDetails from "@/components/variables/views/VariableStructureDetails.vue";
+import Card from "@/components/common/views/Card.vue";
 
 const { t } = useI18n()
 const opensilex = inject<OpenSilexVuePlugin>("$opensilex")!

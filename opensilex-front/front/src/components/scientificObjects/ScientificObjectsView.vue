@@ -27,6 +27,14 @@
         ref="importForm"
         @csvImported="soList.refresh()"
       ></ScientificObjectCSVImporter>
+
+      <Button
+          @click="soList?.exportCSV(true)"
+          class="createButton greenThemeColor"
+          icon="bi-download"
+          :disabled="soList?.total === 0"
+          label="component.menu.experimentalDesign.btn-exportAll"
+      ></Button>
     </PageActions>
 
 
@@ -36,7 +44,7 @@
       <n-layout has-sider class="so-layout">
         <SearchFiltersSidebar
           :activeFiltersCount="activeFiltersCount"
-          :filtersCollapsed="searchFiltersToggle"
+          v-model:filtersCollapsed="searchFiltersToggle"
           @refresh="soList.refresh()"
           @reset="reset"
         >
@@ -218,6 +226,7 @@ import {
 } from "naive-ui";
 import GermplasmSelector from "@/components/germplasm/GermplasmSelector.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
+import Button from "@/components/common/buttons/Button.vue";
 
 //#region Constant values
 const $store = useStore();
@@ -237,7 +246,7 @@ const filter = ref<ScientificObjectFilter>({
   criteriaDto: {criteria_list:[]}
 });
 const resetExperimentSelectorKey = ref(0);
-const searchFiltersToggle = ref(false);
+const searchFiltersToggle = ref(true);
 const loadAdvancedSearchFilters = ref(false);
 const expandedNCollapseNames = ref<string[]>([])
 //#endregion

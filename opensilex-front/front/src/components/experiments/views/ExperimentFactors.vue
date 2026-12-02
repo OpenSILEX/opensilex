@@ -69,7 +69,7 @@
 
 <script setup lang="ts">
 
-import {computed, inject, onMounted, ref, useTemplateRef} from "vue";
+import {computed, inject, ref, useTemplateRef} from "vue";
 import {FactorsService, FactorDetailsGetDTO, FactorUpdateDTO} from "opensilex-core/index";
 import PageActions from "@/components/layout/PageActions.vue";
 import HelpButton from "@/components/common/buttons/HelpButton.vue";
@@ -104,7 +104,7 @@ const factorList = useTemplateRef<InstanceType<typeof FactorList>>('factorList')
 const skosReferences = useTemplateRef<InstanceType<typeof ExternalReferencesModalForm>>('skosReferences')
 const helpModal = useTemplateRef<InstanceType<typeof Modal>>('helpModal')
 
-const uri = ref<string>()
+const uri = ref<string>(decodeURIComponent(route.params.uri as string))
 const selectedFactor = ref<any>({
   uri: null,
   name: null,
@@ -125,12 +125,6 @@ const user = computed(() => {
 const credentials = computed(() => {
   return store.state.credentials;
 })
-//#endregion
-//#region Hooks
-onMounted(() => {
-  uri.value = decodeURIComponent(route.params.uri as string);
-})
-
 //#endregion
 function initForm(form) {
   form.experiment = uri.value
@@ -251,25 +245,13 @@ function hide() {
   margin-bottom: 10px;
 }
 
-.helpButton {
-  margin-left: -5px;
-  color: #00A28C;
-  font-size: 1.2em;
-  border: none;
-}
-
-.helpButton:hover {
-  background-color: #00A28C;
-  color: #f1f1f1;
-}
-
-
 .createButton {
-  margin-left: 5px;
+  margin: 5px 15px 5px -10px;
 }
 
-.createButton, .helpButton {
-  margin: 5px 15px 5px -10px;
+.helpButton {
+  min-width: 40px;
+  margin: 5px 15px 5px 0;
 }
 
 </style>

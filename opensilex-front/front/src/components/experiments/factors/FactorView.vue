@@ -17,21 +17,21 @@
             :class="{ active: isFactorTab(FactorTab.DETAILS) }"
             :to="factorTabPath(FactorTab.DETAILS)"
         >
-          {{ $t('component.common.details-label') }}
+          {{ t('component.common.details-label') }}
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isFactorTab(FactorTab.DOCUMENT) }"
             :to="factorTabPath(FactorTab.DOCUMENT)"
         >
-          {{ $t('component.common.details.document') }}
+          {{ t('component.common.details.document') }}
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isFactorTab(FactorTab.ANNOTATIONS) }"
             :to="factorTabPath(FactorTab.ANNOTATIONS)"
         >
-          {{ $t('component.annotation.list-title') }}
+          {{ t('component.annotation.list-title') }}
         </router-link>
         <AnnotationModalForm
           v-if="

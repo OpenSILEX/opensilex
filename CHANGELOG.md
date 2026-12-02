@@ -1,5 +1,6 @@
 <!-- TOC -->
 * [Changelog](#changelog)
+  * [[1.5.11]](#1511)
   * [[1.5.10]](#1510)
   * [[1.5.9]](#159)
   * [[1.5.8]](#158)
@@ -146,6 +147,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.5.11]
+
+> Warning: upgrading to this new version may require manual operations.
+>
+> If you are upgrading from 1.4.x, you can follow the [versioning notes for 1.5.0](opensilex-doc/src/main/resources/release/1.5.0.md).
+>
+> If you are upgrading from 1.5.0, please follow the migration instructions for 1.5.1.
+>
+> If you are upgrading from 1.5.1 or higher, there's nothing to do.
+
+- (!1627) [migration] The 1.5 migration no longer fails on facilities with custom properties, or when a facility address can't be geocoded
+- (!1627) [ontology] Fixed the "Multiple objects for some unique property" error on the vocabulary page
+- (!1627) [experiment] The experiment search no longer fails when a species can't be loaded
+- (!1627) [experiment] The visualisation tab no longer loads forever on data without `prov_used` (same fix for the scientific object visualisation tab)
+- (!1627) [scientific object] Fixed the CSV export failing (array out of bounds) when an object type has a restriction on `isHosted`/`hasGeometry` or a property has several labels
 
 ## [1.5.10]
 

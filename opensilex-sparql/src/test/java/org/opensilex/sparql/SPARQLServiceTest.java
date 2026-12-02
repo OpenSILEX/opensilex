@@ -211,6 +211,46 @@ public abstract class SPARQLServiceTest extends AbstractUnitTest {
         assertEquals("B.getStringList size should match inserted triple count", stringList.size(), selectedB.getStringList().size());
     }
 
+    /**
+     * B.a is an optional inverse property (A hasRelationToB B). An instance of B which no A points to must not match
+     * a search by unique property value, whatever the searched value is.
+     */
+    @Test
+    public void testGetByUniquePropertyValueIgnoresInstancesWithoutTheProperty() throws Exception {
+        B linkedB = createMinimalB(new URI("http://test.opensilex.org/b/unique-linked"));
+        createMinimalB(new URI("http://test.opensilex.org/b/unique-orphan"));
+
+        A linkingA = new A();
+        linkingA.setUri(new URI("http://test.opensilex.org/a/unique-linking"));
+        linkingA.setBool(true);
+        linkingA.setCharVar('V');
+        linkingA.setB(linkedB);
+        sparql.create(linkingA);
+
+        A notLinkingA = new A();
+        notLinkingA.setUri(new URI("http://test.opensilex.org/a/unique-not-linking"));
+        notLinkingA.setBool(true);
+        notLinkingA.setCharVar('V');
+        sparql.create(notLinkingA);
+
+        B found = sparql.getByUniquePropertyValue(B.class, null, TEST_ONTOLOGY.hasRelationToB, linkingA.getUri());
+        assertNotNull(found);
+        assertTrue(SPARQLDeserializers.compareURIs(linkedB.getUri(), found.getUri()));
+
+        assertNull(sparql.getByUniquePropertyValue(B.class, null, TEST_ONTOLOGY.hasRelationToB, notLinkingA.getUri()));
+    }
+
+    private B createMinimalB(URI uri) throws Exception {
+        B b = new B();
+        b.setUri(uri);
+        b.setFloatVar(45f);
+        b.setDoubleVar(0d);
+        b.setCharVar('Z');
+        b.setShortVar((short) 0);
+        sparql.create(b);
+        return b;
+    }
+
 
     @Test
     public void testCreateWithGeneratedURI() throws Exception {

@@ -2059,5 +2059,31 @@
     "DataVisuDetails": {
         "provenance": "Provenance",
         "data": "Data"
+    },
+    "VariableView": {
+        "name": "The variable",
+        "title": "Variables",
+        "type": "Variable",
+        "description": "Manage and configure variables, entities, characteristics, methods and units",
+        "add-variable": "Add variable",
+        "entity": "Entity",
+        "add-entity": "Add entity",
+        "entity-placeholder": "Plant",
+        "entityOfInterest": "Entity of interest",
+        "add-entityOfInterest": "Add observation level",
+        "entityOfInterest-placeholder": "Canopy",
+        "characteristic": "Characteristic",
+        "add-characteristic": "Add characteristic",
+        "characteristic-placeholder": "Height",
+        "method": "Method",
+        "add-method": "Add method",
+        "method-placeholder": "Image analysis",
+        "unit": "Unit/Scale",
+        "add-unit": "Add unit",
+        "groupVariable": "Group of variables",
+        "groupVariableAssociated": "Group of associated variables",
+        "add-groupVariable": "Add a group of variables",
+        "no-var-provided": "No variable provided",
+        "associated-data-error": "Data are associated with this variable"
     }
 }

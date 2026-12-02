@@ -20,13 +20,13 @@
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.DETAILS) }"
-            :to="experimentTabPath(ExperimentTab.DETAILS)"> {{ $t('component.common.description') }}
+            :to="experimentTabPath(ExperimentTab.DETAILS)"> {{ t('component.common.description') }}
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.FACTORS) }"
             :to="experimentTabPath(ExperimentTab.FACTORS)"> {{
-            $t('component.menu.experimentalDesign.factors')
+            t('component.menu.experimentalDesign.factors')
           }} <span v-if="!factorsCountIsLoading && factors > 0"
                    class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(factors) }} </span>
         </router-link>
@@ -34,20 +34,20 @@
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.SCIENTIFIC_OBJECTS) }"
             :to="experimentTabPath(ExperimentTab.SCIENTIFIC_OBJECTS)">
-          {{ $t('component.menu.scientificObjectTypes') }} <span
+          {{ t('component.menu.scientificObjectTypes') }} <span
             v-if="!scientificObjectsCountIsLoading && scientificObjects > 0"
             class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(scientificObjects) }} </span>
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.DATA) }"
-            :to="experimentTabPath(ExperimentTab.DATA)"> {{ $t('component.menu.data.label') }} <span
+            :to="experimentTabPath(ExperimentTab.DATA)"> {{ t('component.menu.data.label') }} <span
             v-if="!dataCountIsLoading && dataCount > 0"
             class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(dataCount) }} </span>
         </router-link>
         <router-link
             class="nav-link ml-3 tab" :class="{ active: isExperimentTab(ExperimentTab.DATAFILES) }"
-            :to="experimentTabPath(ExperimentTab.DATAFILES)"> {{ $t('component.menu.data.datafiles') }} <span
+            :to="experimentTabPath(ExperimentTab.DATAFILES)"> {{ t('component.menu.data.datafiles') }} <span
             v-if="!datafilesCountIsLoading && datafiles > 0"
             class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(datafiles) }} </span>
         </router-link>
@@ -55,24 +55,24 @@
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.DATA_VISUALISATION) }"
             :to="experimentTabPath(ExperimentTab.DATA_VISUALISATION)">
-          {{ $t('component.menu.data.visualization') }}
+          {{ t('component.menu.data.visualization') }}
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.MAP) }"
-            :to="experimentTabPath(ExperimentTab.MAP)"> {{ $t('component.menu.spatial.map') }}
+            :to="experimentTabPath(ExperimentTab.MAP)"> {{ t('component.menu.spatial.map') }}
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.ANNOTATIONS) }"
-            :to="experimentTabPath(ExperimentTab.ANNOTATIONS)"> {{ $t('component.annotation.list-title') }}
+            :to="experimentTabPath(ExperimentTab.ANNOTATIONS)"> {{ t('component.annotation.list-title') }}
           <span v-if="!annotationsCountIsLoading && annotations > 0"
                 class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(annotations) }} </span>
         </router-link>
         <router-link
             class="nav-link ml-3 tab"
             :class="{ active: isExperimentTab(ExperimentTab.DOCUMENT) }"
-            :to="experimentTabPath(ExperimentTab.DOCUMENT)"> {{ $t('component.project.documents') }} <span
+            :to="experimentTabPath(ExperimentTab.DOCUMENT)"> {{ t('component.project.documents') }} <span
             v-if="!documentsCountIsLoading && documents > 0"
             class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(documents) }} </span>
         </router-link>
@@ -108,10 +108,12 @@ import PageHeader from "@/components/layout/PageHeader.vue";
 import ExperimentFactors from "@/components/experiments/views/ExperimentFactors.vue";
 import ExperimentScientificObjects from "@/components/experiments/views/ExperimentScientificObjects.vue";
 import ExperimentData from "@/components/experiments/views/ExperimentData.vue";
+import {useI18n} from "vue-i18n";
 
 const route = useRoute();
 const store = useStore();
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!;
+const { t } = useI18n()
 
 const service = opensilex.getService<ExperimentsService>('opensilex.ExperimentsService');
 const scientificObjectsService = opensilex.getService<ScientificObjectsService>('opensilex.ScientificObjectsService');

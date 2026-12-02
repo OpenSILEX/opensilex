@@ -4,6 +4,7 @@ import com.opencsv.CSVWriter;
 import com.opencsv.ICSVWriter;
 import org.apache.commons.collections4.set.ListOrderedSet;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.jena.arq.querybuilder.ExprFactory;
 import org.apache.jena.arq.querybuilder.SelectBuilder;
 import org.apache.jena.sparql.core.Var;
 import org.apache.jena.vocabulary.RDFS;
@@ -99,12 +100,17 @@ public abstract class AbstractCsvExporter<T extends SPARQLResourceModel> impleme
             columns = SPARQLModule.getOntologyStoreInstance().getOwlRestrictionsUris(options.classURI, true);
         }
 
-        //Add the extra string columns to uri ones for columns, and add the same thing to names
+        //Add the extra string columns to uri ones for columns
         Set<String> columnsToUse = new LinkedHashSet<>(columns);
         columnsToUse.addAll(options.getExtraColumns());
         exportHeader.setColumns(columnsToUse);
-        List<String> headerNamesToUse = getHeaderNames(columns, options.lang);
-        headerNamesToUse.addAll(options.getExtraColumns());
+
+        // One name per column, in the same order as the columns. The label of a URI column, or the column itself if
+        // it is an extra column or has no label.
+        Map<String, String> namesByColumn = getHeaderNames(columns, options.lang);
+        List<String> headerNamesToUse = columnsToUse.stream()
+                .map(column -> namesByColumn.getOrDefault(SPARQLDeserializers.formatURI(column), column))
+                .collect(Collectors.toList());
         exportHeader.setColumnNames(headerNamesToUse);
 
         return exportHeader;
@@ -112,21 +118,40 @@ public abstract class AbstractCsvExporter<T extends SPARQLResourceModel> impleme
 
 
     // #TODO avoid the use of a request by using the OntologyStore which store class and properties name
-    private List<String> getHeaderNames(Set<String> header, String lang) throws SPARQLException {
+    /**
+     * @return the label of each URI in header, in the given lang (or without lang if there is none in the given lang).
+     * The keys are formatted with {@link SPARQLDeserializers#formatURI(String)}.
+     */
+    private Map<String, String> getHeaderNames(Set<String> header, String lang) throws SPARQLException {
 
         // execute a SPARQL request in order to fetch al columns name with the good translation
         SelectBuilder select = new SelectBuilder();
         Var uriVar = makeVar("uri");
         Var nameVar = makeVar("name");
+        Var langVar = makeVar("lang");
+        select.addVar(uriVar);
         select.addVar(nameVar);
+        select.addVar(new ExprFactory().lang(nameVar), langVar);
         select.addWhere(uriVar, RDFS.label, nameVar);
         select.addFilter(SPARQLQueryHelper.langFilterWithDefault(nameVar.getVarName(), lang));
 
         SPARQLQueryHelper.addWhereUriStringValues(select, uriVar.getVarName(), header.stream(), true, header.size());
 
-        return sparql.executeSelectQueryAsStream(select)
-                .map(result -> result.getStringValue(nameVar.getVarName()))
-                .collect(Collectors.toList());
+        // a URI can have several labels (one in the lang and one without lang, or several in the same lang) :
+        // keep only one per URI, preferring the one in the given lang
+        Map<String, String> namesByUri = new HashMap<>();
+        Set<String> urisWithLangName = new HashSet<>();
+        sparql.executeSelectQueryAsStream(select).forEach(result -> {
+            String uri = SPARQLDeserializers.formatURI(result.getStringValue(uriVar.getVarName()));
+            if (urisWithLangName.contains(uri)) {
+                return;
+            }
+            namesByUri.put(uri, result.getStringValue(nameVar.getVarName()));
+            if (!StringUtils.isEmpty(result.getStringValue(langVar.getVarName()))) {
+                urisWithLangName.add(uri);
+            }
+        });
+        return namesByUri;
     }
 
     protected void writeHeader(CsvExportHeader header, CSVWriter writer) {

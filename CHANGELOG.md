@@ -162,6 +162,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - (!1627) [ontology] Fixed the "Multiple objects for some unique property" error on the vocabulary page
 - (!1627) [experiment] The experiment search no longer fails when a species can't be loaded
 - (!1627) [experiment] The visualisation tab no longer loads forever on data without `prov_used` (same fix for the scientific object visualisation tab)
+- (!1627) [scientific object] Fixed the CSV export failing (array out of bounds) when an object type has a restriction on `isHosted`/`hasGeometry` or a property has several labels
 
 ## [1.5.10]
 

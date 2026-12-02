@@ -557,7 +557,7 @@ export default class ScientificObjectVisualizationTab extends Vue {
   }
 
   private getProvUsedUri(data) {
-    return data?.provenance?.prov_used[0]?.uri;
+    return data?.provenance?.prov_used?.[0]?.uri;
   }
 
   getAnnotations(uri: string): Promise<Array<AnnotationGetDTO>> {

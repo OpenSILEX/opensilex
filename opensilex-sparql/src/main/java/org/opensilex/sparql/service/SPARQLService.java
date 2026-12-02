@@ -564,10 +564,32 @@ public class SPARQLService extends BaseService implements SPARQLConnection, Serv
         return results;
     }
 
+    /**
+     * Same as {@link #getByUniquePropertyValue(Node, Class, String, Property, Object)}, in the default graph of {@code objectClass}.
+     */
     public <T extends SPARQLResourceModel> T getByUniquePropertyValue(Class<T> objectClass, String lang, Property property, Object propertyValue) throws Exception {
         return getByUniquePropertyValue(getDefaultGraph(objectClass), objectClass, lang, property, propertyValue);
     }
 
+    /**
+     * Get the only instance of {@code objectClass} that has {@code propertyValue} as value for {@code property}.
+     * <p>
+     * Example : get the account whose email ({@code foaf:accountName}) is "admin@opensilex.org".
+     * <p>
+     * The property must be mapped to a single field of {@code objectClass}. It can be an inverse property
+     * ({@code inverse = true}) : the instance is then the object of the triple, e.g. the class extension
+     * that a class points to with {@code hasVueExtensionClassModel}.
+     * <p>
+     * Instances that don't have the property at all are never returned.
+     *
+     * @param graph graph to search in
+     * @param objectClass class of the instance to get
+     * @param lang language of the labels
+     * @param property the property to search on
+     * @param propertyValue the value the instance must have for this property
+     * @return the instance, or null if no instance has this value
+     * @throws SPARQLException if several instances have this value
+     */
     public <T extends SPARQLResourceModel> T getByUniquePropertyValue(Node graph, Class<T> objectClass, String lang, Property property, Object propertyValue) throws Exception {
         SPARQLClassObjectMapperIndex mapperIndex = getMapperIndex();
         if (lang == null) {
@@ -578,7 +600,14 @@ public class SPARQLService extends BaseService implements SPARQLConnection, Serv
         Field field = mapper.getFieldFromUniqueProperty(property);
 
         SPARQLDeserializer<?> deserializer = SPARQLDeserializers.getForClass(propertyValue.getClass());
-        select.addWhereValueVar(field.getName(), deserializer.getNode(propertyValue));
+        Node valueNode = deserializer.getNode(propertyValue);
+        if (mapper.getClassAnalyzer().isOptional(field)) {
+            // Don't use VALUES here : for an instance without the property (empty OPTIONAL), VALUES would fill in the
+            // searched value instead of rejecting the instance. A FILTER rejects it.
+            select.addFilter(SPARQLQueryHelper.eq(field.getName(), valueNode));
+        } else {
+            select.addWhereValueVar(field.getName(), valueNode);
+        }
 
         List<SPARQLResult> results = executeSelectQuery(select);
 

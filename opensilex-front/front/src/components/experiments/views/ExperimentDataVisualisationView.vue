@@ -377,6 +377,16 @@ export default class ExperimentDataVisualisationView extends Vue {
           behavior: 'smooth',
         });
       });
+    }).catch(error => {
+      // stop the spinner and show the error, instead of loading forever
+      this.initLoader = false;
+      if (error?.status) {
+        this.$opensilex.errorHandler(error);
+      } else {
+        // not an HTTP error (e.g. a bug while building the series) : errorHandler would only log it in the console
+        console.error(error);
+        this.$opensilex.handleUnexpectedError(error);
+      }
     });
   }
 
@@ -609,7 +619,7 @@ export default class ExperimentDataVisualisationView extends Vue {
   }
 
   private getProvUsedUri(data) {
-    return data?.provenance?.prov_used[0]?.uri;
+    return data?.provenance?.prov_used?.[0]?.uri;
   }
 
   getAnnotations(uri: string): Promise<Array<AnnotationGetDTO>> {

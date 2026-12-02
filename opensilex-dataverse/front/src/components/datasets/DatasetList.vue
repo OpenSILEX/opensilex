@@ -21,50 +21,50 @@
         </opensilex-PageActions>
 
         <opensilex-PageContent>
-            <NLayout has-sider>
+            <n-layout has-sider>
                 <opensilex-SearchFiltersSidebar
                     v-model:filtersCollapsed="filtersCollapsed"
                     :activeFiltersCount="activeFiltersCount"
                     @refresh="refresh"
                     @reset="resetFilters"
                 >
-                    <NFormItem class="compact-form-item">
-                        <NInput
+                    <n-form-item class="compact-form-item">
+                        <n-input
                             v-model:value="filters.title"
                             clearable
                             :placeholder="t('DatasetList.filter.title-placeholder')"
                             @keydown.enter.prevent="refresh"
                         />
-                    </NFormItem>
+                    </n-form-item>
 
-                    <NCollapse>
-                        <NCollapseItem :title="t('component.common.advanced-search-title')" name="advanced">
-                            <NFormItem class="compact-form-item">
+                    <n-collapse>
+                        <n-collapse-item :title="t('component.common.advanced-search-title')" name="advanced">
+                            <n-form-item class="compact-form-item">
                                 <opensilex-ExperimentSelector
                                     v-model:experiments="filters.experiment"
                                     label="DatasetList.filter.experiment"
                                     :placeholder="t('DatasetList.filter.experiment-placeholder')"
                                     @handlingEnterKey="refresh"
                                 />
-                            </NFormItem>
-                            <NFormItem class="compact-form-item">
+                            </n-form-item>
+                            <n-form-item class="compact-form-item">
                                 <opensilex-PersonSelector
                                     class="person-selector"
                                     v-model:persons="filters.authors"
                                     label="DatasetList.filter.author"
                                 />
-                            </NFormItem>
-                            <NFormItem class="compact-form-item">
+                            </n-form-item>
+                            <n-form-item class="compact-form-item">
                                 <opensilex-CheckboxForm
                                     v-model:value="filters.deprecated"
                                     title="DatasetList.filter.deprecated"
                                 />
-                            </NFormItem>
-                        </NCollapseItem>
-                    </NCollapse>
+                            </n-form-item>
+                        </n-collapse-item>
+                    </n-collapse>
                 </opensilex-SearchFiltersSidebar>
 
-                <NLayoutContent>
+                <n-layout-content>
                     <opensilex-TableAsyncView
                         ref="tableRef"
                         :fields="fields"
@@ -101,7 +101,7 @@
                         </template>
 
                         <template #cell(actions)="{ data }">
-                            <NButtonGroup size="small">
+                            <n-button-group size="small">
                                 <opensilex-DeprecatedButton
                                     v-if="canModify"
                                     :deprecated="data.item.deprecated"
@@ -117,11 +117,11 @@
                                     variant="outline-info"
                                     @click="openLink(data.item.source)"
                                 />
-                            </NButtonGroup>
+                            </n-button-group>
                         </template>
                     </opensilex-TableAsyncView>
-                </NLayoutContent>
-            </NLayout>
+                </n-layout-content>
+            </n-layout>
         </opensilex-PageContent>
 
         <opensilex-Modal ref="helpModal" modalSize="xl" :hideHeader="true" :hideFooter="true">

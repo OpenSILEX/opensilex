@@ -4,26 +4,26 @@
             <opensilex-FormHeader :title="formTitle" icon="ik#ik-file-text" />
         </template>
 
-        <NForm ref="formRef" :model="form" :rules="rules" label-placement="top" :show-label="false">
-            <NFormItem path="description.datasetUri">
+        <n-form ref="formRef" :model="form" :rules="rules" label-placement="top" :show-label="false">
+            <n-form-item path="description.datasetUri">
                 <opensilex-UriForm
                     v-model:uri="form.description.datasetUri"
                     v-model:generated="uriGenerated"
                     label="DatasetForm.uri"
                     helpMessage="DatasetForm.uri-help"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.experiment">
+            <n-form-item path="description.experiment">
                 <opensilex-ExperimentSelector
                     :key="experimentSelectorRefreshKey"
                     v-model:experiments="form.description.experiment"
                     :required="true"
                     label="DatasetForm.experiment"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.title">
+            <n-form-item path="description.title">
                 <opensilex-InputForm
                     v-model:value="form.description.title"
                     :required="true"
@@ -31,18 +31,18 @@
                     helpMessage="DatasetForm.title-help"
                     type="text"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.productionDate">
+            <n-form-item path="description.productionDate">
                 <opensilex-DateForm
                     v-model:value="form.description.productionDate"
                     :required="true"
                     label="DatasetForm.productionDate"
                     helpMessage="DatasetForm.productionDate-help"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.authors">
+            <n-form-item path="description.authors">
                 <opensilex-PersonSelector
                     class="person-selector"
                     v-model:persons="form.description.authors"
@@ -51,9 +51,9 @@
                     label="DatasetForm.authors"
                     helpMessage="DatasetForm.authors-help"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.contacts">
+            <n-form-item path="description.contacts">
                 <opensilex-PersonSelector
                     class="person-selector"
                     v-model:persons="form.description.contacts"
@@ -63,9 +63,9 @@
                     label="DatasetForm.contacts"
                     helpMessage="DatasetForm.contacts-help"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.datasetLanguage">
+            <n-form-item path="description.datasetLanguage">
                 <opensilex-FormSelector
                     v-model:selected="form.description.datasetLanguage"
                     :options="datasetAvailableLanguages"
@@ -74,9 +74,9 @@
                     helpMessage="DatasetForm.datasetLanguage-help"
                     :placeholder="t('DatasetForm.placeholder-datasetLanguage')"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.datasetMetadataLanguage">
+            <n-form-item path="description.datasetMetadataLanguage">
                 <opensilex-FormSelector
                     v-model:selected="form.description.datasetMetadataLanguage"
                     :options="datasetAvailableMetadataLanguages"
@@ -85,9 +85,9 @@
                     helpMessage="DatasetForm.datasetMetadataLanguage-help"
                     :placeholder="t('DatasetForm.placeholder-datasetMetadataLanguage')"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.dataverseAlias">
+            <n-form-item path="description.dataverseAlias">
                 <opensilex-InputForm
                     v-model:value="form.description.dataverseAlias"
                     :required="true"
@@ -96,9 +96,9 @@
                     :placeholder="t('DatasetForm.placeholder-dataverseAlias')"
                     type="text"
                 />
-            </NFormItem>
+            </n-form-item>
 
-            <NFormItem path="description.dataverseAPIKey">
+            <n-form-item path="description.dataverseAPIKey">
                 <opensilex-InputForm
                     v-model:value="form.description.dataverseAPIKey"
                     :required="true"
@@ -107,8 +107,8 @@
                     :placeholder="t('DatasetForm.placeholder-dataverseAPIKey')"
                     type="text"
                 />
-            </NFormItem>
-        </NForm>
+            </n-form-item>
+        </n-form>
 
         <template #footer>
             <opensilex-FormFooter @cancel="hide" @submit="submit" />

@@ -462,8 +462,13 @@ const variableListeners = {
 
 
 <style scoped>
-.createButton, .helpButton{
+.createButton {
   margin: -10px 15px 5px -10px
+}
+
+.helpButton {
+  min-width: 40px;
+  margin: -10px 15px 5px 0
 }
 
 .modal-backdrop {
@@ -485,61 +490,3 @@ const variableListeners = {
   width: 100%;
 }
 </style>
-
-
-<i18n>
-en:
-    VariableView:
-        name: The variable
-        title: Variables
-        type: Variable
-        description : Manage and configure variables, entities, characteristics, methods and units
-        add-variable: Add variable
-        entity: Entity
-        add-entity: Add entity
-        entity-placeholder: Plant
-        entityOfInterest: Entity of interest
-        add-entityOfInterest: Add observation level
-        entityOfInterest-placeholder: Canopy
-        characteristic: Characteristic
-        add-characteristic: Add characteristic
-        characteristic-placeholder: Height
-        method: Method
-        add-method: Add method
-        method-placeholder: Image analysis
-        unit: Unit/Scale
-        add-unit: Add unit
-        groupVariable: Group of variables
-        groupVariableAssociated: Group of associated variables
-        add-groupVariable: Add a group of variables
-        no-var-provided: No variable provided
-        associated-data-error: Data are associated with this variable
-
-fr:
-    VariableView:
-        name: La variable
-        title: Variables
-        type: Variable
-        description : Gérer et configurer les variables, entités, caractéristiques, méthodes et unités
-        add-variable: Ajouter une variable
-        entity: Entité
-        add-entity: Ajouter une entité
-        entity-placeholder: Plante
-        entityOfInterest: Entité d'intérêt
-        add-entityOfInterest: Ajouter un niveau d'observation
-        entityOfInterest-placeholder: Canopée
-        characteristic: Caractéristique
-        add-characteristic: Ajouter une caractéristique
-        characteristic-placeholder: Hauteur
-        method: Méthode
-        add-method: Ajouter une méthode
-        method-placeholder: Analyse d'image
-        unit: "Unité/Echelle"
-        add-unit: Ajouter une unité
-        groupVariable: Groupe de variables
-        groupVariableAssociated: Groupe de variables associées
-        add-groupVariable: Ajouter un groupe de variables
-        no-var-provided: Aucune variable associée
-        associated-data-error: Données sont associées à cette variable
-
-</i18n>

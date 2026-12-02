@@ -156,10 +156,6 @@ onBeforeUnmount(() => {
   langUnwatcher?.()
 })
 
- function beforeDestroy() {
-    langUnwatcher();
-  }
-
   const user = computed(() => {
     return store.state.user
   })
@@ -202,7 +198,7 @@ const credentials = computed(() => {
       filter.experiment = props.experiment;
     }
   }
-const emit = defineEmits(['onDetails', 'onDelete', 'onDetails', 'onInteroperability', 'onEdit'])
+const emit = defineEmits(['onDetails', 'onDelete', 'onInteroperability', 'onEdit'])
 
 function onDetails(uri: string) {
   emit('onDetails', uri)

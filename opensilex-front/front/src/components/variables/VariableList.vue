@@ -616,7 +616,12 @@ function createColumns(t: Function, emit: Function, loadVariablesGroupFromVariab
             {
               uri: row.item.uri,
               value: row.item.name,
-              to: { path: `/variable/details/${encodeURIComponent(row.item.uri)}` },
+              to: {
+                path: `/variable/details/${encodeURIComponent(row.item.uri)}`,
+                query: filter.sharedResourceInstance
+                  ? { sharedResourceInstance: filter.sharedResourceInstance }
+                  : undefined
+              },
               allowCopy: true,
               class: 'uri-in-table',
               inTable: true

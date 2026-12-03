@@ -699,6 +699,8 @@ defineExpose({
   position: relative;
   display: flex;
   gap: 0 !important;
+  min-height: 28px;
+  margin: 8px 0;
 }
 
 .displayAndListSelectionCount {

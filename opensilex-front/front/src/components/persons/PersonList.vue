@@ -122,9 +122,3 @@ defineExpose({
 
 </script>
 
-<style scoped lang="scss">
-.person-list :deep(.listActionButtons) {
-  min-height: 28px;
-  margin: 8px 0;
-}
-</style>

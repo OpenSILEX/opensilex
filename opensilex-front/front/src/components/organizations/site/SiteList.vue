@@ -151,10 +151,3 @@ defineExpose({
   refresh
 })
 </script>
-
-<style scoped lang="scss">
-.site-list :deep(.listActionButtons) {
-  min-height: 28px;
-  margin: 8px 0;
-}
-</style>

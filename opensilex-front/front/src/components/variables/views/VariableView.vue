@@ -2,7 +2,7 @@
   <div class="container-fluid">
     <!-- Header -->
     <PageHeader
-      icon="fa#sun"
+      icon="fa#vials"
       :hasIcon="true"
       :title="variable?.name"
       description="component.variable.type"

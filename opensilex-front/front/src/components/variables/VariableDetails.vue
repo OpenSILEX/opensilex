@@ -251,7 +251,6 @@ const skosReferences = ref<any>(null);
 // Listes & flags
 const speciesList = computed(() => {
   const v = mutableVariable.value;
-  console.log("mutableVariable : ", mutableVariable)
   if (!v?.species) return [];
   return v.species.map((s: any) => ({
     uri: s.uri,

@@ -1,8 +1,8 @@
 <template>
-  <div class="container-fluid py-3">
+  <div class="container-fluid">
     <!-- Header -->
     <PageHeader
-      icon="fa#sun"
+      icon="fa#vials"
       :hasIcon="true"
       :title="variable?.name"
       description="component.variable.type"
@@ -104,6 +104,7 @@ import PageContent from "@/components/layout/PageContent.vue";
 import VariableDetails from "@/components/variables/VariableDetails.vue";
 import DocumentTabList from "@/components/documents/DocumentTabList.vue";
 import AnnotationList from "@/components/annotations/list/AnnotationList.vue";
+import VariableVisualizationTab from "@/components/variables/views/VariableVisualizationTab.vue";
 
 const { t } = useI18n();
 const store = useStore();
@@ -207,8 +208,7 @@ async function searchDocuments() {
 }
 
 // Appelé quand VariableDetails émet onUpdate
-function updateVariable(updated: VariableDetailsDTO) {
-  uri.value = updated.uri as string;
+function updateVariable() {
   loadVariable(uri.value, undefined);
   // rafraîchir badges
   annotationsCountIsLoading.value = true;

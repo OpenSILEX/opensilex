@@ -1,5 +1,5 @@
 <template>
-  <div ref="page">
+  <div class="container-fluid">
     <PageActions class="pageActionsBtns">
       <CreateButton
           v-if="user.hasCredential(credentials.CREDENTIAL_EXPERIMENT_MODIFICATION_ID)"
@@ -15,10 +15,18 @@
           class="createButton"
       ></CreateButton>
 
+      <Button
+          @click="exportCSV(true)"
+          class="createButton greenThemeColor"
+          icon="bi-download"
+          :disabled="soTree?.nodeList.length === 0"
+          label="component.menu.experimentalDesign.btn-exportAll"
+      ></Button>
+
       <ScientificObjectCSVImporter
           ref="importForm"
           :experimentURI="uri"
-          @csvImported="refresh()"
+          @csvImported="onCsvImported()"
       ></ScientificObjectCSVImporter>
     </PageActions>
 
@@ -36,7 +44,7 @@
             <StringFilter
                 id="name"
                 v-model:filter="filters.name"
-                placeholder="ExperimentScientificObjects.name-placeholder"
+                placeholder="component.experiment.label"
                 class="searchFilter"
                 @handlingEnterKey="unselectRefresh()"
             ></StringFilter>
@@ -44,7 +52,7 @@
 
           <!-- Object type -->
           <n-form-item
-              :label="t('ExperimentScientificObjects.objectType')"
+              :label="t('component.scientificObjects.objectType')"
               :show-feedback="false"
               class="compact-form-item"
           >
@@ -140,15 +148,6 @@
                     {{ t('component.common.actions') }}
                   </n-button>
                 </n-dropdown>
-
-                <n-button
-                    size="small"
-                    :disabled="soTree && soTree.nodeList.length === 0"
-                    class="greenThemeColor mb-2 mr-2"
-                    @click="exportCSV(true)"
-                >
-                  {{ t('component.menu.experimentalDesign.btn-exportAll') }}
-                </n-button>
               </div>
 
               <div class="row align-items-center">
@@ -181,19 +180,19 @@
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="editScientificObject(node.data.uri)"
-                        :label="t('component.scientificObjects.actions.edit')"
+                        label="component.scientificObjects.actions.edit"
                     ></EditButton>
                     <AddChildButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="createChildScientificObject(node.data.uri)"
-                        label="ExperimentScientificObjects.add-scientific-object-child"
+                        label="component.scientificObjects.actions.add-child"
                     ></AddChildButton>
                     <DeleteButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_DELETE_ID)"
                         :small="true"
                         @click="deleteScientificObject(node)"
-                        :label="t('component.scientificObjects.actions.delete')"
+                        label="component.scientificObjects.actions.delete"
                     ></DeleteButton>
                   </n-button-group>
                 </template>
@@ -214,7 +213,7 @@
                 <slot name="name">&nbsp;{{ selected.name }}</slot>
               </h5>
 
-              <nav class="tabs mb-3">
+              <nav class="tabs detail-tabs mb-3">
                 <router-link
                     v-for="tab in detailTabs"
                     :key="tab.key"
@@ -264,7 +263,7 @@
         ref="moveCsvForm"
         :targets="selectedObjects"
         :isMove="true"
-    ></EventCsvForm>
+    ></EventCsvForm>>
   </div>
 </template>
 
@@ -284,6 +283,7 @@ import PageActions from "@/components/layout/PageActions.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import TreeViewAsync from "@/components/common/views/TreeViewAsync.vue";
+import Button from "@/components/common/buttons/Button.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import AddChildButton from "@/components/common/buttons/AddChildButton.vue";
@@ -311,6 +311,12 @@ const eventsService = opensilex.getService<EventsService>('opensilex.EventsServi
 const annotationsService = opensilex.getService<AnnotationsService>('opensilex.AnnotationsService')
 const documentsService = opensilex.getService<DocumentsService>('opensilex.DocumentsService')
 const positionsService = opensilex.getService<PositionsService>('opensilex.PositionsService')
+//#endregion
+
+//#region Emits
+const emit = defineEmits<{
+  scientificObjectsUpdated: []
+}>()
 //#endregion
 
 //#region Template refs
@@ -558,6 +564,11 @@ function unselectRefresh() {
   refresh();
 }
 
+function onCsvImported() {
+  refresh();
+  emit('scientificObjectsUpdated');
+}
+
 function resetSearch() {
   resetFilters();
   refresh();
@@ -601,6 +612,7 @@ function refreshAfterCreateOrUpdate(result) {
     refresh();
   }
   refreshTypeSelectorComponent();
+  emit('scientificObjectsUpdated');
   if (!result || !result.response.result) {
     return;
   }
@@ -711,6 +723,7 @@ function displayScientificObjectDetails(nodeUri: string) {
   opensilex.disableLoader();
   soService.getScientificObjectDetail(nodeUri, uri.value)
       .then(http => {
+        router.replace({name: DETAILS_ROUTE_NAME, params: {uri: route.params.uri}});
         selected.value = http.response.result;
         refreshDetailCounts();
       })
@@ -793,6 +806,7 @@ function deleteScientificObject(node) {
         selectedObjects.value = selectedObjects.value.filter(soUri => soUri !== deletedUri);
         soTree.value?.refresh();
         refreshTypeSelectorComponent();
+        emit('scientificObjectsUpdated');
       })
       .catch(opensilex.errorHandler);
 }
@@ -909,7 +923,7 @@ function onSelectAll() {
   ).then(http => {
     const count = http.response.metadata.pagination.totalCount;
     if (count > selectAllLimit.value) {
-      alert(t('ExperimentScientificObjects.alertSelectAllLimitSize') + selectAllLimit.value);
+      alert(t('component.scientificObjects.alertSelectAllLimitSize') + selectAllLimit.value);
       selectAll.value = false;
       return;
     }
@@ -920,15 +934,10 @@ function onSelectAll() {
 </script>
 
 <style scoped lang="scss">
-.pageActionsBtns .createButton {
-  margin-left: 15px;
-}
 
 .createButton {
-  margin-top: 1px;
-  margin-left: 0;
+  margin-top: 10px;
 }
-
 .pagecontent {
   margin-top: 10px;
   width: 100%;
@@ -984,6 +993,16 @@ function onSelectAll() {
 .so-panels--row > .selectedCard {
   flex: 1 1 0;
   min-width: 0;
+}
+
+/* Tabs wrap onto several lines instead of overflowing the card when their badges make them too wide */
+.detail-tabs {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+.detail-tabs > .tab {
+  white-space: nowrap;
 }
 </style>
 

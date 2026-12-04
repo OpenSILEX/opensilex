@@ -19,7 +19,6 @@
                 "tab": "Tabulation (\\t)"
             },
             "geometry": {
-                "geometry": "Coordonnées géospatiales",
                 "geometry-title": "Coordonnées géospatiales",
                 "geometry-help": "Coordonnées géospatiales au format WKT",
                 "geometry-address-warning": "Les coordonnées spatiales de cette adresse n'ont pas été trouvées. Essayer de mettre à jour avec une autre adresse",
@@ -59,6 +58,8 @@
                 "end": "Fin",
                 "period": "Période",
                 "year": "année",
+                "creationDate": "Date de création",
+                "destructionDate": "Date de destruction",
                 "period-descriptions": {
                     "day": "24 dernieres heures",
                     "week": "Derniere semaine",
@@ -94,10 +95,9 @@
             "uri": "URI",
             "uri-help-message": "Identifiant uniforme de ressource. Il est autogénéré mais vous pouvez le décocher pour entrer un URI externe",
             "uri-filter-placeholder": "veuillez saisir un URI validate",
-            "uri-validate": "Saisir un URI",
             "uri-or-url": "URI ou URL",
             "logout": "Déconnexion",
-            "parent": "parent",
+            "parent": "Parent",
             "type": "Type",
             "type-properties": "Propriétés du type selectionné",
             "select": "Sélectionner",
@@ -105,6 +105,7 @@
             "select-date": "Choisissez une date",
             "next": "Suivant",
             "previous": "Précédent",
+            "provenance": "Provenance",
             "colon": " :",
             "uri-copy": "URI copiée dans le presse-papier",
             "url-copy": "URL copiée dans le presse-papier",
@@ -117,12 +118,10 @@
             "required": "Requis",
             "validateSelection": "Valider la selection",
             "selected-only": "Élements selectionnés seulement",
-            "selected-onlyp": "Sélection seulement",
             "resetSelected": "Réinitialiser la sélection",
             "state": "Etat",
             "species": "Espèces",
             "select-all": "Sélectionner les elements de toutes les pages",
-            "select-allp": "Sélectionner tout",
             "unselect-all": "Désélectionner tout",
             "example": "Exemple",
             "loading": "Chargement...",
@@ -226,6 +225,10 @@
             },
             "filter-search-no-result": "Désolé, aucun élément ne correspond à votre recherche.",
             "help-button": "Aide",
+            "favorite-button": {
+                "add": "Ajouter aux favoris",
+                "remove": "Retirer des favoris"
+            },
             "list": {
                 "buttons": {
                     "interoperability": "Références",
@@ -274,10 +277,10 @@
             }
         },
         "copyToClipboard": {
-            "copyUri": "Copier l'URI dans le presse papier",
-            "copyUrl": "Copier l'URL dans le presse papier",
+            "copyUri": "Copier l'URI dans le presse-papier",
+            "copyUrl": "Copier l'URL dans le presse-papier",
             "copyEmail": "Copier l'adresse email de ce contact",
-            "copyText": "Copier le texte dans le presse papier"
+            "copyText": "Copier le texte dans le presse-papier"
         },
         "header": {
             "account": {
@@ -516,8 +519,7 @@
             "species": {
                 "species": "Espèces",
                 "species-placeholder": "Sélectionner une espèce",
-                "select-multiple-placeholder": "Sélectionner des espèces",
-                "edit": "Modifier une espèce"
+                "select-multiple-placeholder": "Sélectionner des espèces"
             },
             "method": {
                 "method": "Méthode",
@@ -563,17 +565,25 @@
             "description": "Gérer et configurer les variables, entités, charactéristiques, méthodes et unités",
             "placeholder-multiple": "Sélectionner une ou plusieurs variables",
             "linked-object-error": "{uri} ne peut être supprimé : utilisé par les variables {variable}",
-            "time-interval": "Intervalle de temps",
             "add": "Ajouter une variable",
             "edit": "Modifier une variable",
             "no-var-provided": "Aucune variable associée",
             "associated-data-error": "Données sont associées à cette variable",
-            "datatype-placeholder": "Sélectionner un type de donnée",
             "trait-button": "Trait existant déjà dans une ontologie",
             "trait-button-help": "Ajouter un trait (entité et caractéristique) existant déjà dans une ontologie",
+            "trait-uri": "URI du trait",
+            "trait-uri-help": "Identifiant unique d'un trait (Peut être utilisé pour lier cette variable avec l'URI d'un trait existant)",
+            "trait-uri-placeholder": "http://purl.obolibrary.org/obo/WTO_0000171",
+            "trait-name": "Nom du trait",
+            "trait-name-help": "Nom du trait (si une URI décrivant un trait a été saisie)",
+            "trait-name-placeholder": "Nombre de grains par mètre carré",
+            "trait-form-create-title": "Ajouter un trait",
+            "trait-form-edit-title": "Éditer un trait",
+            "edit-references": "Editer les références",
+            "structure": "Structure",
+            "advanced": "Informations avancées",
             "visualization": "Visualisation des données associées à un appareil",
-            "data-type": "Type de donnée",
-            "dimension-values": {
+            "dimensionValues": {
                 "unique": "Enregistrement unique",
                 "millisecond": "Milliseconde",
                 "second": "Seconde",
@@ -668,6 +678,7 @@
         },
         "project": {
             "add": "Ajouter un projet",
+            "selectedLabel": "Projet(s) sélectionné(s)",
             "uri": "URI du projet",
             "details": "Description",
             "delete": "Supprimer le projet",
@@ -679,7 +690,6 @@
             "update": "Modifier le projet",
             "form-name-placeholder": "Saisir le nom",
             "form-description-placeholder": "Saisir la description",
-            "form-homePage-placeholder": "Saisir l'adresse du website",
             "form-contact-placeholder": "Saisir les contacts",
             "form-objective-placeholder": "Saisir l'objectif",
             "form-website-placeholder": "http://www.monprojet.org",
@@ -830,7 +840,7 @@
             "category-help-more": "Plus d'informations ",
             "category-factor-placeholder": "Selectionner une catégorie",
             "category-factor-help":"Selectionner une catégorie pour le facteur",
-            "description-factor-help": "Description associé à ce facteur (Protocole, apport de composé)",
+            "description-factor-help": "Description associée à ce facteur (Protocole, apport de composé)",
             "description-factor-placeholder":"Protocole n°1289 - Quantité d'eau 5ml/jours",
             "associated-factor-help": "Les niveaux décrivent les valeurs possibles d'un facteur",
             "factor-level-add": "Ajouter une ligne",
@@ -888,8 +898,6 @@
                     "places": "Filtrer par Lieux",
                     "species": "Filtrer par Espèce(s)",
                     "startDate": "Filtrer par Date de début",
-                    "endDate": "Filtrer par Date de fin",
-                    "date": "Filtrer par date",
                     "uri": "Filtrer par URI",
                     "state": "Filtrer par état"
                 }
@@ -944,6 +952,13 @@
             }
         },
         "germplasms": {
+           "title": "Ressources génétiques",
+           "description": "Gérer les informations du matériel génétique",
+            "group": {
+                "add": "Ajouter un groupe",
+                "selected": "Liste de groupes",
+                "germplasmCount": "(0 ressources génétiques) | (1 ressource génétique) | ({count} ressources génétiques)"
+            },
             "errors": {
                 "duplicateUri": "URI en double : {uri}",
                 "duplicateLabel": "Label en double : {label}",
@@ -1005,9 +1020,17 @@
             }
         },
         "scientificObjects": {
+            "description": "Gérer et configurer les objets scientifiques",
+            "list": {
+                "selected": "Objets scientifiques sélectionnés",
+                "selected-all": "Tous les objets scientifiques",
+                "not-used-in-experiments": "L'objet scientifique n'est utilisé dans aucune expérimentation",
+                "experiments": "L'objet scientifique est utilisé dans le/les expérimentation(s)"
+            },
             "modal-title": "Objets scientifiques sélectionnés",
             "scientificObjects": "Objet(s) scientifique(s)",
             "scientificObjects-placeholder": "Sélectionner des objets scientifiques",
+            "scientificObject-placeholder": "Sélectionner un objet scientifique",
             "parent-placeholder": "Sélectionner un parent",
             "objectType": "Type d'objet",
             "alertSelectAllLimitSize": "La selection comporte trop de lignes pour cette fonctionnalité, affinez votre recherche, maximum=",
@@ -1053,14 +1076,14 @@
                 "add": "Ajouter un objet scientifique",
                 "update": "Mettre à jour un objet scientifique",
                 "edit": "Mettre à jour l'objet scientifique",
-                "delete": "Supprimer l'objet scientifique"
+                "delete": "Supprimer l'objet scientifique",
+                "add-child": "Ajouter un objet scientifique enfant"
             }
         },
         "skos": {
             "uri": "URI de référence",
             "uri-help": "Identifiant du concept référencé",
             "uri-placeholder": "http://aims.fao.org/aos/agrovoc/c_8332",
-            "uri-field": " Le champs uri est obligatoire",
             "relation": "Relations",
             "relation-help": "Relation entre l'individu décrit et le concept intéropérable lié à cet identifiant",
             "relation-placeholder": "Equivalent",
@@ -1085,79 +1108,6 @@
             "link-external-button": "Ajouter des références (optionnel)",
             "no-external-links-provided": "Aucune référence disponible",
             "external-already-existing": "Référence déja associée"
-        },
-        "germplasm": {
-            "germplasmTitle": "Ressources Génétiques",
-            "description": "Gérer les informations du matériel génétique",
-            "add": "Créer germplasm",
-            "update": "éditer germplasm",
-            "delete": "supprimer germplasm",
-            "backToList": "Revenir à la liste des germplasm",
-            "germplasmList": "Germplasm",
-            "select": "Veuillez sélectionner un type de germplasm",
-            "filter": {
-                "description": "Recherche de Ressources Génétiques",
-                "allTypes": "Tous",
-                "species": "Filtrer par espèce",
-                "year": "Filtrer par année de production",
-                "institute": "Filtrer par code institution",
-                "label": "Filtrer par nom",
-                "label-placeholder": "Entrez un nom de germplasm",
-                "rdfType": "Filtrer par type",
-                "experiment": "Filtrer par expérimentation",
-                "search": "Rechercher",
-                "reset": "Réinitialiser"
-            },
-            "list": {
-                "label": "nom",
-                "uri": "URI",
-                "rdfType": "type",
-                "fromSpecies": "URI de l'espèce",
-                "speciesLabel": "Espèce"
-            },
-            "table": {
-                "fields": {
-                    "label": "Nom",
-                    "uri": "URI",
-                    "rdfType": "Type",
-                    "fromSpecies": "URI de l'espèce",
-                    "fromVariety": "URI de variété",
-                    "fromAccession": "URI d'accession",
-                    "institute": "Code institut",
-                    "comment": "Commentaire",
-                    "year": "Année",
-                    "checkingStatus": "Statut",
-                    "insertionStatus": "Statut"
-                },
-                "button": {
-                    "uploadFile": "Importer fichier csv",
-                    "downloadTemplate": "Télécharger le template",
-                    "resetTable": "Vider tableau",
-                    "check": "Valider avant d'insérer",
-                    "insert": "Insérer"
-                }
-            },
-            "details": {
-                "title": "Germplasm Details",
-                "tab": "Germplasm Information",
-                "uri": "URI",
-                "label": "Name",
-                "rdfType": "Type",
-                "species": "Species",
-                "variety": "Variety",
-                "accession": "Accession",
-                "institute": "Institute",
-                "year": "Year",
-                "comment": "Comment"
-            },
-            "form": {
-                "uri-help": "Unique germplasm identifier",
-                "label-help": "Name used to define this germplasm",
-                "rdfType-help": "Germplasm Type"
-            },
-            "errors": {
-                "germplasm-already-exists": "Germplasm already exists with this URI."
-            }
         },
         "document": {
             "nopreview": "Pas de prévisualisation possible",
@@ -1262,6 +1212,7 @@
                 "facility-default-date": "Date par défaut"
             },
             "filter-placeholder": "Rechercher des installations environnementales...",
+            "facility-placeholder": "Sélectionner une installation environnementale",
             "view": {
                 "list": {
                     "previous": "Consulter l'infrastructure précédente",
@@ -1349,6 +1300,11 @@
                 "success-message": "données ont été supprimées.",
                 "error-message": "Pas de données trouvées."
             },
+            "batchDetails": {
+                "title": "Description de lot",
+                "user-name": "Nom d'utilisateur",
+                "document-uri": "Uri du Document"
+            },
             "dataTable": {
                 "target-object": "Objet cible",
                 "list-data": "Date",
@@ -1375,7 +1331,7 @@
                 "choosen-provenance": "Provenance choisie",
                 "selected-file": "Fichier sélectionné",
                 "no-selected-file": "Aucun fichier sélectionné",
-                "csv-file-placeholder": "Déposez le CSV de données ici ou sélectionner un fichier..",
+                "csv-file-placeholder": "Déposer un fichier CSV de données ici ou sélectionner un fichier...",
                 "csv-file-drop-placeholder": "Déposez le CSV de données ici ...",
                 "data-duplicated": "Données dupliquées",
                 "data-not-imported": "Données non importées. Une erreur s'est produite durant le processus d'importation",
@@ -1395,7 +1351,7 @@
             "dataHelp": {
                 "exceptedFormat": "Format attendu",
                 "objectId": "Objet scientifique",
-                "title": "Générer un gabarit de données",
+                "title": "Générer un gabarit d'import de données",
                 "required": "Requis : oui",
                 "variables": "Variable(s)",
                 "variables-associated": "Variables associées à l'expérimentation",
@@ -1410,10 +1366,10 @@
                 "variable-data-help": "Variable value (Real number, text or Date)",
                 "columns": "Colonnes du fichier CSV",
                 "file-rules": "Règles d'édition du CSV",
-                "objectId-help": "Nom ou l'URI de l'objet scientifique",
-                "targetId-help": "Nom ou l'URI du target (ex: object scientifique)",
-                "experiment-help": "Nom ou l'URI de l'expérimentation",
-                "device-help": "Nom ou l'URI du device",
+                "objectId-help": "Nom ou URI de l'objet scientifique",
+                "targetId-help": "Nom ou URI du target (ex: objet scientifique)",
+                "experiment-help": "Nom ou URI de l'expérimentation",
+                "device-help": "Nom ou URI du device",
                 "variable-help": "Nom de la variable 1",
                 "variables-help": "Autres noms de variables",
                 "downloadTemplate": "Télécharger le modèle de fichier CSV",
@@ -1439,7 +1395,7 @@
                 }
             },
             "dataTemplate": {
-                "annotationHelp": "Annotation (Sur l'object cible)"
+                "annotationHelp": "Annotation (Sur l'objet cible)"
             },
             "dataValidationReport": {
                 "errorLine": "Ligne",
@@ -1504,13 +1460,21 @@
                 "tooLargeDataset": "Jeu de données trop volumineux : '{sizeMax}' observations attendues, '{nbLinesToImport}' observations soumises",
                 "invalidAnnotationErrors": "La colonne cible (Target) doit être remplie pour annoter."
             },
+            "resultModalView": {
+                "title": "Rapport de l'insertion des données",
+                "data-imported": "observations ont été importées avec succès",
+                "datum-imported": "Observation importée avec succès",
+                "annotations-imported": "annotations ont été importées avec succès",
+                "annotation-imported": "Annotation importée avec succès"
+            },
             "dataTemplateForm": {
                 "help": "Le bouton est désactivé si aucune variable n'est sélectionnée",
                 "with-raw-data": "Avec colonnes 'raw data' (données brutes)",
+                "with-raw-data-help": "Ajoute une colonne \"raw_data\" à droite de chaque variable. Elle contient la liste des valeurs brutes (mesures répétées) ayant servi à calculer la valeur de la variable, séparées par des virgules (ex : 20.3,20.4,20.5).",
                 "raw-data": "Données brutes",
                 "type-list": "Liste de ",
                 "raw-data-example": "Données brutes (ex : 20.3,20.4,20.5)",
-                "select-columns": "Sélectionnez les colonnes optionnelles dont vous avez besoin",
+                "select-columns": "Sélectionner les colonnes optionnelles dont vous avez besoin",
                 "select-variables": "Sélectionnez les variables dont vous avez besoin",
                 "target-device-required": "La provenance sélectionnée ne contient pas de device, vous devez donc ajouter la colonne \"target\" ou \"device\"",
                 "example": {
@@ -1521,10 +1485,17 @@
                     "date": "(format: AAAA-MM-JJ)",
                     "boolean": "(format: true/false)"
                 },
-                "variable-not-found-error": "Variable non trouvée. Veuillez verifier que la variable est bien importée.",
+                "variable-not-found-error": "Variable non trouvée. Veuillez vérifier que la variable est bien importée.",
                 "with-prov-used": "Avec colonnes 'prov used'",
+                "with-prov-used-help": "Ajoute une colonne \"prov_used\" (entité utilisée) pour indiquer, pour chaque ligne, l'URI du fichier de données ou de l'objet scientifique à partir duquel la donnée a été produite. Plusieurs URIs peuvent être séparées par des virgules.",
                 "prov_used": "Entité utilisée - URI d'un fichier de données",
-                "prov-used-exemple": "URI d'un fichier de données ou d'un objet scientifique"
+                "prov-used-exemple": "URI d'un fichier de données ou d'un objet scientifique",
+                "columns": {
+                    "experiment": "Expérimentation",
+                    "target": "Cible",
+                    "device": "Équipement",
+                    "object_annotation": "Annotation"
+                }
             }
         },
         "datafile": {
@@ -1543,8 +1514,7 @@
             "fileName-placeholder": "Saisir un nom de fichier",
             "imagesView": "Visualisation",
             "filters": {
-                "rdfType-placeholder": "Sélectionner le type de fichier",
-                "provenance": "Provenance"
+                "rdfType-placeholder": "Sélectionner le type de fichier"
             },
             "list-title": "Fichiers de données",
             "list": {
@@ -1557,7 +1527,6 @@
                 "filename": "Nom du fichier",
                 "format": "Format",
                 "object": "Objet cible",
-                "provenance": "Provenance",
                 "rdfType": "Type",
                 "selected": "Fichiers de données selectionnés",
                 "selected-all": "Tous les fichiers",
@@ -1575,7 +1544,6 @@
                 "fileDX": "Fichier",
                 "fileDX-help": "Insérer un fichier au format JCAMP-DX, JDX, DX. Un fichier peut comporter une infinité d'échantillons à condition d'avoir créé au préalable les OS dans envibis.",
                 "fileSpectraCSV-help": "Insérer un fichier de spectres au format CSV avec le séparateur tabulation. Un fichier peut comporter une infinité d'échantillons à condition d'avoir créé au préalable les OS dans envibis.",
-                "provenance": "Provenance",
                 "targets": "Cible(s)",
                 "targets-help": "Liste d'URI des ressources concernées par le document",
                 "type": "Type",
@@ -1665,9 +1633,9 @@
                     "objectProperty": "Relation vers un objet",
                     "inheritedType": "Type hérité du parent",
                     "data-type": "Type de donnée",
-                    "dataProperty-help": "Propriété associant une valeur (nombre,date,chaîne de caractères, etc) à une ressource(ex: équipement, object scientifique, évenement) ",
+                    "dataProperty-help": "Propriété associant une valeur (nombre,date,chaîne de caractères, etc) à une ressource(ex: équipement, objet scientifique, évenement) ",
                     "object-type": "Classe d'objet",
-                    "objectProperty-help": "Propriété liant une ressource(ex: équipement, object scientifique, évenement) à une autre ressource",
+                    "objectProperty-help": "Propriété liant une ressource(ex: équipement, objet scientifique, évenement) à une autre ressource",
                     "range": "Portée",
                     "parent-help": "Parent",
                     "label": {
@@ -1702,6 +1670,7 @@
                 "qudt": "Les modèles Quantities, Units, Dimensions and Data Types (QUDT) sont fondés sur l’analyse dimensionnelle exprimée dans le langage OWL (Web Ontology Language). L’approche dimensionnelle relie chaque unité à un système d’unités de base à l’aide de facteurs numériques et d’un vecteur d’exposants défini sur un ensemble de dimensions fondamentales.",
                 "xsd": "Découvrez les langages de schémas XML.",
                 "XSD-placehorlder": {
+                    "XSDStringInput-placeholder": "Saisir du texte, ex : Opensilex",
                     "XSDLongStringInput-placeholder": "Saisissez un texte long, ex : OpenSILEX est un système d'information guidé par des ontologies, conçu pour les données issues des sciences de la vie ",
                     "XSDIntegerInput-placeholder": "Saisir un nombre entier, ex : 8611",
                     "XSDDecimalInput-placeholder": "Saisir un nombre décimal, ex : 8611.53",
@@ -1919,8 +1888,7 @@
         "dateDiff": "La date du champ {_field_} ne doit pas être antérieur à la date de début",
         "nameFiltered": "Le {_field_} ne doit pas contenir -,+,=,<,>,=,?,/,*,&",
         "existingProperty": "Cette {_field_} est déjà existante",
-        "refuseOperators": "Pas applicable",
-        "champs-input-dec": "Le champs décimal est obligatoire"
+        "refuseOperators": "Pas applicable"
     },
     "icon": {
         "component": {
@@ -1998,7 +1966,6 @@
         "date": "Date",
         "value": "Valeur",
         "variable": "Variable",
-        "provenance": "Provenance",
         "provenance-placeholder": "Sélectionner une provenance",
         "germplasm-group": "Groupe de ressources génétiques",
         "germplasm-group-placeholder": "Sélectionner un groupe de ressources génétiques",
@@ -2016,5 +1983,88 @@
         "export-long-help": "Une ligne représente une observation (identique au tableau de résultat)",
         "batch-uri": "URI de batch",
         "uri-placeholder": "Entrer une partie d'une uri"
+    },
+    "ExperimentDataVisualisationView": {
+        "missingFilters": "Sélectionnez au moins un objet scientifique et une variable."
+    },
+    "DataVisuGraphic": {
+        "menu": "Options du graphique",
+        "scatterPlotView": "Mode nuage de points",
+        "chartLineView": "Mode courbe",
+        "fullscreen": "Plein écran",
+        "download": "Télécharger l'image",
+        "resetZoom": "Réinitialiser le zoom",
+        "help": "Aide du graphique",
+        "name": "Nom",
+        "eventBegin": "Début",
+        "eventEnd": "Fin",
+        "eventOngoing": "en cours",
+        "addEvent": "Ajouter un événement",
+        "annotateData": "Annoter la donnée",
+        "imageSeriesName": "Images / {serie}"
+    },
+    "DataVisualisation": {
+        "datatypeMessage": "Le type de donnée de la variable {variable} est {datatype}. Pour le moment, seuls les types decimal ou entier sont acceptés.",
+        "dataLimit": "Il y a {total} données pour {serie}. Seules les {limit} premières données sont affichées.",
+        "showEvents": "Voir les événements",
+        "events": "Événements",
+        "variablePlaceholder": "Sélectionner une variable",
+        "missingVariable": "Sélectionnez une variable."
+    },
+    "VisuImageCard": {
+        "menu": "Options de l'image",
+        "details": "Détails",
+        "annotationDetails": "Détails des annotations",
+        "annotate": "Annoter l'image",
+        "hide": "Masquer",
+        "annotated": "Cette image a des annotations"
+    },
+    "VisuImagePanel": {
+        "annotationsTitle": "Annotations de l'image"
+    },
+    "VariableVisualizationTab": {
+        "missingDevices": "Sélectionnez au moins un appareil."
+    },
+    "Histogram": {
+        "graphicInformations": "Ajoutez des informations concernant vos données, leur localisation par exemple",
+        "period": {
+            "day": "Dernières 24 heures",
+            "week": "Dernière semaine",
+            "month": "Dernier mois",
+            "year": "Dernière année"
+        }
+    },
+    "VariableVisualizationTile": {
+        "clickToViewGraphic": "Cliquez pour visualiser le graphique"
+    },
+    "DataVisuDetails": {
+        "provenance": "Provenance",
+        "data": "Donnée"
+    },
+    "VariableView": {
+        "name": "La variable",
+        "title": "Variables",
+        "type": "Variable",
+        "description": "Gérer et configurer les variables, entités, caractéristiques, méthodes et unités",
+        "add-variable": "Ajouter une variable",
+        "entity": "Entité",
+        "add-entity": "Ajouter une entité",
+        "entity-placeholder": "Plante",
+        "entityOfInterest": "Entité d'intérêt",
+        "add-entityOfInterest": "Ajouter un niveau d'observation",
+        "entityOfInterest-placeholder": "Canopée",
+        "characteristic": "Caractéristique",
+        "add-characteristic": "Ajouter une caractéristique",
+        "characteristic-placeholder": "Hauteur",
+        "method": "Méthode",
+        "add-method": "Ajouter une méthode",
+        "method-placeholder": "Analyse d'image",
+        "unit": "Unité/Echelle",
+        "add-unit": "Ajouter une unité",
+        "groupVariable": "Groupe de variables",
+        "groupVariableAssociated": "Groupe de variables associées",
+        "add-groupVariable": "Ajouter un groupe de variables",
+        "no-var-provided": "Aucune variable associée",
+        "associated-data-error": "Données sont associées à cette variable"
     }
 }

@@ -1,35 +1,20 @@
 <template>
-  <div>
-    <n-space class="listActionButtons">
-      <n-dropdown
-        trigger="hover"
-        placement="bottom-start"
-        :options="displayDropdownOptions"
-        @select="onDisplayDropdownSelect"
-      >
-        <n-button size="small" class="greenThemeColor">
-          {{ t('component.common.display') }}
-        </n-button>
-      </n-dropdown>
-
-      <n-dropdown
-        trigger="hover"
-        placement="bottom-start"
-        :options="actionsDropdownOptions"
-        :disabled="selectedCount === 0"
-        @select="onActionsDropdownSelect"
-      >
-        <n-button
-          size="small"
-          :disabled="selectedCount === 0"
-          :class="selectedCount === 0 ? 'btn-disabled' : 'greenThemeColor'"
-        >
-          {{ t('component.common.actions') }}
-        </n-button>
-      </n-dropdown>
-
-      <div class="displayAndListSelectionCount">
-        <div v-if="paginationInfo.hasResults">
+  <n-layout-content class="provenance-content">
+    <TableAsyncView
+      ref="tableRef"
+      :show-count="false"
+      :searchMethod="searchDatafiles"
+      :countMethod="countDatafiles"
+      :fields="fields"
+      defaultSortBy="name"
+      :isSelectable="true"
+      labelNumberOfSelectedRow="component.datafile.list.selected"
+      :showActions="true"
+      :actionsOptions="actionsDropdownOptions"
+      @action-select="onActionsDropdownSelect"
+    >
+      <template #count>
+        <div v-if="paginationInfo.hasResults" class="totalCountDisplay">
           <strong>
             <span class="ml-1">
               {{
@@ -62,25 +47,8 @@
             </span>
           </strong>
         </div>
+      </template>
 
-        <span> | </span>
-
-        <span>
-          {{ t('component.datafile.list.selected') }} :
-          <span class="badge badge-pill greenThemeColor">{{ selectedCount }}</span>
-        </span>
-      </div>
-    </n-space>
-
-    <TableAsyncView
-      ref="tableRef"
-      :searchMethod="searchDatafiles"
-      :countMethod="countDatafiles"
-      :fields="fields"
-      defaultSortBy="name"
-      :isSelectable="true"
-      labelNumberOfSelectedRow="component.datafile.list.selected"
-    >
       <template #cell(target)="{ data }">
         <UriLink
           :uri="data.item.target"
@@ -158,7 +126,7 @@
       ref="eventCsvForm"
       :targets="selectedUris"
     />
-  </div>
+  </n-layout-content>
 </template>
 
 <script setup lang="ts">
@@ -168,7 +136,7 @@ import { computed, inject, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useStore } from 'vuex'
-import { NButton, NButtonGroup, NDropdown, NSpace, NP } from 'naive-ui'
+import {NButtonGroup, NLayoutContent} from 'naive-ui'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type { ProvenanceGetDTO, ResourceTreeDTO } from 'opensilex-core/index'
 import type HttpResponse from 'opensilex-core/HttpResponse'
@@ -279,7 +247,7 @@ const fields = computed(() => {
     },
     {
       key: 'provenance',
-      label: t('component.datafile.list.provenance'),
+      label: t('component.common.provenance'),
       sortable: false
     },
     {
@@ -297,12 +265,6 @@ const fields = computed(() => {
 
   return baseFields
 })
-
-const selectedCount = computed(() => {
-  return (tableRef.value?.getSelected?.() ?? []).length
-})
-
-const onlySelected = computed(() => !!tableRef.value?.onlySelected)
 
 const paginationInfo = computed(() => {
   const hasResults = currentPageItemCount.value > 0
@@ -326,20 +288,6 @@ const paginationInfo = computed(() => {
     hasResults: true
   }
 })
-
-const displayDropdownOptions = computed(() => [
-  {
-    label: onlySelected.value
-      ? t('component.datafile.list.selected-all')
-      : t('component.common.selected-only'),
-    key: 'onlySelected'
-  },
-  { type: 'divider', key: 'd1' },
-  {
-    label: t('component.common.resetSelected'),
-    key: 'resetSelected'
-  }
-])
 
 const actionsDropdownOptions = computed(() => {
   const options: any[] = [
@@ -618,16 +566,6 @@ function redirectToDetail(uri: string) {
   emit('redirectToDetail')
 }
 
-function resetSelected() {
-  tableRef.value?.resetSelection?.()
-  tableRef.value?.resetSelected?.()
-}
-
-function clickOnlySelected() {
-  tableRef.value?.toggleOnlySelected?.()
-  tableRef.value?.clickOnlySelected?.()
-}
-
 function updateSelectedUris() {
   selectedUris.value = []
   for (const select of tableRef.value?.getSelected?.() ?? []) {
@@ -643,18 +581,7 @@ function createEvents() {
   })
 }
 
-function onDisplayDropdownSelect(key: string) {
-  switch (key) {
-    case 'onlySelected':
-      clickOnlySelected()
-      break
-    case 'resetSelected':
-      resetSelected()
-      break
-  }
-}
-
-function onActionsDropdownSelect(key: string) {
+function onActionsDropdownSelect(key: string | number) {
   switch (key) {
     case 'export':
       exportDataFileModal.value?.show?.()
@@ -747,8 +674,6 @@ function deleteDatafile(uri: string) {
 
 defineExpose({
   refresh,
-  resetSelected,
-  clickOnlySelected,
   updateSelectedUris,
   createEvents,
   redirectToDetail,
@@ -757,30 +682,14 @@ defineExpose({
 </script>
 
 <style scoped>
-.btn-disabled {
-  background-color: #e0e0e0 !important;
-  color: #2e2e2e !important;
-  border: none !important;
-  cursor: not-allowed;
+.datafile-list :deep(.listActionButtons) {
+  min-height: 28px;
+  margin: 8px 0;
 }
 
-.listActionButtons {
-  position: relative;
-  display: flex;
-  gap: 0 !important;
-  margin-bottom: 10px;
-}
-
-.displayAndListSelectionCount {
+.totalCountDisplay {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.countButton {
-  color: #00A28C;
-
 }
 
 .totalCountDetailButton {

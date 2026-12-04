@@ -68,7 +68,7 @@
               <FormSelector
                   label="component.skos.relation"
                   helpMessage="component.skos.relation-help"
-                  placeholder="component.skos.no-relation"
+                  :placeholder="t('component.skos.no-relation')"
                   path="relation"
                   v-model:selected="form.relation"
                   :options="options"

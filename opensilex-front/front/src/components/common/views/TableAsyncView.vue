@@ -1,100 +1,101 @@
 <template>
+  <n-space
+      class="listActionButtons"
+  >
+    <!-- Dropdown Affichage / sélection -->
+    <n-dropdown
+        v-if="isSelectable"
+        trigger="hover"
+        placement="bottom-end"
+        :options="displayDropdownOptions"
+        @select="onDisplayDropdownSelect"
+    >
+      <n-button size="small" class="greenThemeColor">
+        {{ t('TableAsyncView.display') }}
+      </n-button>
+    </n-dropdown>
+
+    <!-- Dropdown Actions -->
+    <n-dropdown
+        v-if="!noActions"
+        trigger="hover"
+        placement="bottom-end"
+        :options="actionsDropdownOptions"
+        :disabled="selectedCount === 0"
+        @select="onActionsDropdownSelect"
+    >
+      <n-button
+          size="small"
+          :disabled="selectedCount === 0"
+          :class="selectedCount === 0 ? 'btn-disabled' : 'greenThemeColor'"
+      >
+        {{ t('component.common.actions') }}
+      </n-button>
+    </n-dropdown>
+
+    <!-- Boutons supplémentaires propres à la liste -->
+    <slot name="actionButtons"></slot>
+
+    <!-- Affichage Counts / sélection -->
+    <div class="displayAndListSelectionCount">
+      <div v-if="showCount || slots.count">
+        <!-- Compteur remplaçable par la liste (ex. total chargé à la demande) -->
+        <slot name="count">
+          <div v-if="paginationInfo.hasResults">
+            <strong>
+              <span class="ml-1">
+                {{ t('component.common.list.pagination.nbEntries', {
+                  limit: paginationInfo.start,
+                  offset: paginationInfo.end,
+                  totalRow: n(paginationInfo.total)
+                }) }}
+              </span>
+            </strong>
+          </div>
+          <div v-else>
+            <strong>
+              <span class="ml-1">
+                {{ t('component.common.list.pagination.noEntries') }}
+              </span>
+            </strong>
+          </div>
+        </slot>
+      </div>
+      <template v-if="isSelectable">
+        <span v-if="showCount || slots.count"> | </span>
+        <n-p>
+          {{ t('TableAsyncView.selected') }} :
+          <span class="badge badge-pill greenThemeColor">{{ selectedCount }}</span>
+        </n-p>
+      </template>
+    </div>
+  </n-space>
   <LoadingOverlay :show="isSearching">
     <div class="card">
-      <!-- Header si table sélectionnable -->
-      <div
-        v-if="isSelectable && showHeaderCount && tableRef"
-        class="card-header d-flex justify-content-between align-items-center"
-      >
-        <div>
-          <h3 class="d-inline me-2">
-            <OVLIcon
-              :icon="iconNumberOfSelectedRow"
-              class="title-icon"
-            />
-            {{ t(labelNumberOfSelectedRow) }}
-          </h3>
-          <span
-            v-if="!maximumSelectedRows && selectMode !== 'single'"
-            class="badge rounded-pill greenThemeColor"
-          >
-            {{ numberOfSelectedRows }}
-          </span>
-          <span
-            v-else-if="selectMode !== 'single'"
-            class="badge rounded-pill greenThemeColor"
-            :title="t(badgeHelpMessage)"
-          >
-            {{ numberOfSelectedRows }}/{{ maximumSelectedRows }}
-          </span>
-          <slot
-            name="selectableTableButtons"
-            :numberOfSelectedRows="numberOfSelectedRows"
-          ></slot>
-        </div>
-      </div>
-
-      <!-- Header si non sélectionnable -->
-      <div
-        v-if="!isSelectable && tableRef"
-        class="d-flex justify-content-end"
-      >
-        <!-- <opensilex-NbElementPerPageSelector @change="onNbElementPerPageChange" /> -->
-      </div>
-
-      <!-- Export slot -->
-      <div v-if="totalRow > 0">
-        <slot name="export"></slot>
-      </div>
-
-      <div v-if="showCount">
-        <div v-if="totalRow > 0">
-          <strong>
-            <span class="ml-1">
-              {{
-                t('component.common.list.pagination.nbEntries', {
-                  limit: start,
-                  offset: end,
-                  totalRow: n(total),
-                })
-              }}
-            </span>
-          </strong>
-        </div>
-        <div v-else>
-          <strong>
-            <span class="ml-1">{{ t('component.common.list.pagination.noEntries') }}</span>
-          </strong>
-        </div>
-      </div>
-
-      <!-- <n-p>
-        {{ t('TableAsyncView.selected')}} : <span class="badge badge-pill greenThemeColor">{{ checkedRowKeys.length }} </span>
-      </n-p> -->
-
       <!-- Table with Naive UI -->
       <n-config-provider :theme-overrides="nThemeOverrides">
         <n-data-table
-          ref="tableRef"
-          :columns="naiveColumns"
-          :data="tableData"
-          :loading="isSearching"
-          :pagination="pagination"
-          :remote="true"
-          :striped="true"
-          :row-key="(row) => row.uri"
-          @row-click="onRowClickedSafe"
-          :row-props="
+            class="colTab"
+            ref="tableRef"
+            :columns="naiveColumns"
+            :data="tableData"
+            :loading="isSearching"
+            :pagination="pagination"
+            :remote="true"
+            :striped="true"
+            :row-key="(row) => row.uri"
+            :row-props="
             (row) => ({
               style: row.__isDetailsRow ? '' : 'cursor: pointer',
+              onClick: props.selectMode === 'single' ? () => onRowClickedSafe(row) : undefined
             })
           "
-          :checked-row-keys="checkedRowKeys"
-          @update:checked-row-keys="onCheckedRowKeysChange"
-          @update:page="onPageChange"
-          @update:page-size="onPageSizeChange"
-          :sorter="defaultSorter"
-          @update:sorter="onSortChange"
+            :checked-row-keys="checkedRowKeys"
+            @update:checked-row-keys="onCheckedRowKeysChange"
+            @update:page="onPageChange"
+            @update:page-size="onPageSizeChange"
+            :sorter="defaultSorter"
+            @update:sorter="onSortChange"
         />
       </n-config-provider>
     </div>
@@ -102,17 +103,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, nextTick, onMounted, ref, useSlots } from 'vue';
-import { useRoute } from 'vue-router';
-import { useI18n } from 'vue-i18n';
-import type { NamedResourceDTO } from 'opensilex-core/model/namedResourceDTO';
+import {computed, inject, nextTick, onMounted, ref, useSlots} from 'vue';
+import {useRoute} from 'vue-router';
+import {useI18n} from 'vue-i18n';
+import type {NamedResourceDTO} from 'opensilex-core/model/namedResourceDTO';
 import OpenSilexVuePlugin from '../../../models/OpenSilexVuePlugin';
 import type HttpResponse from '../../../lib/HttpResponse';
-import { OpenSilexResponse } from 'opensilex-core/HttpResponse';
-import { DataTableRowKey, GlobalThemeOverrides, NDataTable, NConfigProvider } from 'naive-ui';
+import {OpenSilexResponse} from 'opensilex-core/HttpResponse';
+import {DataTableRowKey, GlobalThemeOverrides, NDataTable, NConfigProvider, NSpace, NDropdown, NButton, type DropdownOption} from 'naive-ui';
 import LoadingOverlay from '@/components/layout/LoadingOverlay.vue';
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
-import { TableField } from '@/components/common/views/TableField';
+import {TableField} from '@/components/common/views/TableField';
 
 export type RowWithData<T> = {
   item: T & {
@@ -139,13 +139,15 @@ const props = withDefaults(defineProps<{
   showHeaderCount?: boolean;
   allowOnlySelected?: boolean; // optionnel, par défaut false
   showActions?: boolean; // pour bouton dropdown actions groupées
+  actionsOptions?: DropdownOption[];
 }>(), {
   defaultPageSize: 20,
   showCount: true,
   isSelectable: false,
   showHeaderCount: true,
   allowOnlySelected: false,
-  showActions: false
+  showActions: false,
+  actionsOptions: () => []
 });
 
 //  Injections
@@ -170,6 +172,7 @@ const selectedRowIndex = ref<number | null>(null);
 const checkedRowKeys = ref<DataTableRowKey[]>([]);
 const selectedUriSet = ref<Set<string>>(new Set());
 const selectedCache = ref<Map<string, any>>(new Map()); // uri -> objet complet
+const selectedCount = computed(() => numberOfSelectedRows.value);
 
 const emit = defineEmits<{
   (e: 'select', item: NamedResourceDTO): void;
@@ -177,7 +180,24 @@ const emit = defineEmits<{
   (e: 'row-selected', count: number): void;
   (e: 'refreshed'): void;
   (e: 'selectall', selected: NamedResourceDTO[]): void;
+  (e: 'action-select', key: string | number): void;
 }>();
+
+type DisplayAction = 'onlySelected' | 'resetSelected';
+
+const noActions = computed(() => !props.isSelectable || !props.showActions || props.actionsOptions.length === 0);
+
+const displayDropdownOptions = computed<DropdownOption[]>(() => [
+  {
+    key: 'onlySelected' satisfies DisplayAction,
+    label: onlySelected.value
+      ? t('TableAsyncView.all')
+      : t('component.common.selected-only'),
+  },
+  { key: 'resetSelected' satisfies DisplayAction, label: t('component.common.resetSelected') },
+]);
+
+const actionsDropdownOptions = computed<DropdownOption[]>(() => props.actionsOptions);
 
 const defaultSorter = ref({
   columnKey: props.defaultSortBy || 'name',
@@ -197,10 +217,6 @@ const nThemeOverrides: GlobalThemeOverrides = {
 const routeArr = computed(() => route.path.split('/'));
 
 onMounted(() => {
-  if (props.isSelectable && props.selectMode !== 'single') {
-    props.fields.unshift({ key: 'select', isSelect: true });
-  }
-
   // attendre que la table soit générée pour appeler et remplir de données
   nextTick(() => {
     if (tableRef.value) {
@@ -208,6 +224,20 @@ onMounted(() => {
     }
   });
 });
+
+//#region Event handlers
+function onDisplayDropdownSelect(key: DisplayAction) {
+  if (key === 'onlySelected') {
+    toggleOnlySelected();
+  } else {
+    resetSelection();
+  }
+}
+
+function onActionsDropdownSelect(key: string | number) {
+  emit('action-select', key);
+}
+//#endregion
 
 function onCheckedRowKeysChange(newKeys: DataTableRowKey[]) {
   checkedRowKeys.value = newKeys;
@@ -222,8 +252,8 @@ function onCheckedRowKeysChange(newKeys: DataTableRowKey[]) {
       selectedUriSet.value.delete(uri);
       selectedCache.value.delete(uri);
       emit(
-        'unselect',
-        dataList.value.find((x: any) => x.uri === uri)
+          'unselect',
+          dataList.value.find((x: any) => x.uri === uri)
       );
     }
   }
@@ -260,6 +290,14 @@ function onRowClickedSafe(row: any) {
 }
 
 function onRowClicked(item: NamedResourceDTO) {
+  // In single-selection mode, select the clicked row directly.
+  if (props.selectMode === 'single') {
+    selectedItems.value = [item];
+    numberOfSelectedRows.value = 1;
+    emit('select', item);
+    return;
+  }
+
   const idx = selectedItems.value.findIndex((it) => item.uri === it.uri);
 
   if (idx >= 0) {
@@ -304,9 +342,7 @@ const paginationInfo = computed(() => {
   };
 });
 
-const start = computed(() => paginationInfo.value.start);
-const end = computed(() => paginationInfo.value.end);
-const total = computed(() => paginationInfo.value.total);
+
 // const hasResults = computed(() => paginationInfo.value.hasResults);
 
 async function refresh() {
@@ -367,8 +403,8 @@ function getOrderBy(): string[] {
   if (sortBy.value) {
     let orderByText = sortBy.value + '=';
     if (
-      props.fieldKeyToSortableModelLabelMap &&
-      props.fieldKeyToSortableModelLabelMap[sortBy.value]
+        props.fieldKeyToSortableModelLabelMap &&
+        props.fieldKeyToSortableModelLabelMap[sortBy.value]
     ) {
       orderByText = props.fieldKeyToSortableModelLabelMap[sortBy.value] + '=';
     }
@@ -425,7 +461,16 @@ function loadData() {
         pageSize: pagination.value.pageSize,
       })
       .then((http: HttpResponse<OpenSilexResponse<any[]>>) => {
-        totalRow.value = http.response.metadata.pagination.totalCount;
+        const paginationMetadata = http.response.metadata.pagination;
+        if (paginationMetadata.totalCount > 0) {
+          totalRow.value = paginationMetadata.totalCount;
+        } else {
+          // Search without total count (hasNextPage strategy): expose one more page when a next page exists
+          totalRow.value =
+            pagination.value.pageSize * (currentPage.value - 1) +
+            http.response.result.length +
+            (paginationMetadata.hasNextPage ? 1 : 0);
+        }
         pageSize.value = pagination.value.pageSize;
         pagination.value.itemCount = totalRow.value;
         isSearching.value = false;
@@ -456,7 +501,7 @@ function getPaginationInfo() {
   const start = total === 0 ? 0 : (page - 1) * size + 1;
   const end = Math.min(page * size, total);
 
-  return { start, end, total, hasResults: total > 0 };
+  return {start, end, total, hasResults: total > 0};
 }
 
 function getCurrentPage() {
@@ -547,7 +592,7 @@ const naiveColumns = computed(() => {
 
           return (valA ?? 0) - (valB ?? 0);
         }
-      : undefined,
+        : undefined,
     render: (row: any, index: number) => {
       if (row.__isDetailsRow) {
         if (colIndex !== 0) {
@@ -555,33 +600,35 @@ const naiveColumns = computed(() => {
         }
 
         return slots['row-details']
-          ? slots['row-details']!({
+            ? slots['row-details']!({
               data: {
                 item: row.__parent,
                 index,
               },
             })
-          : null;
+            : null;
       }
 
       return slots[`cell(${field.key})`]
-        ? slots[`cell(${field.key})`]!({
+          ? slots[`cell(${field.key})`]!({
             data: {
               item: row,
               index,
             },
           })
-        : row[field.key];
+          : row[field.key];
     },
     colSpan: (row: any) => {
       if (row.__isDetailsRow) {
-        return colIndex === 0 ? props.fields.length + (props.isSelectable ? 1 : 0) : 0;
+        return colIndex === 0
+          ? props.fields.length + (props.isSelectable && props.selectMode !== 'single' ? 1 : 0)
+          : 0;
       }
       return 1;
     },
   }));
 
-  if (props.isSelectable) {
+  if (props.isSelectable && props.selectMode !== 'single') {
     return [{ type: 'selection' }, ...dynamicCols];
   }
 
@@ -640,12 +687,37 @@ defineExpose({
   cursor: pointer;
 }
 
+.btn-disabled {
+  background-color: #e0e0e0 !important;
+  color: #2e2e2e !important;
+  border: none !important;
+  cursor: not-allowed;
+}
+
+.listActionButtons {
+  position: relative;
+  display: flex;
+  gap: 0 !important;
+  min-height: 28px;
+  margin: 8px 0;
+}
+
+.displayAndListSelectionCount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .table-active {
   background-color: rgba(0, 163, 141, 0.1);
 }
 
 .title-icon {
   position: relative;
+}
+
+.colTab :deep(table) {
+  word-break: revert;
 }
 </style>
 
@@ -654,8 +726,12 @@ defineExpose({
 en:
     TableAsyncView:
         selected: Selected Elements
+        display: Display
+        all: All elements
 fr:
     TableAsyncView:
         selected: Élements Sélectionnés
+        display: Affichage
+        all: Tous les éléments
 
 </i18n>

@@ -3,13 +3,13 @@
     <div class="two-cols">
       <!-- Infos principales -->
       <div>
-        <opensilex-Card :no-footer="true" :label="t('component.common.informations')" icon="bi-clipboard">
+        <Card :no-footer="true" :label="t('component.common.informations')" icon="bi-clipboard">
           
           <!-- Boutons -->  
           <template #rightHeader>
-            <opensilex-EditButton
+            <EditButton
               v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID) && displayLocalActions"
-              label="VariableDetails.edit"
+              label="component.variable.edit"
               variant="outline-primary"
               @click="showEditForm"
               :small="true"
@@ -20,24 +20,24 @@
               ref="variableForm"
               :createTitle="'component.variable.add'"
               :editTitle="'component.variable.edit'"
-              @onUpdate="$emit('onUpdate', $event)"
+              @onUpdate="emit('onUpdate')"
             />
 
-            <opensilex-InteroperabilityButton
+            <InteroperabilityButton
               v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID) && displayLocalActions"
-              label="VariableDetails.edit-references"
+              label="component.variable.edit-references"
               @click="skosReferences?.show?.()"
               :small="true"
             />
 
-            <opensilex-ExternalReferencesModalForm
+            <ExternalReferencesModalForm
               v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
               ref="skosReferences"
               v-model:references="mutableVariable"
               @onUpdate="update"
             />
 
-            <opensilex-DeleteButton
+            <DeleteButton
               v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_DELETE_ID) && displayLocalActions"
               @click="deleteVariable"
               label="component.common.list.buttons.delete"
@@ -46,47 +46,47 @@
           </template>
 
           <template #body>
-            <opensilex-UriView
+            <UriView
               v-if="mutableVariable && mutableVariable.uri"
               :uri="mutableVariable.uri"
               :allowCopy="true"
             />
-            <opensilex-StringView
+            <StringView
               label="component.common.name"
               :value="mutableVariable?.name"
             />
-            <opensilex-StringView
+            <StringView
               label="component.variable.altName"
               :value="mutableVariable?.alternative_name"
             />
-            <opensilex-TextView
+            <TextView
               label="component.common.description"
               :value="mutableVariable?.description"
             />
 
             <div v-if="mutableVariable?.from_shared_resource_instance">
-              <opensilex-UriView
+              <UriView
                 title="component.sharedResourceInstances.label"
                 :uri="mutableVariable.from_shared_resource_instance.apiUrl"
                 :value="mutableVariable.from_shared_resource_instance.label"
               />
             </div>
 
-            <opensilex-MetadataView
+            <MetadataView
               v-if="mutableVariable?.publisher?.uri"
               :publisher="mutableVariable.publisher"
               :publicationDate="mutableVariable.publication_date"
               :lastUpdatedDate="mutableVariable.last_updated_date"
             />
           </template>
-        </opensilex-Card>
+        </Card>
       </div>
 
       <!-- Structure -->
       <div>
-        <opensilex-Card :no-footer="true" :label="t('VariableDetails.structure')" icon="bi-clipboard">
+        <Card :no-footer="true" :label="t('component.variable.structure')" icon="bi-clipboard">
           <template #body>
-            <opensilex-UriView
+            <UriView
               title="component.variable.entity.entity"
               v-if="mutableVariable?.entity"
               :value="mutableVariable.entity.name"
@@ -94,14 +94,14 @@
               :to="getEntityPath()"
               :allowCopy="true"
             />
-            <opensilex-UriView
+            <UriView
               title="component.variable.entityOfInterest.entityOfInterest"
               :value="mutableVariable?.entity_of_interest ? mutableVariable.entity_of_interest.name : undefined"
               :uri="mutableVariable?.entity_of_interest ? mutableVariable.entity_of_interest.uri : undefined"
               :to="mutableVariable?.entity_of_interest ? getInterestEntityPath() : undefined"
               :allowCopy="true"
             />
-            <opensilex-UriView
+            <UriView
               title="component.variable.characteristic.characteristic"
               v-if="mutableVariable?.characteristic"
               :value="mutableVariable.characteristic.name"
@@ -109,7 +109,7 @@
               :to="getCharacteristicPath()"
               :allowCopy="true"
             />
-            <opensilex-UriView
+            <UriView
               title="component.variable.method.method"
               v-if="mutableVariable?.method"
               :value="mutableVariable.method.name"
@@ -117,7 +117,7 @@
               :to="getMethodPath()"
               :allowCopy="true"
             />
-            <opensilex-UriView
+            <UriView
               title="component.variable.unit.unit"
               v-if="mutableVariable?.unit"
               :value="mutableVariable.unit.name"
@@ -126,32 +126,32 @@
               :allowCopy="true"
             />
           </template>
-        </opensilex-Card>
+        </Card>
       </div>
     </div>
 
     <div class="two-cols mt-3">
       <!-- Références SKOS -->
       <div>
-        <opensilex-Card label="component.skos.ontologies-references-label" icon="fa#globe-americas" :no-footer="true">
+        <Card label="component.skos.ontologies-references-label" icon="fa#globe-americas" :no-footer="true">
             
           <template #body>
-            <opensilex-ExternalReferencesDetails :skosReferences="mutableVariable" />
+            <ExternalReferencesDetails :skosReferences="mutableVariable" />
           </template>
-        </opensilex-Card>
+        </Card>
       </div>
 
       <!-- Avancé -->
       <div>
-        <opensilex-Card :no-footer="true" :label="t('VariableDetails.advanced')" icon="bi-clipboard">
+        <Card :no-footer="true" :label="t('component.variable.advanced')" icon="bi-clipboard">
           <template #body>
-            <opensilex-UriListView
+            <UriListView
               v-if="!isGermplasmMenuExcluded"
               label="component.common.species"
               :list="speciesList"
               :allowCopy="true"
             />
-            <opensilex-StringView
+            <StringView
             label="component.variable.dataType.data-type"
             :value="mutableVariable?.datatype
                         ? opensilex.getVariableDatatypeLabel(mutableVariable.datatype)
@@ -159,27 +159,27 @@
             />
                 <!-- :value="mutableVariable?.datatype ? t(`${mutableVariable.datatype}`) : ''" -->
 
-            <opensilex-StringView
+            <StringView
               label="component.variable.timeInterval.time-interval"
               :value="mutableVariable?.time_interval"
             />
-            <opensilex-StringView
+            <StringView
               label="component.variable.samplingInterval.sampling-interval"
               :value="mutableVariable?.sampling_interval"
             />
-            <opensilex-UriView
+            <UriView
               v-if="mutableVariable?.trait"
-              title="VariableForm.trait-uri"
+              title="component.variable.trait-uri"
               :uri="mutableVariable.trait"
               :url="mutableVariable.trait"
             />
-            <opensilex-StringView
+            <StringView
               v-if="mutableVariable?.trait"
-              label="VariableForm.trait-name"
+              label="component.variable.trait-name"
               :value="mutableVariable.trait_name"
             />
           </template>
-        </opensilex-Card>
+        </Card>
       </div>
     </div>
   </div>
@@ -202,6 +202,17 @@ import type {
   VariableDetailsDTO,
   VariableUpdateDTO
 } from 'opensilex-core/index';
+import Card from "@/components/common/views/Card.vue";
+import EditButton from "@/components/common/buttons/EditButton.vue";
+import InteroperabilityButton from "@/components/common/buttons/InteroperabilityButton.vue";
+import ExternalReferencesModalForm from "@/components/common/external-references/ExternalReferencesModalForm.vue";
+import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
+import UriView from "@/components/common/views/UriView.vue";
+import StringView from "@/components/common/views/StringView.vue";
+import TextView from "@/components/common/views/TextView.vue";
+import MetadataView from "@/components/common/views/MetadataView.vue";
+import ExternalReferencesDetails from "@/components/common/external-references/ExternalReferencesDetails.vue";
+import UriListView from "@/components/common/views/UriListView.vue";
 
 // Props / Emits
 const props = withDefaults(defineProps<{
@@ -213,7 +224,7 @@ const props = withDefaults(defineProps<{
 });
 
 const emit = defineEmits<{
-  (e: 'onUpdate', v: VariableDetailsDTO): void
+  onUpdate: []
 }>();
 
 // Services & env
@@ -240,7 +251,6 @@ const skosReferences = ref<any>(null);
 // Listes & flags
 const speciesList = computed(() => {
   const v = mutableVariable.value;
-  console.log("mutableVariable : ", mutableVariable)
   if (!v?.species) return [];
   return v.species.map((s: any) => ({
     uri: s.uri,
@@ -269,7 +279,7 @@ function update(updatedVar: VariableDetailsDTO) {
   variablesService.updateVariable(formatted).then(() => {
     const message = `${t('VariableView.name')} ${formatted.name} ${t('component.common.success.update-success-message')}`;
     opensilex.showSuccessToast(message);
-    emit('onUpdate', updatedVar);
+    emit('onUpdate');
   }).catch(opensilex.errorHandler);
 }
 
@@ -354,30 +364,3 @@ function getUnitPath() {
   }
 }
 </style>
-
-<i18n>
-en:
-  VariableDetails:
-    title: Detailled variable view
-    entity-name: Entity name
-    characteristic-name: Characteristic name
-    method-name: Method name
-    unit-name: Unit name
-    structure: Structure
-    advanced: Advanced information
-    edit: Edit variable
-    edit-references: Edit references
-    visualization: Device associated Data Visualization
-fr:
-  VariableDetails:
-    title: Vue détaillée de la variable
-    entity-name: Nom d'entité
-    characteristic-name: Nom de la caractéristique
-    method-name: Nom de méthode
-    unit-name: Nom d'unité
-    structure: Structure
-    advanced: Informations avancées
-    edit: Editer la variable
-    edit-references: Editer les références
-    visualization: Visualisation des données associées à un appareil
-</i18n>

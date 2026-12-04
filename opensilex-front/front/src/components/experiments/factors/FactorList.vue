@@ -55,7 +55,7 @@
         $t(data.name)
       }}</template>
       <template v-slot:head(category)="{ data }">{{ $t(data.label) }}</template>
-      <!-- <template v-slot:head(uri)="{data}">{{$t(data.label)}}</template> -->
+       <template v-slot:head(uri)="{data}">{{$t(data.label)}}</template>
       <template v-slot:head(actions)="{ data }">{{ $t(data.label) }}</template>
       <template v-slot:cell(name)="{ data }">
         <UriLink
@@ -66,7 +66,7 @@
       </template>
       <template v-slot:cell(category)="{ data }"
         ><span class="capitalize-first-letter">{{
-          opensilex.getFactorCategoryName(data.value)
+          opensilex.getFactorCategoryName(data.item.category)
         }}</span></template
       >
       <template v-slot:cell(actions)="{ data }">
@@ -104,7 +104,6 @@
 <script setup lang="ts">
 
 // @ts-ignore
-import {FactorsfactorService} from "core/index";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import ExperimentSelector from "@/components/experiments/ExperimentSelector.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
@@ -157,10 +156,6 @@ onBeforeUnmount(() => {
   langUnwatcher?.()
 })
 
- function beforeDestroy() {
-    langUnwatcher();
-  }
-
   const user = computed(() => {
     return store.state.user
   })
@@ -203,21 +198,17 @@ const credentials = computed(() => {
       filter.experiment = props.experiment;
     }
   }
-const emit = defineEmits(['onDetails', 'onDelete', 'onDetails', 'onInteroperability', 'onEdit'])
+const emit = defineEmits(['onDetails', 'onDelete', 'onInteroperability', 'onEdit'])
 
 function onDetails(uri: string) {
   emit('onDetails', uri)
 }
 
-function created() {
-  const query: any = route.query
+resetFilters()
 
-  resetFilters()
-
-  for (const [key] of Object.entries(filter)) {
-    if (query[key]) {
-      filter[key] = decodeURIComponent(query[key] as string)
-    }
+for (const [key] of Object.entries(filter)) {
+  if (route.query[key]) {
+    filter[key] = decodeURIComponent(route.query[key] as string)
   }
 }
 
@@ -279,7 +270,7 @@ const tableRef = useTemplateRef<InstanceType<typeof TableAsyncView>>('tableRef')
       opensilex.prepareGetParameter(filter.name), // name
       opensilex.prepareGetParameter(filter.description), // description
       opensilex.prepareGetParameter(filter.category), // category
-      opensilex.prepareGetParameter(filter.experiment), // experiment
+      opensilex.prepareGetParameter(props.experiment ?? filter.experiment), // experiment
       options.orderBy, // orderBy
       options.currentPage, // page
       options.pageSize // pageSize

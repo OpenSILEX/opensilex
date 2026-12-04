@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="person-list bg-white">
     <StringFilter
         v-model:filter.sync="filter"
         @update="updateFilter()"
@@ -121,3 +121,4 @@ defineExpose({
 })
 
 </script>
+

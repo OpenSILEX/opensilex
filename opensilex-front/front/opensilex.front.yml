@@ -84,7 +84,7 @@ menu:
             - scientific-objects-access
           icon: bi#bi-bullseye
           title: component.menu.scientificObjects
-          description: ScientificObjectList.description
+          description: component.scientificObjects.description
       - id: variables
         label: component.menu.variables
         route:
@@ -323,7 +323,7 @@ routes:
         component: opensilex-ExperimentScientificObjects
         # Tabs of the detail panel of the selected scientific object, rendered by the router-view of ExperimentScientificObjects
         children:
-          - path: ''
+          - path: 'details'
             component: opensilex-ScientificObjectDetailProperties
             name: ExperimentScientificObjectDetails
           - path: events
@@ -388,8 +388,8 @@ routes:
 
   - path: /variable/annotations/:uri
     component: opensilex-VariableView
-  # - path: /variable/visualization/:uri
-  #   component: opensilex-VariableView
+  - path: /variable/visualization/:uri
+    component: opensilex-VariableView
   - path: /variable/documents/:uri
     component: opensilex-VariableView
 
@@ -420,8 +420,8 @@ routes:
   #   component: opensilex-GermplasmDetails
   # - path: /germplasm/documents/:uri
   #   component: opensilex-GermplasmDetails
-  # - path: /germplasm/group
-  #   component: opensilex-GermplasmGlobalView
+  - path: /germplasm/group
+    component: opensilex-GermplasmGlobalView
 
   - path: /factor/create
     component: opensilex-FactorForm
@@ -469,7 +469,7 @@ routes:
     credentials: [ ]
     icon: ik#ik-target
     title: component.menu.scientificObjects
-    description: ScientificObjectList.description
+    description: component.scientificObjects.description
     rdfType: vocabulary:ScientificObject
     children:
       - path: ''

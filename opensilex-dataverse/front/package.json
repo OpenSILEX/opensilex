@@ -18,6 +18,7 @@
         "check:outdated": "npm outdated || cd ."
     },
     "devDependencies": {
+        "@intlify/unplugin-vue-i18n": "6.0.8",
         "vite": "^8.2.2",
         "vue-i18n": "^11.4.24",
         "vue-router": "^4.6.5"

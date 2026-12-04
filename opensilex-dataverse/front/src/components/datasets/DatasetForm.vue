@@ -1,12 +1,12 @@
 <template>
-    <opensilex-Modal ref="modalRef">
+    <Modal ref="modalRef">
         <template #header>
-            <opensilex-FormHeader :title="formTitle" icon="ik#ik-file-text" />
+            <FormHeader :title="formTitle" icon="ik#ik-file-text" />
         </template>
 
         <n-form ref="formRef" :model="form" :rules="rules" label-placement="top" :show-label="false">
             <n-form-item path="description.datasetUri">
-                <opensilex-UriForm
+                <UriForm
                     v-model:uri="form.description.datasetUri"
                     v-model:generated="uriGenerated"
                     label="DatasetForm.uri"
@@ -15,7 +15,7 @@
             </n-form-item>
 
             <n-form-item path="description.experiment">
-                <opensilex-ExperimentSelector
+                <ExperimentSelector
                     :key="experimentSelectorRefreshKey"
                     v-model:experiments="form.description.experiment"
                     :required="true"
@@ -24,7 +24,7 @@
             </n-form-item>
 
             <n-form-item path="description.title">
-                <opensilex-InputForm
+                <InputForm
                     v-model:value="form.description.title"
                     :required="true"
                     label="DatasetForm.title"
@@ -34,7 +34,7 @@
             </n-form-item>
 
             <n-form-item path="description.productionDate">
-                <opensilex-DateForm
+                <DateForm
                     v-model:value="form.description.productionDate"
                     :required="true"
                     label="DatasetForm.productionDate"
@@ -43,7 +43,7 @@
             </n-form-item>
 
             <n-form-item path="description.authors">
-                <opensilex-PersonSelector
+                <PersonSelector
                     class="person-selector"
                     v-model:persons="form.description.authors"
                     :multiple="true"
@@ -54,7 +54,7 @@
             </n-form-item>
 
             <n-form-item path="description.contacts">
-                <opensilex-PersonSelector
+                <PersonSelector
                     class="person-selector"
                     v-model:persons="form.description.contacts"
                     :multiple="true"
@@ -66,7 +66,7 @@
             </n-form-item>
 
             <n-form-item path="description.datasetLanguage">
-                <opensilex-FormSelector
+                <FormSelector
                     v-model:selected="form.description.datasetLanguage"
                     :options="datasetAvailableLanguages"
                     :required="true"
@@ -77,7 +77,7 @@
             </n-form-item>
 
             <n-form-item path="description.datasetMetadataLanguage">
-                <opensilex-FormSelector
+                <FormSelector
                     v-model:selected="form.description.datasetMetadataLanguage"
                     :options="datasetAvailableMetadataLanguages"
                     :required="true"
@@ -88,7 +88,7 @@
             </n-form-item>
 
             <n-form-item path="description.dataverseAlias">
-                <opensilex-InputForm
+                <InputForm
                     v-model:value="form.description.dataverseAlias"
                     :required="true"
                     label="DatasetForm.dataverseAlias"
@@ -99,7 +99,7 @@
             </n-form-item>
 
             <n-form-item path="description.dataverseAPIKey">
-                <opensilex-InputForm
+                <InputForm
                     v-model:value="form.description.dataverseAPIKey"
                     :required="true"
                     label="DatasetForm.dataverseAPIKey"
@@ -111,9 +111,9 @@
         </n-form>
 
         <template #footer>
-            <opensilex-FormFooter @cancel="hide" @submit="submit" />
+            <FormFooter @cancel="hide" @submit="submit" />
         </template>
-    </opensilex-Modal>
+    </Modal>
 </template>
 
 <script setup lang="ts">
@@ -126,7 +126,15 @@ import type HttpResponse from "@dataverse/lib/HttpResponse";
 import type { OpenSilexResponse } from "@dataverse/lib/HttpResponse";
 import OesoDataverse from "@dataverse/ontology/OesoDataverse";
 import type OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
-import type Modal from "@/components/common/views/Modal.vue";
+import Modal from "@/components/common/views/Modal.vue";
+import FormHeader from "@/components/common/forms/FormHeader.vue";
+import UriForm from "@/components/common/forms/UriForm.vue";
+import ExperimentSelector from "@/components/experiments/ExperimentSelector.vue";
+import InputForm from "@/components/common/forms/InputForm.vue";
+import DateForm from "@/components/common/forms/DateForm.vue";
+import PersonSelector from "@/components/persons/PersonSelector.vue";
+import FormSelector from "@/components/common/forms/FormSelector.vue";
+import FormFooter from "@/components/common/forms/FormFooter.vue";
 import type { SelectorItem } from "@/components/common/forms/CustomTreeselect.vue";
 import useModalFormLogic, {
     type ModalFormEmits,

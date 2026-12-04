@@ -1,6 +1,6 @@
 <template>
     <div>
-        <opensilex-PageHeader
+        <PageHeader
             :hasIcon="false"
             :hasImage="true"
             :imageSrc="rechercheDataGouvLogo"
@@ -9,20 +9,20 @@
             class="detail-element-header"
         />
 
-        <opensilex-PageActions v-if="canModify" class="dataset-actions">
+        <PageActions v-if="canModify" class="dataset-actions">
             <div class="dataset-action-buttons">
-                <opensilex-HelpButton :small="true" class="helpButton" label="DatasetList.help-button" @click="helpModal?.show()" />
-                <opensilex-CreateButton label="DatasetList.add" @click="datasetForm?.showCreateForm()" />
+                <HelpButton :small="true" class="helpButton" label="DatasetList.help-button" @click="helpModal?.show()" />
+                <CreateButton label="DatasetList.add" @click="datasetForm?.showCreateForm()" />
             </div>
             <span class="d-inline-flex align-items-center gap-2 mb-3 me-3">
                 <img :src="opensilex.getResourceURI('images/construction.png')" alt="" class="wip-icon" />
                 <span>{{ t("DatasetList.betaText") }}</span>
             </span>
-        </opensilex-PageActions>
+        </PageActions>
 
-        <opensilex-PageContent>
+        <PageContent>
             <n-layout has-sider>
-                <opensilex-SearchFiltersSidebar
+                <SearchFiltersSidebar
                     v-model:filtersCollapsed="filtersCollapsed"
                     :activeFiltersCount="activeFiltersCount"
                     @refresh="refresh"
@@ -40,7 +40,7 @@
                     <n-collapse>
                         <n-collapse-item :title="t('component.common.advanced-search-title')" name="advanced">
                             <n-form-item class="compact-form-item">
-                                <opensilex-ExperimentSelector
+                                <ExperimentSelector
                                     v-model:experiments="filters.experiment"
                                     label="DatasetList.filter.experiment"
                                     :placeholder="t('DatasetList.filter.experiment-placeholder')"
@@ -48,24 +48,24 @@
                                 />
                             </n-form-item>
                             <n-form-item class="compact-form-item">
-                                <opensilex-PersonSelector
+                                <PersonSelector
                                     class="person-selector"
                                     v-model:persons="filters.authors"
                                     label="DatasetList.filter.author"
                                 />
                             </n-form-item>
                             <n-form-item class="compact-form-item">
-                                <opensilex-CheckboxForm
+                                <CheckboxForm
                                     v-model:value="filters.deprecated"
                                     title="DatasetList.filter.deprecated"
                                 />
                             </n-form-item>
                         </n-collapse-item>
                     </n-collapse>
-                </opensilex-SearchFiltersSidebar>
+                </SearchFiltersSidebar>
 
                 <n-layout-content>
-                    <opensilex-TableAsyncView
+                    <TableAsyncView
                         ref="tableRef"
                         :fields="fields"
                         :searchMethod="searchDatasets"
@@ -73,7 +73,7 @@
                         defaultSortBy="title"
                     >
                         <template #cell(uri)="{ data }">
-                            <opensilex-UriLink
+                            <UriLink
                                 :to="{ path: '/document/details/' + encodeURIComponent(data.item.uri) }"
                                 :uri="data.item.uri"
                                 :value="data.item.title"
@@ -81,7 +81,7 @@
                         </template>
 
                         <template #cell(experiment)="{ data }">
-                            <opensilex-UriLink
+                            <UriLink
                                 v-if="data.item.targets?.[0]"
                                 :to="{ path: '/experiment/details/' + encodeURIComponent(data.item.targets[0]) }"
                                 :uri="data.item.targets[0]"
@@ -91,7 +91,7 @@
 
                         <template #cell(authors)="{ data }">
                             <span v-for="(author, index) in data.item.authors || []" :key="author">
-                                <opensilex-PersonContact :personContact="authorMap.get(author)" />
+                                <PersonContact :personContact="authorMap.get(author)" />
                                 <span v-if="index + 1 < (data.item.authors || []).length">, </span>
                             </span>
                         </template>
@@ -102,14 +102,14 @@
 
                         <template #cell(actions)="{ data }">
                             <n-button-group size="small">
-                                <opensilex-DeprecatedButton
+                                <DeprecatedButton
                                     v-if="canModify"
                                     :deprecated="data.item.deprecated"
                                     :disabled="pendingDeprecations.has(data.item.uri)"
                                     :small="true"
                                     @click="deprecatedDocument(data.item.uri)"
                                 />
-                                <opensilex-Button
+                                <Button
                                     v-if="data.item.source"
                                     :small="true"
                                     icon="bi-link-45deg"
@@ -119,14 +119,14 @@
                                 />
                             </n-button-group>
                         </template>
-                    </opensilex-TableAsyncView>
+                    </TableAsyncView>
                 </n-layout-content>
             </n-layout>
-        </opensilex-PageContent>
+        </PageContent>
 
-        <opensilex-Modal ref="helpModal" modalSize="xl" :hideHeader="true" :hideFooter="true">
+        <Modal ref="helpModal" modalSize="xl" :hideHeader="true" :hideFooter="true">
             <DataverseHelp @hideBtnIsClicked="helpModal?.hide()" />
-        </opensilex-Modal>
+        </Modal>
 
         <DatasetForm
             v-if="canModify"
@@ -154,8 +154,21 @@ import OesoDataverse from "@dataverse/ontology/OesoDataverse";
 import DatasetForm from "@dataverse/components/datasets/DatasetForm.vue";
 import DataverseHelp from "@dataverse/components/datasets/DataverseHelp.vue";
 import type OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
-import type TableAsyncView from "@/components/common/views/TableAsyncView.vue";
-import type Modal from "@/components/common/views/Modal.vue";
+import PageHeader from "@/components/layout/PageHeader.vue";
+import PageActions from "@/components/layout/PageActions.vue";
+import HelpButton from "@/components/common/buttons/HelpButton.vue";
+import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import PageContent from "@/components/layout/PageContent.vue";
+import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
+import ExperimentSelector from "@/components/experiments/ExperimentSelector.vue";
+import PersonSelector from "@/components/persons/PersonSelector.vue";
+import CheckboxForm from "@/components/common/forms/CheckboxForm.vue";
+import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
+import UriLink from "@/components/common/views/UriLink.vue";
+import PersonContact from "@/components/persons/PersonContact.vue";
+import DeprecatedButton from "@/components/common/buttons/DeprecatedButton.vue";
+import Button from "@/components/common/buttons/Button.vue";
+import Modal from "@/components/common/views/Modal.vue";
 
 //#region Public
 const emit = defineEmits<{

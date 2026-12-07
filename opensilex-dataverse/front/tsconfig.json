@@ -18,10 +18,21 @@
         "typeRoots": ["node_modules"],
    
         "paths": {
+            "vue": ["../../opensilex-front/front/node_modules/vue"],
+            "@vue/*": ["../../opensilex-front/front/node_modules/@vue/*"],
+            "@dataverse/*": ["src/*"],
             "opensilex-security": ["../../opensilex-security/front/src"],
+            "opensilex-security/*": [
+                "../../opensilex-security/front/src/*",
+                "../../opensilex-security/front/src/lib/*"
+            ],
             "opensilex-core": ["../../opensilex-core/front/src"],
+            "opensilex-core/*": [
+                "../../opensilex-core/front/src/*",
+                "../../opensilex-core/front/src/lib/*"
+            ],
             "@/*": [
-                "src/*"
+                "../../opensilex-front/front/src/*"
             ]
         },
         "lib": [

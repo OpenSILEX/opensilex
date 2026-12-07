@@ -45,6 +45,7 @@
         }
     },
     "DatasetList": {
+        "betaText": "This functionality is still in beta",
         "help-button": "Help",
         "title": "Title",
         "productionDate": "Production Date",

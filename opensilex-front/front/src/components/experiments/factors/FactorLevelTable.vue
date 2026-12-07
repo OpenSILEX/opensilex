@@ -1,15 +1,15 @@
 <template>
       <h6 class="mb-3">
         <strong
-        >{{ $t("component.menu.experimentalDesign.factorLevels") }}
+        >{{ t("component.menu.experimentalDesign.factorLevels") }}
           <span class="required">*</span></strong
         >
       </h6>
-      <p>{{ $t("component.experiment.associated-factor-help") }}</p>
+      <p>{{ t("component.experiment.associated-factor-help") }}</p>
       <p v-if="editMode" class="divHelpMsg">
-        {{ $t("component.menu.experimentalDesign.factorLevel-alert-help") }}
+        {{ t("component.menu.experimentalDesign.factorLevel-alert-help") }}
       </p>
-          <!-- <p>{{$t('component.common.tabulator.add-multiple')}}</p> -->
+          <!-- <p>{{t('component.common.tabulator.add-multiple')}}</p> -->
   <n-button-group size="small" class="btn-group btn-group-sm">
   <n-space>
     <n-button
@@ -18,7 +18,7 @@
         @click="csvExport"
         type="primary"
     >
-      {{ $t("component.common.import-files.csv-template") }}
+      {{ t("component.common.import-files.csv-template") }}
     </n-button>
 
       <CSVInputFile
@@ -34,7 +34,7 @@
         @click="resetTable"
         type="secondary"
     >
-      {{ $t("component.common.tabulator.reset-table") }}
+      {{ t("component.common.tabulator.reset-table") }}
     </n-button>
 
     <n-button
@@ -44,7 +44,7 @@
         :small="false"
         type="tertiary"
     >
-      {{ $t("component.experiment.factor-level-add") }}
+      {{ t("component.experiment.factor-level-add") }}
     </n-button>
   </n-space>
   </n-button-group>
@@ -219,7 +219,7 @@ function cellActions(evt: any, clickedCell: any): void {
 
     let factorLevelUri = row.getCell("uri").getValue();
 
-    if (factorLevels.value.length == 1) {
+    if (factorLevels.value.length == 0) {
       opensilex.showWarningToast(
           t("component.factorLevel.errors.minimum-factor-level")
       );
@@ -333,7 +333,6 @@ function resetTable(): void {
 }
 
 function addEmptyRow(): void {
-  console.debug("Add row", "empty row", hasEmptyValue());
   if (!hasEmptyValue()) {
     factorLevels.value.push({
       uri: null,

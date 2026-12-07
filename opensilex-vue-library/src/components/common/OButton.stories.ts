@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import OVLButton from "./OVLButton.vue";
+import OButton from "./OButton.vue";
 
 const meta = {
-  title: "Library/OVLButton",
-  component: OVLButton,
+  title: "Library/OButton",
+  component: OButton,
   tags: ["common"],
   argTypes: {
     variant: {
@@ -19,7 +19,7 @@ const meta = {
   args: {
     onclick: () => alert("button clicked")
 },
-} satisfies Meta<typeof OVLButton>;
+} satisfies Meta<typeof OButton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

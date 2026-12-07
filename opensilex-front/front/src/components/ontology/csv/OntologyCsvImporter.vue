@@ -13,7 +13,7 @@
               <i>
                 <h4 class="mb-0">
                   <slot name="icon">
-                    <OVLIcon icon="fa#eye" class="icon-title" />
+                    <OIcon icon="fa#eye" class="icon-title" />
                   </slot>
                   <span>{{ t(title) }}</span>
                 </h4>
@@ -172,7 +172,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref, inject } from 'vue'
 import { NModal, NCard, NUpload, NUploadDragger } from 'naive-ui'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'

@@ -11,22 +11,22 @@
       >
       </CreateButton>
       <!-- Export button-->
-      <OVLButton
+      <OButton
           @click="exportModal.show()"
           class="createButton greenThemeColor"
           icon="bi-download"
           :small="false"
           :label="t('component.data.view.buttons.export')"
-      ></OVLButton>
+      ></OButton>
       <!-- Delete by batch button -->
-      <OVLButton
+      <OButton
           @click="deleteByBatchModal.show()"
           class="createButton greenThemeColor"
           icon="fa#trash-alt"
           :small="false"
           :label="t('component.data.view.buttons.delete-by-batch')"
           :disabled="false"
-      ></OVLButton>
+      ></OButton>
     </PageActions>
 
 
@@ -267,7 +267,7 @@ import DataList from "@/components/data/DataList.vue";
 import PageActions from "@/components/layout/PageActions.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import ExperimentSelector from "@/components/experiments/ExperimentSelector.vue";
 import VariableSelectorWithFilter from "@/components/variables/views/VariableSelectorWithFilter.vue";

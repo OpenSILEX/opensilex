@@ -9,19 +9,19 @@
       @csvImported="onCsvImported()"
     >
       <template #icon>
-        <OVLIcon icon="bi#bi-bullseye" class="icon-title"/>
+        <OIcon icon="bi#bi-bullseye" class="icon-title"/>
       </template>
       <template #help>
         <ScientificObjectImportHelp></ScientificObjectImportHelp>
       </template>
       <template #generator>
         <div class="col-12 col-md-2">
-          <OVLButton
+          <OButton
             class="mr-2 greenThemeColor"
             :small="false"
             @click="templateGenerator.show()"
             :label="t('component.common.import-files.generate-template')"
-          ></OVLButton>
+          ></OButton>
           <OntologyCsvTemplateGenerator
             ref="templateGenerator"
             :baseType="$opensilex.Oeso.SCIENTIFIC_OBJECT_TYPE_URI"
@@ -48,8 +48,8 @@ import {DescriptionGeneratorInformation} from "../../components/ontology/csv/Ont
 import GenerateEventTemplate from "../../components/events/form/csv/GenerateEventTemplate.vue";
 import {computed, inject, ref} from "vue";
 import { useI18n } from "vue-i18n";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import {MOVE_DESCRIPTION_GENERATOR_BY_HEADER} from "@/components/events/form/csv/EventTemplateConstants";
 import ScientificObjectImportHelp from "@/components/scientificObjects/ScientificObjectImportHelp.vue";
 

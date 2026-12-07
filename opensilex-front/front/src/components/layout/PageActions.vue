@@ -32,7 +32,7 @@
           class="btn mr-2 h-100 back-button"
           @click="returnTo ? router.push(returnTo) : router.go(-1)"
         >
-          <OVLIcon
+          <OIcon
             class="icon-title back-button-icon"
             icon="fa#fa-solid fa-list-check"
           />
@@ -55,7 +55,7 @@ import { computed }  from 'vue';
 import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n';
 import {useRouter} from "vue-router";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 const props = defineProps<{
   returnToTitle?: string;

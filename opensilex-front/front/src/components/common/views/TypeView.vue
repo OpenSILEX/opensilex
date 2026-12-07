@@ -2,7 +2,7 @@
   <div class="static-field">
     <span :class="['field-view-title', customClass]">{{ t("component.common.type") }}</span>
     <span class="static-field-line">
-      <OVLIcon :icon="$opensilex?.getRDFIcon(type)" />
+      <OIcon :icon="$opensilex?.getRDFIcon(type)" />
        &nbsp;
       <UriLink
         v-if="copyableTypeUri"
@@ -19,7 +19,7 @@
 import { inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import OpenSilexVuePlugin from '../../models/OpenSilexVuePlugin';
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 
 const props = defineProps<{

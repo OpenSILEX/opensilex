@@ -2,7 +2,7 @@
   <div class="flex justify-between items-center">
     <h4>
       <slot name="icon">
-        <OVLIcon :icon="icon" class="icon-title" v-if="icon" />
+        <OIcon :icon="icon" class="icon-title" v-if="icon" />
       </slot>
       {{ title }}
     </h4>
@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import HelpButton from "@/components/common/buttons/HelpButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 
 const props = withDefaults(

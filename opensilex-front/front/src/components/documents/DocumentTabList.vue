@@ -58,7 +58,7 @@
                     @click="() => deprecatedDocument(data.item.uri)"
                     :small="true"
                   />
-                  <OVLButton
+                  <OButton
                     v-if="!data.item.source"
                     component="DocumentDetails"
                     @click="() => loadFile(data.item.uri, data.item.title, data.item.format)"
@@ -67,7 +67,7 @@
                     icon="bi-download"
                     variant="outline-info"
                   />
-                  <OVLButton
+                  <OButton
                     v-if="data.item.source"
                     @click="() => browseSource(data.item.source)"
                     :label="t('DocumentTabList.browseSource')"
@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import { ref, computed, watch, onMounted, nextTick, inject, useTemplateRef } from 'vue'
 import { useStore } from 'vuex'
 import { useRoute } from 'vue-router'

@@ -15,13 +15,13 @@
           class="createButton"
       ></CreateButton>
 
-      <OVLButton
+      <OButton
           @click="exportCSV(true)"
           class="createButton greenThemeColor"
           icon="bi-download"
           :disabled="soTree?.nodeList.length === 0"
           :label='t("component.menu.experimentalDesign.btn-exportAll")'
-      ></OVLButton>
+      ></OButton>
 
       <ScientificObjectCSVImporter
           ref="importForm"
@@ -127,7 +127,7 @@
             <n-card class="treePanel">
               <div class="card-header">
                 <h3 class="d-inline">
-                  <OVLIcon icon="bi#bi-bullseye" class="title-icon"></OVLIcon>
+                  <OIcon icon="bi#bi-bullseye" class="title-icon"></OIcon>
                   {{ t("component.experiment.selected-scientific-object" +
                     "") }}
                 </h3>&nbsp;
@@ -209,7 +209,7 @@
 
             <n-card v-if="selected" class="selectedCard">
               <h5>
-                <OVLIcon icon="bi#bi-bullseye" class="title-icon"></OVLIcon>
+                <OIcon icon="bi#bi-bullseye" class="title-icon"></OIcon>
                 <slot name="name">&nbsp;{{ selected.name }}</slot>
               </h5>
 
@@ -281,9 +281,9 @@ import {PositionsService} from "opensilex-core/api/positions.service";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import PageActions from "@/components/layout/PageActions.vue";
 import PageContent from "@/components/layout/PageContent.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import TreeViewAsync from "@/components/common/views/TreeViewAsync.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import AddChildButton from "@/components/common/buttons/AddChildButton.vue";

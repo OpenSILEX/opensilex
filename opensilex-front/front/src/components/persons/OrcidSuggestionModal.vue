@@ -4,7 +4,7 @@
       <div class="flex justify-between items-center">
         <h4>
           <slot name="icon">
-            <OVLIcon icon="bi#bi-card-checklist" class="icon-title"/>
+            <OIcon icon="bi#bi-card-checklist" class="icon-title"/>
           </slot>
           {{ t('component.person.orcid-suggestion.title') }}
         </h4>
@@ -76,13 +76,13 @@
 
 
     <template #footer>
-      <OVLButton
+      <OButton
           :label="t('component.common.close')"
           class="btn-secondary"
           @click="onCancelButtonClick()"
       />
 
-      <OVLButton
+      <OButton
           :label="t('component.common.validateSelection')"
           class="greenThemeColor"
           @click="onValidateButtonClick()"
@@ -97,8 +97,8 @@ import {NCheckbox} from "naive-ui";
 import {PersonDTO} from "opensilex-security/index";
 import {useI18n} from "vue-i18n";
 import Modal from "@/components/common/views/Modal.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import InputForm from "@/components/common/forms/InputForm.vue";
 import FormInputLabelHelper from "@/components/common/forms/FormInputLabelHelper.vue";
 import FormSelector from "@/components/common/forms/FormSelector.vue";

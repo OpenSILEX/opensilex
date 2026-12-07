@@ -10,16 +10,16 @@
       <template #rightHeader>
         <div class="graphicOptions">
           <n-tag round class="greenThemeColor">
-            <OVLIcon icon="fa#hourglass-half"/>
+            <OIcon icon="fa#hourglass-half"/>
             {{ t(`Histogram.period.${period}`) }}
           </n-tag>
-          <OVLButton
+          <OButton
               class="settingsButton"
               label="component.facility.monitoring.settings"
               icon="fa#cog"
               :small="true"
               @click="histogramSettings?.show()"
-          ></OVLButton>
+          ></OButton>
         </div>
       </template>
 
@@ -58,9 +58,9 @@ import useDataVisualisation, {
   DataSeriesRequest,
   styleDeviceTargetSeries
 } from "@/composables/useDataVisualisation";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import Card from "@/components/common/views/Card.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 /**
  * Graphic of the home dashboard: the data of the variable configured in the front configuration

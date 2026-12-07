@@ -1,5 +1,5 @@
 <template>
-  <OVLButton
+  <OButton
     @click="$emit('click')"
     class="greenThemeColor"
     icon="bi-plus-lg"
@@ -12,7 +12,7 @@
 <script setup lang="ts">
 
 import { useI18n } from "vue-i18n";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 const { t } = useI18n();
 

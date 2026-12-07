@@ -13,7 +13,7 @@
         {{ editMode ? t(editTitle) : t(createTitle) }}
       </div>
 
-      <OVLButton
+      <OButton
         class="greenThemeColorText wizard-help-btn"
         @click="startCurrentStepTutorial"
         :small="true"
@@ -21,16 +21,16 @@
         :label="t('component.tutorial.name')"
       >
         <template v-slot:icon>
-          <OVLIcon icon="fa#question" class="tutoriel-button-icon" />
+          <OIcon icon="fa#question" class="tutoriel-button-icon" />
         </template>
-      </OVLButton>
+      </OButton>
     </div> -->
     <!-- ----------------------------------------- -->
     <template #header>
       <div class="flex justify-between items-center">
         <h4>
           <slot name="icon">
-            <OVLIcon :icon="icon" class="icon-title" />
+            <OIcon :icon="icon" class="icon-title" />
           </slot>
           {{ translatedTitle }}
         </h4>
@@ -119,8 +119,8 @@ import OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import { useI18n } from 'vue-i18n'
 import { NModal, NSteps, NStep, NButton, NSpace } from 'naive-ui'
 import HelpButton from "@/components/common/buttons/HelpButton.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 export type WizardStep = {
   component: any

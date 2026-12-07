@@ -60,14 +60,14 @@
 
           <div v-if="!actionHandler && viewHandler" class="select-side-button">
             <n-button class="greenThemeColor" :title="detailsButtonLabel" @click="viewHandler">
-              <OVLIcon :icon="viewHandlerDetailsVisible ? 'fa#eye-slash' : 'fa#eye'" />
+              <OIcon :icon="viewHandlerDetailsVisible ? 'fa#eye-slash' : 'fa#eye'" />
             </n-button>
           </div>
 
           <div v-else-if="actionHandler" class="select-side-button">
             <n-button class="greenThemeColor" @click="actionHandler">+</n-button>
             <n-button v-if="viewHandler" :title="detailsButtonLabel" @click="viewHandler">
-              <OVLIcon :icon="viewHandlerDetailsVisible ? 'fa#eye-slash' : 'fa#eye'" />
+              <OIcon :icon="viewHandlerDetailsVisible ? 'fa#eye-slash' : 'fa#eye'" />
             </n-button>
           </div>
         </div>
@@ -85,7 +85,7 @@ import useInfiniteScrollSearch from "@/composables/useInfiniteScrollSearch";
 import type OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {useI18n} from "vue-i18n";
 import FormField from "@/components/common/forms/FormField.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 //#region PUBLIC
 const selectedValue = defineModel<string | string[] | null>('selected');

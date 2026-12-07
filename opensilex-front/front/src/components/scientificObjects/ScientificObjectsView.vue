@@ -28,13 +28,13 @@
         @csvImported="soList.refresh()"
       ></ScientificObjectCSVImporter>
 
-      <OVLButton
+      <OButton
           @click="soList?.exportCSV(true)"
           class="createButton greenThemeColor"
           icon="bi-download"
           :disabled="soList?.total === 0"
           :label='t("component.menu.experimentalDesign.btn-exportAll")'
-      ></OVLButton>
+      ></OButton>
     </PageActions>
 
 
@@ -226,7 +226,7 @@ import {
 } from "naive-ui";
 import GermplasmSelector from "@/components/germplasm/GermplasmSelector.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 //#region Constant values
 const $store = useStore();

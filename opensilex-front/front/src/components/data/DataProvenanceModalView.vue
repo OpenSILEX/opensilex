@@ -3,7 +3,7 @@
     <template #header>
       <i>
         <h4>
-          <OVLIcon icon="fa#eye" />
+          <OIcon icon="fa#eye" />
         </h4>
       </i>
     </template>
@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Modal from "@/components/common/views/Modal.vue";

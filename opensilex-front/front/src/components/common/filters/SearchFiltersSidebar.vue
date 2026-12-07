@@ -39,13 +39,13 @@
         <slot>Nothing to show here</slot>
 
         <n-space justify="end" class="mt-2">
-          <OVLButton
+          <OButton
             class="resetButton"
             :label="t('component.common.search.clear-button')"
             icon="bi-x-lg"
             @click="emit('reset')"
           />
-          <OVLButton
+          <OButton
             class="greenThemeColor"
             :label="t('component.common.search.search-button')"
             icon="bi-search"
@@ -59,7 +59,7 @@
 
 <script setup lang="ts">
 
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import {NButton, NForm, NLayoutSider, NSpace} from "naive-ui";
 import {useI18n} from "vue-i18n";
 

@@ -7,7 +7,7 @@
         @click.prevent.stop="copyGeometry(wktValue(value), 'WKT')"
       >
         {{ t('component.geometryWKT') }}
-        <OVLIcon icon="bi#bi-copy" />
+        <OIcon icon="bi#bi-copy" />
       </span>
 
       <span
@@ -16,14 +16,14 @@
         @click.prevent.stop="copyGeometry(geoJsonValue(value), 'GeoJSON')"
       >
         {{ t('component.geometryGeoJSON') }}
-        <OVLIcon icon="bi#bi-copy" />
+        <OIcon icon="bi#bi-copy" />
       </span>
     </div>
   </opensilex-StringView>
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { stringify } from 'wkt';

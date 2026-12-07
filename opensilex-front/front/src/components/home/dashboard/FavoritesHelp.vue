@@ -6,7 +6,7 @@
       </header>
 
       <p>{{ t("FavoritesHelp.body") }}
-      <OVLIcon icon="fa#star" class="sm" /></p>
+      <OIcon icon="fa#star" class="sm" /></p>
 
       <div class="modal-footer">
         <button type="button" class="btn greenThemeColor" @click="hide">
@@ -18,7 +18,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 

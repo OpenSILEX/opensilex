@@ -16,7 +16,7 @@
         <ul class="fav-list">
           <li v-for="(item, index) in favorites" :key="index" class="fav-entry">
             <slot name="icon">
-                <OVLIcon v-if="getIcon(item.type).startsWith('fa#')" :icon="getIcon(item.type)" class="fav-icon" />
+                <OIcon v-if="getIcon(item.type).startsWith('fa#')" :icon="getIcon(item.type)" class="fav-icon" />
                 <i v-else :class="['fav-icon', getIcon(item.type)]"></i>
             </slot>
             <opensilex-UriLink
@@ -27,7 +27,7 @@
               :to="getLink(item.type, item.uri)"
             />
 
-            <OVLButton
+            <OButton
               :label="t('Favorites.delete')"
               icon="bi-x-lg"
               @click="removeFavorite(item.uri)"
@@ -53,8 +53,8 @@ export const FAVORITE_TYPES = [
 ];
 </script>
 <script setup lang="ts">
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref, onMounted, inject } from "vue";
 import { SecurityService } from "opensilex-security/api/security.service";
 import FavoritesHelp from "./FavoritesHelp.vue";

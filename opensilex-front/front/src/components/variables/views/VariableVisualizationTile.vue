@@ -63,17 +63,17 @@
               <div class="graphic-modal-header-actions">
                 <!-- Period badge-->
                 <n-tag v-if="period" round class="greenThemeColor">
-                  <OVLIcon icon="fa#hourglass-half"/>
+                  <OIcon icon="fa#hourglass-half"/>
                   {{ t("component.common.date-time.period-descriptions." + period) }}
                 </n-tag>
 
                 <!-- Settings button -->
-                <OVLButton
+                <OButton
                   label="component.facility.monitoring.settings"
                   class="settingsButton"
                   icon="fa#cog"
                   @click="histogramSettings.show()"
-                ></OVLButton>
+                ></OButton>
               </div>
 
               <div class="d-flex justify-content-center">
@@ -137,8 +137,8 @@ import Card from "@/components/common/views/Card.vue";
 import TextView from "@/components/common/views/TextView.vue";
 import DateView from "@/components/common/views/DateView.vue";
 import Modal from "@/components/common/views/Modal.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 /**
  * Last data displayed on the tile: the last median (with its value), or the last stored data when there is no data
  * in the default period (then only its date is displayed)

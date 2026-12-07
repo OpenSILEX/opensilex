@@ -18,7 +18,7 @@
             :class="'uri-copy ' + (props.underlineTextForCopy ? 'uri-display-none' : 'uri-copy-string')"
             :title="t(props.copyTextMessage)"
           >
-            <OVLIcon icon="bi#bi-clipboard" />
+            <OIcon icon="bi#bi-clipboard" />
           </button>
         </a>
       </span>
@@ -34,7 +34,7 @@
 </template>
 
 <script lang="ts" setup>
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { inject, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import copy from 'copy-to-clipboard';

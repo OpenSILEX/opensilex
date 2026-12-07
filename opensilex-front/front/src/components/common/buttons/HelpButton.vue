@@ -1,5 +1,5 @@
 <template>
-  <OVLButton
+  <OButton
     @click=" () => emit('click')"
     :label="label && t(label)"
     class="helpButton"
@@ -13,7 +13,7 @@
 <script setup lang="ts">
 
 import { useI18n } from "vue-i18n";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 const { t } = useI18n();
 

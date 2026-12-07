@@ -1,5 +1,5 @@
 <template>
-  <OVLButton
+  <OButton
     @click="$emit('click')"
     variant="outline-primary"
     :small="small"
@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 const { t } = useI18n();
 

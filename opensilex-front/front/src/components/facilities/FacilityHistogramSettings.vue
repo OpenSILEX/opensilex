@@ -2,7 +2,7 @@
   <Modal ref="modal">
     <template #header>
       <h4>
-        <OVLIcon icon="fa#cog" />
+        <OIcon icon="fa#cog" />
         {{ t("component.common.graphs.settings") }}
       </h4>
     </template>
@@ -41,7 +41,7 @@ import {onMounted, ref, Ref, useTemplateRef} from "vue";
 import {useI18n} from "vue-i18n";
 import {NCheckbox, NTooltip} from "naive-ui";
 import DatePeriodPicker, {Period} from "@/components/common/forms/DatePeriodPicker.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import Modal from "@/components/common/views/Modal.vue";
 import FormFooter from "@/components/common/forms/FormFooter.vue";
 

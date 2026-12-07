@@ -41,13 +41,13 @@
         >
           <span class="notificationText" v-html="t(notificationMessageDisplayed)"></span>
           <span class="notificationButtonContainer">
-              <OVLButton
+              <OButton
                   :label="t('component.common.close')"
                   icon="bi-x"
                   :small="true"
                   class="closeNotificationButton"
                   @click="closeNotification()"
-              ></OVLButton>
+              ></OButton>
             </span>
         </div>
 
@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import {ref, computed, onMounted, watch, inject, getCurrentInstance} from 'vue';
 import {useRoute, useRouter} from 'vue-router';
 import {useStore} from 'vuex';

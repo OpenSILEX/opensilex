@@ -137,7 +137,7 @@
               :small="true"
             />
 
-            <OVLButton
+            <OButton
               v-if="!data.item.source"
               component="DocumentDetails"
               @click="() => loadFile(data.item.uri, data.item.title, data.item.format)"
@@ -146,7 +146,7 @@
               icon="bi-download"
               variant="outline-info"
             />
-            <OVLButton
+            <OButton
               v-if="data.item.source"
               @click="() => browseSource(data.item.source)"
               :label="t('component.document.browseSource')"
@@ -172,7 +172,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import { computed, inject, nextTick, onMounted, ref, useTemplateRef, withDefaults } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'

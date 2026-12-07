@@ -28,16 +28,16 @@
           </strong>
 
 
-          <OVLButton
+          <OButton
             :small="true"
             @click="loadTotalCount"
             :label="t('component.common.list.pagination.showTotalCount')"
             class="totalCountDetailButton"
           >
             <template v-slot:icon>
-              <OVLIcon icon="fa#eye" />
+              <OIcon icon="fa#eye" />
             </template>
-          </OVLButton>
+          </OButton>
         </div>
 
         <div v-else>
@@ -83,7 +83,7 @@
 
       <template #cell(actions)="{ data }">
         <n-button-group size="small" class="btn-group btn-group-sm">
-          <OVLButton
+          <OButton
             :disabled="!images_rdf_types.includes(data.item.rdf_type)"
             @click="showImage(data.item)"
             :label="t('component.datafile.list.displayImage')"
@@ -97,7 +97,7 @@
             label="component.datafile.list.details"
             :small="true"
           />
-          <OVLButton
+          <OButton
             @click="deleteDatafile(data.item.uri)"
             :label="t('component.common.delete')"
             :small="true"
@@ -130,8 +130,8 @@
 </template>
 
 <script setup lang="ts">
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { computed, inject, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'

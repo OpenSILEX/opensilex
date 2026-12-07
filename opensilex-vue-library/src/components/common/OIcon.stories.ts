@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import OVLIcon from "./OVLIcon.vue";
+import OIcon from "./OIcon.vue";
 
 const meta = {
-  title: "Library/OVLIcon",
-  component: OVLIcon,
+  title: "Library/OIcon",
+  component: OIcon,
   tags: ["common"],
   argTypes: {
     icon: { control: "text", description: "`fa#<name>` (FontAwesome) or `bi#bi-<name>` (Bootstrap Icons)" },
@@ -13,7 +13,7 @@ const meta = {
       description: "Size for FontAwesome only",
     },
   },
-} satisfies Meta<typeof OVLIcon>;
+} satisfies Meta<typeof OIcon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

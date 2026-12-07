@@ -24,14 +24,14 @@
         type="button"
         @click="clear"
       >
-        <OVLIcon icon="fa#times" />
+        <OIcon icon="fa#times" />
       </button>
     </div>
   </form>
 </template>
 
 <script lang="ts" setup>
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref, watch, onMounted, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";

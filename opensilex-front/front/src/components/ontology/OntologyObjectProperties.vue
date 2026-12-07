@@ -33,9 +33,9 @@
                 <span class="mr-3">
                     {{ t("component.ontology.property.properties-targeting-someName", { name: selected.name}) }}
                 </span>
-        <OVLIcon
+        <OIcon
           :icon="incomingPropertiesOpen ? 'fa#chevron-down' : 'fa#chevron-right'"
-        ></OVLIcon>
+        ></OIcon>
       </div>
       <div
         v-show="incomingPropertiesOpen"
@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";
 import {VueJsOntologyExtensionService, VueRDFTypeDTO, VueRDFTypePropertyDTO} from "../../lib";

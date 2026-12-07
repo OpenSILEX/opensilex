@@ -48,7 +48,7 @@
                 role="button"
                 class="m-2 cardAnnotationIcon"
               >
-                <OVLIcon icon="fa#pencil-alt" />
+                <OIcon icon="fa#pencil-alt" />
               </div>
             </template>
             {{ t('ImageSingle.annotate') }}
@@ -61,7 +61,7 @@
                 role="button"
                 class="m-2 cardAdvancedSearchIcon"
               >
-                <OVLIcon v-if="!detailOpen" icon="fa#eye" />
+                <OIcon v-if="!detailOpen" icon="fa#eye" />
                 <i v-else class="bi bi-dash-lg"></i>
               </div>
             </template>
@@ -110,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { computed, inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { NCard, NCollapseTransition, NTooltip } from 'naive-ui'

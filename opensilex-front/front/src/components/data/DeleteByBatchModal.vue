@@ -9,7 +9,7 @@
       <template #header>
         <i>
           <h4>
-            <OVLIcon icon="fa#trash-alt"/>
+            <OIcon icon="fa#trash-alt"/>
             {{ t("component.data.deleteByBatchModal.title") }}
           </h4>
         </i>
@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import {DataService} from "opensilex-core/api/data.service";
 import {NForm, NFormItem} from "naive-ui";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import InputForm from "@/components/common/forms/InputForm.vue";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {useI18n} from "vue-i18n";

@@ -101,7 +101,7 @@
               </n-form-item>
 
               <div class="text-end">
-                <OVLButton
+                <OButton
                     :label="t('component.skos.add')"
                     @click="addRelationsToSkosReferences"
                     class="greenThemeColor"
@@ -117,7 +117,7 @@
         v-if="displayInsertButton"
         class="text-end mt-2"
     >
-      <OVLButton
+      <OButton
           :label="t('component.skos.update')"
           @click="update"
       />
@@ -160,7 +160,7 @@ import AgroportalResults from "@/components/common/external-references/agroporta
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import FormField from "@/components/common/forms/FormField.vue";
 import Card from "@/components/common/views/Card.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 
 const opensilex = inject<OpenSilexVuePlugin>("$opensilex");

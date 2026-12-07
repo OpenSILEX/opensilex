@@ -1,5 +1,5 @@
 <template>
-  <OVLButton
+  <OButton
     @click="$emit('click')"
     variant="outline-info"
     :small="small"
@@ -8,16 +8,16 @@
   >
     <template v-slot:icon>
     <span>
-        <OVLIcon v-if="!deprecated" icon="bi#bi-dash-circle" />
-        <OVLIcon v-else icon="bi#bi-plus-circle" />
+        <OIcon v-if="!deprecated" icon="bi#bi-dash-circle" />
+        <OIcon v-else icon="bi#bi-plus-circle" />
     </span>
     </template>
-  </OVLButton>
+  </OButton>
 </template>
 
 <script setup lang="ts">
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { computed, defineProps, defineEmits } from 'vue'
 import { useI18n } from 'vue-i18n'
 

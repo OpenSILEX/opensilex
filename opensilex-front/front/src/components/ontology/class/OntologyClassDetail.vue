@@ -50,7 +50,7 @@
           </div>
 
           <div class="col-lg-8">
-            <OVLButton
+            <OButton
                 v-if="user.isAdmin()"
                 @click="showClassPropertyForm"
                 class="greenThemeColor addPropertyButton"
@@ -58,16 +58,16 @@
                 :small="false"
                 :label="t('component.ontology.class.detail.addProperty')"
                 :helpMessage="t('component.ontology.class.detail.add-property-help')"
-            ></OVLButton>
+            ></OButton>
             &nbsp;
-            <OVLButton
+            <OButton
                 v-if="user.isAdmin()"
                 @click="startSetPropertiesOrder"
                 class="greenThemeColor"
                 icon="fa#pencil-alt"
                 :small="false"
                 :label="t('component.ontology.class.detail.setPropertiesOrder')"
-            ></OVLButton>
+            ></OButton>
           </div>
         </div>
 
@@ -147,7 +147,7 @@ import TextView from "@/components/common/views/TextView.vue";
 import Card from "@/components/common/views/Card.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import OntologyClassPropertyForm from "@/components/ontology/class/OntologyClassPropertyForm.vue";
 import {OntologyService} from "../../../../../../opensilex-core/front/src/lib";
 

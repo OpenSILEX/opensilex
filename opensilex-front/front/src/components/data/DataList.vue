@@ -14,16 +14,16 @@
                     </span>
                 </strong>
 
-                <OVLButton
+                <OButton
                     :small="true"
                     @click="loadTotalCount"
                     :label='t("component.common.list.pagination.showTotalCount")'
                     class="totalCountDetailButton"
                 >
                     <template v-slot:icon>
-                        <OVLIcon icon="fa#eye" />
+                        <OIcon icon="fa#eye" />
                     </template>
-                </OVLButton>
+                </OButton>
             </div>
 
             <div v-else>
@@ -107,8 +107,8 @@ import DataProvenanceModalView from "./DataProvenanceModalView.vue"
 import DetailButton from "@/components/common/buttons/DetailButton.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import type HttpResponse from "opensilex-core/HttpResponse";
 import type {OpenSilexResponse} from "opensilex-core/HttpResponse";
 import {computed, inject, ref, useTemplateRef} from "vue";

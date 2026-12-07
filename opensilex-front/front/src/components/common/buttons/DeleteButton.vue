@@ -1,5 +1,5 @@
 <template>
-    <OVLButton
+    <OButton
       :label="t(label)"
       :small="small"
       :disabled="disabled"
@@ -49,7 +49,7 @@
 import { ref, onMounted } from 'vue'
 import { Modal } from 'bootstrap'
 import { useI18n } from 'vue-i18n'
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 const props = defineProps<{
   label: string

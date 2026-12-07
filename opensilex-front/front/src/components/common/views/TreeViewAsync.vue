@@ -34,7 +34,7 @@ import {useStore} from "vuex";
 import {useI18n} from "vue-i18n";
 import {NCheckbox, NTree} from "naive-ui";
 
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import Overlay from "@/components/layout/Overlay.vue";
 
 const store = useStore();
@@ -364,7 +364,7 @@ function handleSelectedKeys(
 function renderSwitcherIcon(
     info: { expanded: boolean }
 ): VNodeChild {
-  return h(OVLIcon, {
+  return h(OIcon, {
     icon: info.expanded
         ? "fa#chevron-down"
         : "fa#chevron-right",

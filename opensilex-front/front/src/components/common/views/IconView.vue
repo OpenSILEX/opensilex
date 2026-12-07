@@ -3,7 +3,7 @@
     <span class="field-view-title">{{ t(label) }}:</span>
     <span class="static-field-line">
       <span v-if="value">
-        <OVLIcon :icon="value"></OVLIcon>
+        <OIcon :icon="value"></OIcon>
         &nbsp;({{ value }})
       </span>
       <br v-else />
@@ -13,7 +13,7 @@
 
 <script setup lang="ts">
 import {useI18n} from "vue-i18n";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 var { t } = useI18n();
 

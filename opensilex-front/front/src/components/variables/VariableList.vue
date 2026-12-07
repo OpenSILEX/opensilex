@@ -230,7 +230,7 @@
 <script lang="ts" setup>
 import {computed, h, inject, nextTick, onMounted, PropType, reactive, ref, resolveComponent, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import {
   DataTableColumns,
   DataTableRowKey,
@@ -638,7 +638,7 @@ function createColumns(t: Function, emit: Function, loadVariablesGroupFromVariab
       key: 'db_logo',
       width: 40,
       render: row => row.item.onLocal
-        ? h(OVLIcon, { icon: 'fa#database', title: t('component.sharedResourceInstances.on-local') })
+        ? h(OIcon, { icon: 'fa#database', title: t('component.sharedResourceInstances.on-local') })
         : null
     },
     {
@@ -646,7 +646,7 @@ function createColumns(t: Function, emit: Function, loadVariablesGroupFromVariab
       key: 'share_logo',
       width: 40,
       render: row => row.item.sharedResourceInstance
-        ? h(OVLIcon, { icon: 'fa#share-alt', title: row.item.sharedResourceInstance.label })
+        ? h(OIcon, { icon: 'fa#share-alt', title: row.item.sharedResourceInstance.label })
         : null
     },
     {

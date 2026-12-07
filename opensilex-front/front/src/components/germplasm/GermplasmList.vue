@@ -175,7 +175,7 @@
             </template>
 
             <template v-slot:cell(germplasm_is_public)="{ data }">
-              <OVLIcon
+              <OIcon
                   v-if="data.item.is_public === false"
                   icon="bi#bi-lock"
                   class="text-secondary"
@@ -229,7 +229,7 @@ import GermplasmGroupSelector from "@/components/germplasm/GermplasmGroupSelecto
 import ExperimentSelector from "@/components/experiments/ExperimentSelector.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import DocumentForm from "@/components/documents/DocumentForm.vue";

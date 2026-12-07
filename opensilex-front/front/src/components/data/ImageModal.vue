@@ -3,7 +3,7 @@
     <template #header>
       <i>
         <h4>
-          <OVLIcon icon="fa#image" />
+          <OIcon icon="fa#image" />
           {{ t('component.datafile.image-modal.title') }}
         </h4>
       </i>
@@ -27,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Modal from "@/components/common/views/Modal.vue";

@@ -8,7 +8,7 @@
     target="_blank"
   >
     <slot name="icon">
-      <OVLIcon v-if="icon && icon.startsWith('fa#')" :icon="icon" />
+      <OIcon v-if="icon && icon.startsWith('fa#')" :icon="icon" />
       <i v-else-if="icon && icon.startsWith('bi-')" :class="['bi', icon]" />
     </slot>
     <span class="button-label" :title="tooltip" v-if="size === 'md'">{{ label }}</span>
@@ -22,7 +22,7 @@
     :disabled="disabled"
   >
     <slot name="icon">
-      <OVLIcon v-if="icon && icon.startsWith('fa#')" :icon="icon" />
+      <OIcon v-if="icon && icon.startsWith('fa#')" :icon="icon" />
       <i v-else-if="icon && icon.startsWith('bi-')" :class="['bi', icon]" />
     </slot>
     <span class="button-label" :title="tooltip" v-if="size === 'md'">{{ label }}</span>
@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import OVLIcon from "./OVLIcon.vue";
+import OIcon from "./OIcon.vue";
 
 const props = defineProps<{
   label?: string;

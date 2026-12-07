@@ -1,5 +1,5 @@
 <template>
-  <OVLButton
+  <OButton
     v-if="!automaticToogle"
     @click="$emit('click', {})"
     variant="outline-success"
@@ -8,12 +8,12 @@
     :disabled="disabled"
   >
     <template #icon>
-      <OVLIcon v-if="!detailVisible" icon="fa#eye" />
-      <OVLIcon v-else icon="fa#eye-slash" />
+      <OIcon v-if="!detailVisible" icon="fa#eye" />
+      <OIcon v-else icon="fa#eye-slash" />
     </template>
-  </OVLButton>
+  </OButton>
 
-  <OVLButton
+  <OButton
     v-else
     @click="automaticToogleClick"
     variant="outline-success"
@@ -22,17 +22,17 @@
     :disabled="disabled"
   >
     <template #icon>
-      <OVLIcon v-if="automaticSwitch" icon="fa#eye" />
-      <OVLIcon v-else icon="fa#eye-slash" />
+      <OIcon v-if="automaticSwitch" icon="fa#eye" />
+      <OIcon v-else icon="fa#eye-slash" />
     </template>
-  </OVLButton>
+  </OButton>
 </template>
 
 <script lang="ts" setup>
 import { ref }  from 'vue';
 import { useI18n } from "vue-i18n";
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 const { t } = useI18n();
 

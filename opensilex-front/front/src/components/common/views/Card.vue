@@ -5,7 +5,7 @@
       <h3 class="capitalize-first-letter">
       <!-- si le parent passe une propriété "title" -->
         <slot name="title">
-          <OVLIcon
+          <OIcon
             v-if="icon && icon.startsWith('fa#')"
             :icon="icon"
             class="icon-title"
@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
  
 import { useI18n } from 'vue-i18n';
 

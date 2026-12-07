@@ -14,16 +14,16 @@
                     </span>
                 </strong>
 
-                <Button
+                <OVLButton
                     :small="true"
                     @click="loadTotalCount"
                     label="component.common.list.pagination.showTotalCount"
                     class="totalCountDetailButton"
                 >
                     <template v-slot:icon>
-                        <Icon icon="fa#eye" />
+                        <OVLIcon icon="fa#eye" />
                     </template>
-                </Button>
+                </OVLButton>
             </div>
 
             <div v-else>
@@ -107,8 +107,8 @@ import DataProvenanceModalView from "./DataProvenanceModalView.vue"
 import DetailButton from "@/components/common/buttons/DetailButton.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
-import Button from "@/components/common/buttons/Button.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
+import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import type HttpResponse from "opensilex-core/HttpResponse";
 import type {OpenSilexResponse} from "opensilex-core/HttpResponse";
 import {computed, inject, ref, useTemplateRef} from "vue";
@@ -116,7 +116,7 @@ import {useStore} from "vuex";
 import {useRoute} from "vue-router";
 import {useI18n} from "vue-i18n";
 import {BatchHistoryGetDTO, ProvenanceGetDTO} from "opensilex-core/lib";
-import {NButton, NButtonGroup, NSpace} from "naive-ui";
+import {NButtonGroup, NSpace} from "naive-ui";
 
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')
 const store = useStore()

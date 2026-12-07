@@ -15,13 +15,13 @@
           class="createButton"
       ></CreateButton>
 
-      <Button
+      <OVLButton
           @click="exportCSV(true)"
           class="createButton greenThemeColor"
           icon="bi-download"
           :disabled="soTree?.nodeList.length === 0"
           label="component.menu.experimentalDesign.btn-exportAll"
-      ></Button>
+      ></OVLButton>
 
       <ScientificObjectCSVImporter
           ref="importForm"
@@ -257,6 +257,7 @@
         ref="eventCsvForm"
         :targets="selectedObjects"
     ></EventCsvForm>
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
 
     <EventCsvForm
         v-if="user.hasCredential(credentials.CREDENTIAL_EVENT_MODIFICATION_ID)"
@@ -283,7 +284,7 @@ import PageActions from "@/components/layout/PageActions.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import OVLIcon from "opensilex-vue-library/components/common/OVLIcon.vue";
 import TreeViewAsync from "@/components/common/views/TreeViewAsync.vue";
-import Button from "@/components/common/buttons/Button.vue";
+import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import AddChildButton from "@/components/common/buttons/AddChildButton.vue";

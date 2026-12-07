@@ -197,12 +197,10 @@ import {
 } from "naive-ui";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import TypeForm from "@/components/common/forms/TypeForm.vue";
-import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeprecatedButton from "@/components/common/buttons/DeprecatedButton.vue";
-import Button from "@/components/common/buttons/Button.vue";
 
 const emit = defineEmits<{
   (e: 'onEdit', document: any): void

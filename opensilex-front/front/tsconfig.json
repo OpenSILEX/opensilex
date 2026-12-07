@@ -22,7 +22,8 @@
             "opensilex-security": ["../../opensilex-security/front/types/index.d.ts"],
             "opensilex-security/*": ["../../opensilex-security/front/types/*"],
             "opensilex-core": ["../../opensilex-core/front/types/index.d.ts"],
-            "opensilex-core/*": ["../../opensilex-core/front/types/*"]
+            "opensilex-core/*": ["../../opensilex-core/front/types/*"],
+            "opensilex-vue-library/*": ["../../opensilex-vue-library/src/*"]
         },
         "lib": [
             "esnext",

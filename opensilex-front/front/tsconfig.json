@@ -41,6 +41,7 @@
         "tests/**/*.ts",
         "tests/**/*.tsx",
         "src/**/*.d.ts",
+        "../../opensilex-vue-library/components.d.ts",
         "vite.config.ts"
     ],
     "exclude": [

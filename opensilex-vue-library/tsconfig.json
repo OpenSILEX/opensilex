@@ -11,5 +11,5 @@
         "types": ["vite/client"],
         "lib": ["esnext", "dom", "dom.iterable"]
     },
-    "include": ["src/**/*.ts", "src/**/*.vue", ".storybook/**/*.ts"]
+    "include": ["components.d.ts", "src/**/*.ts", "src/**/*.vue", ".storybook/**/*.ts"]
 }

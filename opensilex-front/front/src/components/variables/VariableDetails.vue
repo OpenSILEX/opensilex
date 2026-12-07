@@ -7,6 +7,7 @@
           
           <!-- Boutons -->  
           <template #rightHeader>
+            <n-button-group size="small" class="btn-group btn-group-sm">
             <EditButton
               v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID) && displayLocalActions"
               label="component.variable.edit"
@@ -43,6 +44,7 @@
               label="component.common.list.buttons.delete"
               :small="true"
             />
+            </n-button-group>
           </template>
 
           <template #body>
@@ -213,6 +215,7 @@ import TextView from "@/components/common/views/TextView.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";
 import ExternalReferencesDetails from "@/components/common/external-references/ExternalReferencesDetails.vue";
 import UriListView from "@/components/common/views/UriListView.vue";
+import {NButtonGroup} from "naive-ui";
 
 // Props / Emits
 const props = withDefaults(defineProps<{

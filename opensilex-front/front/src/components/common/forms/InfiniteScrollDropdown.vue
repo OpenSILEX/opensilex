@@ -163,10 +163,11 @@ const checkboxThemeOverrides: CheckboxProps['themeOverrides'] = {
 
 //#region Reactive Data (Refs)
 /**
- * Options resolved through `itemLoadingMethod` for values that are already selected but absent
- * from the search results (typically an update form arriving with URIs but no labels).
+ * Options of the elements selected at least once, keyed by normalised URI, so that their label
+ * survives a reload of the search results. Filled on selection and by `itemLoadingMethod`
+ * (typically an update form arriving with URIs but no labels).
  */
-const preselectedOptions = ref<SelectOption[]>([]);
+const knownOptions = ref(new Map<string, SelectOption>());
 
 //#endregion
 
@@ -242,31 +243,40 @@ const {
 });
 
 //#region Computed
+/** Selected URIs, spelled the way the parent model spells them, keyed by normalised URI. */
+const selectedUrisByKey = computed(() => {
+  const value = selectedValue.value;
+  const uris = (Array.isArray(value) ? value : [value])
+    .filter((uri): uri is string => typeof uri === 'string' && uri.length > 0);
+  return new Map(uris.map(uri => [uriKey(uri), uri]));
+});
+
 /**
- * What the select actually renders: the search results, plus any pre-selected option they don't
- * already cover. Deduplicated on the normalised URI so an element fetched by both paths appears once.
+ * What the select actually renders: the search results, plus the selected elements they don't
+ * cover. Deduplicated on the normalised URI. A selected option always carries the URI exactly as
+ * the model spells it, since the select only shows a label for a strictly equal `value`.
  */
 const displayedOptions = computed<SelectOption[]>(() => {
-  const preselectedByKey = new Map(preselectedOptions.value.map(option => [uriKey(option.value), option]));
+  const selectedByKey = selectedUrisByKey.value;
   const merged: SelectOption[] = [];
   const usedKeys = new Set<string>();
 
-  // Search results keep their server order. When an element was also resolved as pre-selected, the
-  // pre-selected one wins: its `value` is spelled the way the parent model spells it, which is what
-  // the select matches against.
+  // Search results keep their server order.
   for (const option of options.value) {
     const key = uriKey(option.value);
     if (usedKeys.has(key)) {
       continue;
     }
     usedKeys.add(key);
-    merged.push(preselectedByKey.get(key) ?? option);
+    const selectedUri = selectedByKey.get(key);
+    merged.push(selectedUri !== undefined ? { ...option, value: selectedUri } : option);
   }
 
-  for (const [key, option] of preselectedByKey) {
-    if (!usedKeys.has(key)) {
+  for (const [key, selectedUri] of selectedByKey) {
+    const known = knownOptions.value.get(key);
+    if (!usedKeys.has(key) && known) {
       usedKeys.add(key);
-      merged.push(option);
+      merged.push({ ...known, value: selectedUri });
     }
   }
 
@@ -303,6 +313,15 @@ function onSelectionChange(value: string | string[] | null) {
   const optionFor = (uri: string | number) =>
     displayedOptions.value.find(option => uriKey(option.value) === uriKey(uri));
 
+  // Remember the label now: the search results it comes from will be replaced by the next search.
+  const values = Array.isArray(value) ? value : value !== null && value !== undefined ? [value] : [];
+  for (const uri of values) {
+    const option = optionFor(uri);
+    if (option) {
+      knownOptions.value.set(uriKey(uri), option);
+    }
+  }
+
   if (Array.isArray(value)) {
     emit('selectionChange', value.map(optionFor).filter(option => option !== undefined));
     return;
@@ -319,33 +338,25 @@ function onSelectionChange(value: string | string[] | null) {
  * has mounted.
  */
 watch(
-  selectedValue,
-  async (newSelection) => {
+  selectedUrisByKey,
+  async (selectedByKey) => {
     if (!props.itemLoadingMethod) {
       return;
     }
 
-    const selectedUris = (Array.isArray(newSelection) ? newSelection : [newSelection])
-      .filter((uri): uri is string => typeof uri === 'string' && uri.length > 0);
-
-    if (selectedUris.length === 0) {
-      preselectedOptions.value = [];
-      return;
+    const urisToLoad: string[] = [];
+    for (const [key, uri] of selectedByKey) {
+      if (knownOptions.value.has(key)) {
+        continue;
+      }
+      // Already in the search results: remember it, those results will be replaced by the next search.
+      const searchOption = options.value.find(option => uriKey(option.value) === key);
+      if (searchOption) {
+        knownOptions.value.set(key, searchOption);
+      } else {
+        urisToLoad.push(uri);
+      }
     }
-
-    const selectedKeys = new Set(selectedUris.map(uriKey));
-
-    // Drop what is no longer selected, so this list can't grow indefinitely.
-    const stillSelected = preselectedOptions.value.filter(option => selectedKeys.has(uriKey(option.value)));
-    if (stillSelected.length !== preselectedOptions.value.length) {
-      preselectedOptions.value = stillSelected;
-    }
-
-    const knownKeys = new Set([
-      ...options.value.map(option => uriKey(option.value)),
-      ...stillSelected.map(option => uriKey(option.value))
-    ]);
-    const urisToLoad = selectedUris.filter(uri => !knownKeys.has(uriKey(uri)));
 
     // Nothing missing: no request at all. Without this the selector would call the API on every
     // selection change.
@@ -362,15 +373,9 @@ watch(
         return;
       }
 
-      const resolved = loadedDtos.map(dto => {
-        const option = toOption(dto as unknown as T);
-        // Key the option on the URI as the parent model spells it, otherwise the select can't
-        // match the value it was given.
-        const requestedUri = urisToLoad.find(uri => uriKey(uri) === uriKey(dto.uri));
-        return requestedUri !== undefined ? { ...option, value: requestedUri } : option;
-      });
-
-      preselectedOptions.value = [...preselectedOptions.value, ...resolved];
+      for (const dto of loadedDtos) {
+        knownOptions.value.set(uriKey(dto.uri), toOption(dto as unknown as T));
+      }
     } catch (error) {
       opensilex.errorHandler(error);
     }

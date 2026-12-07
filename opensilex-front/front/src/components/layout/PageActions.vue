@@ -30,7 +30,7 @@
           type="button"
           :title="t('pageActions.returnToTitle')"
           class="btn mr-2 h-100 back-button"
-          @click="returnTo ? $router.push(returnTo) : $router.go(-1)"
+          @click="returnTo ? router.push(returnTo) : router.go(-1)"
         >
           <Icon
             class="icon-title back-button-icon"
@@ -55,6 +55,7 @@ import { computed }  from 'vue';
 import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n';
 import Icon from "@/components/common/views/Icon.vue";
+import {useRouter} from "vue-router";
 
 const props = defineProps<{
   returnToTitle?: string;
@@ -68,6 +69,7 @@ const props = defineProps<{
 const emit = defineEmits(['update:currentTab']);
 
 const { t } = useI18n();
+const router = useRouter()
 
 
 // gestion du modèle de l’onglet actif

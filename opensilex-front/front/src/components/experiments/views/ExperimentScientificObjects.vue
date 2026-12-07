@@ -1,5 +1,5 @@
 <template>
-  <div ref="page">
+  <div class="container-fluid">
     <PageActions class="pageActionsBtns">
       <CreateButton
           v-if="user.hasCredential(credentials.CREDENTIAL_EXPERIMENT_MODIFICATION_ID)"
@@ -14,6 +14,14 @@
           label="component.common.import-files.csv-import"
           class="createButton"
       ></CreateButton>
+
+      <Button
+          @click="exportCSV(true)"
+          class="createButton greenThemeColor"
+          icon="bi-download"
+          :disabled="soTree?.nodeList.length === 0"
+          label="component.menu.experimentalDesign.btn-exportAll"
+      ></Button>
 
       <ScientificObjectCSVImporter
           ref="importForm"
@@ -140,15 +148,6 @@
                     {{ t('component.common.actions') }}
                   </n-button>
                 </n-dropdown>
-
-                <n-button
-                    size="small"
-                    :disabled="soTree && soTree.nodeList.length === 0"
-                    class="greenThemeColor mb-2 mr-2"
-                    @click="exportCSV(true)"
-                >
-                  {{ t('component.menu.experimentalDesign.btn-exportAll') }}
-                </n-button>
               </div>
 
               <div class="row align-items-center">
@@ -181,19 +180,19 @@
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="editScientificObject(node.data.uri)"
-                        :label="t('component.scientificObjects.actions.edit')"
+                        label="component.scientificObjects.actions.edit"
                     ></EditButton>
                     <AddChildButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="createChildScientificObject(node.data.uri)"
-                        label="ExperimentScientificObjects.add-scientific-object-child"
+                        label="component.scientificObjects.actions.add-child"
                     ></AddChildButton>
                     <DeleteButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_DELETE_ID)"
                         :small="true"
                         @click="deleteScientificObject(node)"
-                        :label="t('component.scientificObjects.actions.delete')"
+                        label="component.scientificObjects.actions.delete"
                     ></DeleteButton>
                   </n-button-group>
                 </template>
@@ -264,7 +263,7 @@
         ref="moveCsvForm"
         :targets="selectedObjects"
         :isMove="true"
-    ></EventCsvForm>
+    ></EventCsvForm>>
   </div>
 </template>
 
@@ -284,6 +283,7 @@ import PageActions from "@/components/layout/PageActions.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import Icon from "@/components/common/views/Icon.vue";
 import TreeViewAsync from "@/components/common/views/TreeViewAsync.vue";
+import Button from "@/components/common/buttons/Button.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import AddChildButton from "@/components/common/buttons/AddChildButton.vue";
@@ -923,7 +923,7 @@ function onSelectAll() {
   ).then(http => {
     const count = http.response.metadata.pagination.totalCount;
     if (count > selectAllLimit.value) {
-      alert(t('ExperimentScientificObjects.alertSelectAllLimitSize') + selectAllLimit.value);
+      alert(t('component.scientificObjects.alertSelectAllLimitSize') + selectAllLimit.value);
       selectAll.value = false;
       return;
     }
@@ -934,15 +934,10 @@ function onSelectAll() {
 </script>
 
 <style scoped lang="scss">
-.pageActionsBtns .createButton {
-  margin-left: 15px;
-}
 
 .createButton {
-  margin-top: 1px;
-  margin-left: 0;
+  margin-top: 10px;
 }
-
 .pagecontent {
   margin-top: 10px;
   width: 100%;

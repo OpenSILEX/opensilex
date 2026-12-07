@@ -33,7 +33,7 @@
           class="createButton greenThemeColor"
           icon="bi-download"
           :disabled="soList?.total === 0"
-          label="component.menu.experimentalDesign.btn-exportAll"
+          :label='t("component.menu.experimentalDesign.btn-exportAll")'
       ></OVLButton>
     </PageActions>
 

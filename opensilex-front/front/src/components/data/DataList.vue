@@ -17,7 +17,7 @@
                 <OVLButton
                     :small="true"
                     @click="loadTotalCount"
-                    label="component.common.list.pagination.showTotalCount"
+                    :label='t("component.common.list.pagination.showTotalCount")'
                     class="totalCountDetailButton"
                 >
                     <template v-slot:icon>

@@ -20,7 +20,7 @@
           class="createButton greenThemeColor"
           icon="bi-download"
           :disabled="soTree?.nodeList.length === 0"
-          label="component.menu.experimentalDesign.btn-exportAll"
+          :label='t("component.menu.experimentalDesign.btn-exportAll")'
       ></OVLButton>
 
       <ScientificObjectCSVImporter
@@ -257,7 +257,6 @@
         ref="eventCsvForm"
         :targets="selectedObjects"
     ></EventCsvForm>
-import OVLButton from "opensilex-vue-library/components/common/OVLButton.vue";
 
     <EventCsvForm
         v-if="user.hasCredential(credentials.CREDENTIAL_EVENT_MODIFICATION_ID)"

@@ -202,50 +202,37 @@ function remove_blanks_factors(
 }
 
 function cellActions(evt: any, clickedCell: any): void {
-  console.debug(evt, clickedCell);
-
   let columnName = clickedCell.getField();
-  console.debug(columnName);
 
   if (columnName == "actions") {
     let row = clickedCell.getRow();
-    console.debug("actions row", row);
 
     let nameCell = row.getCell("name");
-    console.debug("name value", row.getCell("name").getValue());
-
     let uriCell = row.getCell("uri");
-    console.debug("uri value", row.getCell("uri").getValue());
 
-    let factorLevelUri = row.getCell("uri").getValue();
+    let factorLevelUri = uriCell.getValue();
 
-    if (factorLevels.value.length == 0) {
-      opensilex.showWarningToast(
-          t("component.factorLevel.errors.minimum-factor-level")
-      );
-    } else {
-      dialog.error({
-        content: t("component.common.delete-confirmation").toString(),
-        positiveText: t("component.common.delete").toString(),
-        negativeText: t("component.common.cancel").toString(),
-        showIcon: false,
-        closable: false,
+    dialog.error({
+      content: t("component.common.delete-confirmation").toString(),
+      positiveText: t("component.common.delete").toString(),
+      negativeText: t("component.common.cancel").toString(),
+      showIcon: false,
+      closable: false,
 
-        onPositiveClick: () => {
-          if (factorLevelUri != null) {
-            deleteFactorLevelRow(
-                factorLevelUri,
-                uriCell
-            );
-          } else {
-            factorLevels.value = factorLevels.value.filter(
-                (factorLevel) =>
-                    factorLevel.name !== nameCell.getValue()
-            );
-          }
+      onPositiveClick: () => {
+        if (factorLevelUri != null) {
+          deleteFactorLevelRow(
+              factorLevelUri,
+              uriCell
+          );
+        } else {
+          factorLevels.value = factorLevels.value.filter(
+              (factorLevel) =>
+                  factorLevel.name !== nameCell.getValue()
+          );
         }
-      });
-    }
+      }
+    });
   }
 }
 

@@ -183,8 +183,7 @@ function toOption(dto: T): SelectOption {
 
 /**
  * Label of a dropdown row: bold when selected, preceded by a checkbox in multiple mode. The checkbox
- * only reflects the state: a click on it reaches the row, which toggles the selection. Inline styles,
- * as the menu is teleported out of this component and its scoped styles don't reach it.
+ * only reflects the state: a click on it reaches the row, which toggles the selection.
  */
 function renderOptionLabel(option: SelectOption, selected: boolean): VNodeChild {
   const label = h('span', { style: { fontWeight: selected ? 'bold' : 'normal' } }, String(option.label ?? ''));

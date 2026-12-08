@@ -59,6 +59,8 @@
         <!-- Dataverse module -->
        <module>opensilex-dataverse</module>
 
+        <module>opensilex-yvonx</module>
+
         <!-- Development module -->
         <module>opensilex-dev-tools</module>
         
@@ -172,6 +174,12 @@
            <artifactId>opensilex-dataverse</artifactId>
            <version>${revision}</version>
        </dependency>
+
+        <dependency>
+            <groupId>org.opensilex</groupId>
+            <artifactId>opensilex-yvonx</artifactId>
+            <version>${revision}</version>
+        </dependency>
     </dependencies>
       
     <build>

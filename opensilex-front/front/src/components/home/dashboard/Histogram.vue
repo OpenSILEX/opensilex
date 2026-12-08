@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Card :noFooter="true" icon="fa#chart-bar" class="histogramCard">
+    <OCard :noFooter="true" icon="fa#chart-bar" class="histogramCard">
       <template #header>
         <span class="graphicTitle">
           {{ dataLocationInformations || t("Histogram.graphicInformations") }}
@@ -34,7 +34,7 @@
           ></DataVisuGraphic>
         </n-spin>
       </template>
-    </Card>
+    </OCard>
 
     <HistogramSettings
         ref="histogramSettings"
@@ -59,7 +59,7 @@ import useDataVisualisation, {
   styleDeviceTargetSeries
 } from "@/composables/useDataVisualisation";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 /**

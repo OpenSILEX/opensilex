@@ -14,7 +14,7 @@
             v-else-if="icon && icon.startsWith('bi-')"
             :class="['icon-title', icon]"
           ></i>
-          {{ t(label || '') }}
+          {{ label }}
         </slot>
       </h3>
       <slot name="header"></slot>
@@ -36,11 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
- 
-import { useI18n } from 'vue-i18n';
-
-const { t } = useI18n();
+import OIcon from "./OIcon.vue";
 
 const props = defineProps<{
   noFooter?: boolean;

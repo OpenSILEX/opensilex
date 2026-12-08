@@ -1,11 +1,11 @@
 <template>
   <LoadingOverlay :show="isSearching">
-    <opensilex-Card
+    <OCard
       class="stats-card"
       :no-footer="true"
       :no-header="true"
       icon="fa#sort-numeric-down"
-      label="DataMonitoring.title"
+      :label="t('DataMonitoring.title')"
     >
       <template v-slot:body>
         <div class="globalStatsContainer">
@@ -91,12 +91,13 @@
           </span>
         </div>
       </template>
-    </opensilex-Card>
+    </OCard>
   </LoadingOverlay>
 </template>
 
 <script lang="ts">
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import { ref, computed, onMounted, watch, getCurrentInstance, nextTick, inject } from "vue";
 import { Popover } from "bootstrap";
 import { MetricsService } from "opensilex-core/api/metrics.service";
@@ -108,7 +109,7 @@ import { useI18n } from "vue-i18n";
 import LoadingOverlay from "@/components/layout/LoadingOverlay.vue";
 
 export default {
-  components: {LoadingOverlay, OIcon},
+  components: {LoadingOverlay, OIcon, OCard},
   setup() {
     const instance = getCurrentInstance();
     const $opensilex= inject<OpenSilexVuePlugin>("$opensilex");

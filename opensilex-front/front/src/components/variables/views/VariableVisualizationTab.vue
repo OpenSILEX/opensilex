@@ -68,7 +68,7 @@
       </SearchFiltersSidebar>
 
       <n-layout-content class="visualisation-content">
-        <Card :noHeader="true" :noFooter="true">
+        <OCard :noHeader="true" :noFooter="true">
           <template #body>
             <n-spin :show="loading">
               <DataVisuGraphic
@@ -82,7 +82,7 @@
               ></DataVisuGraphic>
             </n-spin>
           </template>
-        </Card>
+        </OCard>
       </n-layout-content>
     </n-layout>
   </PageContent>
@@ -95,7 +95,7 @@ import {NCollapse, NCollapseItem, NForm, NFormItem, NLayout, NLayoutContent, NSp
 import {DeviceGetDTO, DevicesService, VariableDetailsDTO} from "opensilex-core/index";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import PageContent from "@/components/layout/PageContent.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import DeviceSelector from "@/components/devices/DeviceSelector.vue";
 import DateTimeForm from "@/components/common/forms/DateTimeForm.vue";

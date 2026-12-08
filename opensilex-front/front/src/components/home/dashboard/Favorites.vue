@@ -1,6 +1,6 @@
 <template>
   <div>
-        <opensilex-Card class="fav-card" :no-footer="true" icon="bi-star-half" :label="t('Favorites.title')">
+        <OCard class="fav-card" :no-footer="true" icon="bi-star-half" :label="t('Favorites.title')">
         
       <template #rightHeader>
         <opensilex-HelpButton
@@ -38,7 +38,7 @@
         </ul>
       </template>
 
-    </opensilex-Card>
+    </OCard>
 
     <opensilex-FavoritesHelp ref="favoritesHelpModal" />
   </div>
@@ -53,6 +53,7 @@ export const FAVORITE_TYPES = [
 ];
 </script>
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref, onMounted, inject } from "vue";

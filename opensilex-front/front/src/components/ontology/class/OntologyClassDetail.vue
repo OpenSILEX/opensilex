@@ -1,5 +1,5 @@
 <template>
-  <Card v-if="selected">
+  <OCard v-if="selected">
     <template #header>
       <h3>{{ t("component.ontology.class.detail.title") }}</h3>
     </template>
@@ -127,7 +127,7 @@
       </div>
 
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -144,7 +144,7 @@ import {VueDraggable} from "vue-draggable-plus";
 import IconView from "@/components/common/views/IconView.vue";
 import UriView from "@/components/common/views/UriView.vue";
 import TextView from "@/components/common/views/TextView.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";

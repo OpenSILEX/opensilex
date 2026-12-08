@@ -2,7 +2,7 @@
   <LoadingOverlay :show="!isDataLoaded && !isNoDataFound">
     <n-tooltip trigger="hover" placement="top">
       <template #trigger>
-        <Card
+        <OCard
           ref="tilePanel"
           class="item variableTile clickableTile"
           :label="variable.name"
@@ -106,7 +106,7 @@
             </Modal>
 
           </template>
-        </Card>
+        </OCard>
       </template>
       {{ t("VariableVisualizationTile.clickToViewGraphic") }}
     </n-tooltip>
@@ -133,7 +133,7 @@ import {getGraphicColor} from "@/composables/useDataVisualisation";
 import {Period} from "@/components/common/forms/DatePeriodPicker.vue";
 import FacilityHistogramSettings from "@/components/facilities/FacilityHistogramSettings.vue";
 import LoadingOverlay from "@/components/layout/LoadingOverlay.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import TextView from "@/components/common/views/TextView.vue";
 import DateView from "@/components/common/views/DateView.vue";
 import Modal from "@/components/common/views/Modal.vue";

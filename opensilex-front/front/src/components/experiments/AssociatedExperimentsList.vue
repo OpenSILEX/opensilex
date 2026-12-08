@@ -1,5 +1,5 @@
 <template>
-  <Card :label="t('component.experiment.related-experiments.relatedExperiments')" icon="bi-layers" :no-footer="true">
+  <OCard :label="t('component.experiment.related-experiments.relatedExperiments')" icon="bi-layers" :no-footer="true">
     <template #body>
       <StringFilter
         v-model:filter="filter"
@@ -67,7 +67,7 @@
         </template>
       </TableAsyncView>
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -79,7 +79,7 @@ import type { SpeciesService } from 'opensilex-core/api/species.service'
 import type HttpResponse from 'opensilex-core/HttpResponse'
 import type { OpenSilexResponse } from 'opensilex-core/HttpResponse'
 import type { SpeciesDTO } from 'opensilex-core/index'
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";

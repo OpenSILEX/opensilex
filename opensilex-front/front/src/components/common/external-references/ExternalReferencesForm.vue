@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <Card noHeader :noFooter="true">
+    <OCard noHeader :noFooter="true">
       <template #body>
         <div class="row">
           <div class="col">
@@ -111,7 +111,7 @@
           </div>
         </div>
       </template>
-    </Card>
+    </OCard>
 
     <div
         v-if="displayInsertButton"
@@ -159,7 +159,7 @@ import AgroportalSearch from "@/components/common/external-references/agroportal
 import AgroportalResults from "@/components/common/external-references/agroportal/AgroportalResults.vue";
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import FormField from "@/components/common/forms/FormField.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 

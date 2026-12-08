@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid">
     <opensilex-PageContent>
-      <opensilex-Card icon="bi#bi-info-circle" :label="t('GDPR.title-description')">
+      <OCard icon="bi#bi-info-circle" :label="t('GDPR.title-description')">
         <template #body>
           <h3 v-if="!documentIsSetInTheConfig">
             {{ t("GDPR.no-config-file") }}
@@ -17,12 +17,13 @@
             {{ t("GDPR.error-document") }}
           </h3>
         </template>
-      </opensilex-Card>
+      </OCard>
     </opensilex-PageContent>
   </div>
 </template>
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import { ref, computed, inject, watch, onMounted, onBeforeUnmount } from 'vue'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type { SecurityService } from 'opensilex-security/api/security.service'

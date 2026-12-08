@@ -53,7 +53,7 @@
         ></opensilex-VariableStructureDetails>
 
       <!-- Carte Variables du groupe selectionné -->
-      <opensilex-Card v-if="selected.variables?.length" :noFooter="true">
+      <OCard v-if="selected.variables?.length" :noFooter="true">
         <template #title>
             <OIcon icon="fa#vials"></OIcon>
             {{ t("component.menu.variables") }}
@@ -74,7 +74,7 @@
           :customRenderers="renderers"
           ></opensilex-TableView>
         </template>
-      </opensilex-Card>
+      </OCard>
       
       <opensilex-DocumentTabList
         v-if="selected && selected.uri"
@@ -96,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import {computed, h, inject, nextTick, onBeforeMount, onMounted, ref, resolveComponent, watch} from 'vue';
 import {useI18n} from 'vue-i18n';

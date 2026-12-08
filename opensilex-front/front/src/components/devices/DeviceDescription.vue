@@ -3,8 +3,8 @@
     <opensilex-PageContent>
       <div class="row">
         <div class="col-lg-6">
-          <Card
-            label="component.common.informations"
+          <OCard
+            :label="t('component.common.informations')"
             icon="bi-clipboard"
           >
             <template #rightHeader>
@@ -158,14 +158,14 @@
                     />
                 </div>
             </template>
-          </Card>
+          </OCard>
         </div>
 
         <div class="col-lg-6">
           <div class="row">
             <div class="col-12 mb-3">
               <!-- Variables associées -->
-              <opensilex-Card
+              <OCard
                 :label="t('DeviceDescription.variables')"
                 icon="bi-clipboard"
               >
@@ -189,7 +189,7 @@
                     <strong>{{ t('DeviceDescription.no-var-provided') }}</strong>
                   </p>
                 </template>
-              </opensilex-Card>
+              </OCard>
             </div>
 
             <!-- Informations additionnelles  -->
@@ -197,7 +197,7 @@
               v-if="addInfo.length !== 0"
               class="col-12"
             >
-              <opensilex-Card
+              <OCard
                 :label="t('DeviceDescription.additionalInfo')"
                 icon="bi-clipboard"
               >
@@ -208,7 +208,7 @@
                     :globalFilterField="false"
                   />
                 </template>
-              </opensilex-Card>
+              </OCard>
             </div>
           </div>
         </div>
@@ -251,7 +251,7 @@ import type { PositionsService } from 'opensilex-core/api/positions.service'
 import type { VariablesService } from 'opensilex-core/api/variables.service'
 import type { SecurityService, PersonDTO } from 'opensilex-security/index'
 import DeviceForm from "@/components/devices/form/DeviceForm.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 
 const store = useStore()
 const route = useRoute()

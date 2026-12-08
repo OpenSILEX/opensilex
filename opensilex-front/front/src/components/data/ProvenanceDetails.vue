@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid">
     <div class="provenance-details-row">
-      <Card
+      <OCard
         icon
         :label="t(label)"
         :class="computedClass"
@@ -46,7 +46,7 @@
             :list="agentList"
           />
         </template>
-      </Card>
+      </OCard>
     </div>
   </div>
 </template>
@@ -55,7 +55,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {ProvenanceGetDTO} from "../../../../../opensilex-core/front/src/lib";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import UriView from "@/components/common/views/UriView.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import UriListView from "@/components/common/views/UriListView.vue";

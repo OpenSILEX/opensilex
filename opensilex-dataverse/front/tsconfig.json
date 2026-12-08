@@ -48,7 +48,8 @@
         "src/**/*.vue",
         "tests/**/*.ts",
         "tests/**/*.tsx",
-        "vite.config.ts"
+        "vite.config.ts",
+        "../../opensilex-vue-library/components.d.ts"
     ],
     "exclude": [
         "node_modules"

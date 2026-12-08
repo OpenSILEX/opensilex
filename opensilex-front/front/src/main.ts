@@ -10,6 +10,9 @@ import 'bootstrap';
 import * as VueRuntime from "vue";
 import {createApp} from "vue";
 import * as VueI18nRuntime from 'vue-i18n';
+import * as VueRouterRuntime from 'vue-router';
+import * as VuexRuntime from 'vuex';
+import * as NaiveUIRuntime from 'naive-ui';
 import {createI18n} from 'vue-i18n';
 import en from '@/lang/message-en.json';
 import fr from '@/lang/message-fr.json';
@@ -100,6 +103,9 @@ declare var window: any;
 // Vue and I18n rather than their own instances.
 window.Vue = { ...VueRuntime };
 window.VueI18n = { ...VueI18nRuntime };
+window.VueRouter = { ...VueRouterRuntime };
+window.Vuex = { ...VuexRuntime };
+window.NaiveUI = { ...NaiveUIRuntime };
 
 
 let urlParams = new URLSearchParams(window.location.search);
@@ -258,7 +264,7 @@ function loadTheme(vueJsService: VueJsService, config: FrontConfigDTO) {
 const modulesToLoad: string[] = [
   "opensilex-security",
   "opensilex-core",
-  // "opensilex-dataverse"
+  "opensilex-dataverse"
 ];
 $opensilex.loadModules(modulesToLoad).then(() => {
   // Not seems mandatory in vue 3, need to test when component are loaded from other modules

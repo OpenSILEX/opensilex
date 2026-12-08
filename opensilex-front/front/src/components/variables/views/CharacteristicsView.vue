@@ -26,13 +26,13 @@
           </template>
 
           <template #suffix>
-            <n-space :wrap="false" :size="[0, 0]">
-              <opensilex-EditButton
+            <n-button-group size="small" class="btn-group btn-group-sm">
+              <EditButton
                 label="Edit"
                 :small="true"
                 @click="(e) => { e?.stopPropagation?.(); showEditForm(characteristic); }"
               />
-            </n-space>
+            </n-button-group>
           </template>
         </n-list-item>
       </n-list>
@@ -76,7 +76,8 @@ import { VariablesService, NamedResourceDTO } from 'opensilex-core/index';
 import HttpResponse, { OpenSilexResponse } from '../../../lib/HttpResponse';
 import OpenSilexVuePlugin from "../../../models/OpenSilexVuePlugin";
 import { useRoute } from 'vue-router';
-import { NInput, NList, NListItem, NSpace } from 'naive-ui';
+import {NButtonGroup, NInput, NList, NListItem, NSpace} from 'naive-ui';
+import EditButton from "@/components/common/buttons/EditButton.vue";
 
 const { t } = useI18n();
 const opensilex = inject<OpenSilexVuePlugin>("$opensilex");

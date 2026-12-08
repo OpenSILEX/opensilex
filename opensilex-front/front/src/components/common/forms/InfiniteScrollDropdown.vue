@@ -9,8 +9,10 @@
       <!-- NFormItem handles the asterisk, the red border and the message, through the parent NForm rules -->
       <n-form-item :path="path" :show-label="false">
         <div class="select-button-container">
+          <!-- Never `undefined`: n-select would then fall back to its own last value, so a parent resetting
+               its filter to `undefined` would still show the old selection -->
           <n-select
-            v-model:value="selectedValue"
+            :value="selectedValue ?? null"
             :id="id"
             class="select-main"
             filterable
@@ -23,9 +25,14 @@
             :consistent-menu-width="false"
             :resetMenuOnOptionsChange="false"
             :multiple="multiple"
+            :show-checkmark="false"
+            :render-label="renderOptionLabel"
+            :render-tag="renderSelectedTag"
+            :theme-overrides="selectThemeOverrides"
             @search="onSearch"
             @scroll="onDropdownScroll"
             @update:value="onSelectionChange"
+            @update:show="onMenuShowChange"
             @clear="emit('clear')"
             @keydown.enter.prevent="emit('handlingEnterKey')"
           >
@@ -77,10 +84,10 @@
 </template>
 
 <script setup lang="ts" generic="T extends NamedResourceDTO">
-import {computed, inject, onBeforeUnmount, onMounted, ref, watch} from "vue";
+import {computed, h, inject, onBeforeUnmount, onMounted, ref, watch, type VNodeChild} from "vue";
 import type {NamedResourceDTO} from "opensilex-core/index";
 import HttpResponse, {OpenSilexResponse} from "@/lib/HttpResponse";
-import {NButton, NFormItem, NSelect, SelectOption} from "naive-ui";
+import {NButton, NCheckbox, NFormItem, NSelect, NTag, SelectOption, type CheckboxProps, type SelectProps, type SelectRenderTag} from "naive-ui";
 import useInfiniteScrollSearch from "@/composables/useInfiniteScrollSearch";
 import type OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {useI18n} from "vue-i18n";
@@ -136,6 +143,22 @@ const PAGE_SIZE = 20;
 const { t } = useI18n();
 // Guards against out-of-order resolutions if the selection changes while a load is in flight.
 let resolveRequestId = 0;
+/** Selected rows look like the former vue-treeselect: light blue background, black text */
+const selectThemeOverrides: SelectProps['themeOverrides'] = {
+  peers: {
+    InternalSelectMenu: {
+      optionTextColorActive: '#000',
+      optionColorActive: '#e3f2fd',
+      optionColorActivePending: '#d0e8fb'
+    }
+  }
+};
+/** Blue checkbox in multiple mode, instead of the primary green */
+const checkboxThemeOverrides: CheckboxProps['themeOverrides'] = {
+  colorChecked: 'var(--color-blue)',
+  borderChecked: '1px solid var(--color-blue)',
+  borderFocus: '1px solid var(--color-blue)'
+};
 //#endregion
 
 //#region Reactive Data (Refs)
@@ -160,6 +183,34 @@ function toOption(dto: T): SelectOption {
 }
 
 /**
+ * Label of a dropdown row: bold when selected, preceded by a checkbox in multiple mode. The checkbox
+ * only reflects the state: a click on it reaches the row, which toggles the selection.
+ */
+function renderOptionLabel(option: SelectOption, selected: boolean): VNodeChild {
+  const label = h('span', { style: { fontWeight: selected ? 'bold' : 'normal' } }, String(option.label ?? ''));
+  if (!props.multiple) {
+    return label;
+  }
+  return h('span', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
+    h(NCheckbox, { checked: selected, focusable: false, themeOverrides: checkboxThemeOverrides }),
+    label
+  ]);
+}
+
+/**
+ * What the field shows for the selected value(s): naive-ui's default rendering (plain label, or a
+ * closable tag in multiple mode). Needed because the field would otherwise reuse `renderOptionLabel`,
+ * meant for the dropdown rows only.
+ */
+const renderSelectedTag: SelectRenderTag = ({ option, handleClose }) => {
+  const label = String(option.label ?? '');
+  if (!props.multiple) {
+    return label;
+  }
+  return h(NTag, { closable: !option.disabled, disabled: props.disabled, onClose: handleClose }, { default: () => label });
+};
+
+/**
  * Normalised comparison key
  */
 function uriKey(value: unknown): string {
@@ -173,6 +224,7 @@ const {
   hasMoreResults,
   totalCount,
   displayedCount,
+  searchText,
   search: onSearch,
   reload,
   onScroll: onDropdownScroll,
@@ -241,10 +293,23 @@ const detailsButtonLabel = computed(() => props.viewHandlerDetailsVisible
 
 //#region Event handlers
 /**
+ * When the menu closes, n-select empties its search input without emitting `search`: the options
+ * would stay filtered by the old text the next time the menu opens. Reloads them unfiltered.
+ */
+function onMenuShowChange(show: boolean) {
+  if (!show && searchText.value !== '') {
+    onSearch('');
+  }
+}
+
+/**
  * Emits the selected option(s) rather than the bare value: callers generally need the label, as the
  * treeselect's `select` event used to provide.
  */
 function onSelectionChange(value: string | string[] | null) {
+  // `undefined` rather than `null` when cleared: callers treat `undefined` as "no filter", and count any
+  // other value as an active one
+  selectedValue.value = value ?? undefined;
   const optionFor = (uri: string | number) =>
     displayedOptions.value.find(option => uriKey(option.value) === uriKey(uri));
 

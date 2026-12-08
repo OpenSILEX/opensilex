@@ -53,15 +53,16 @@
           <n-collapse :accordion="false" class="advancedFiltersSearch">
             <n-collapse-item :title="t('component.common.advanced-search-title')" name="adv">
               <!-- Provenance -->
-              <DataProvenanceSelector
+              <UsedProvenanceSelector
+                  source="data"
                   v-model:provenances="filter.provenance"
-                  :label="t('experimentData.provenance')"
+                  :label="t('component.common.provenance')"
                   :placeholder="t('experimentData.provenance-placeholder')"
                   :variables="[variable]"
                   :devices="filter.devices.length > 0 ? filter.devices : undefined"
                   :multiple="false"
                   class="searchFilter"
-              ></DataProvenanceSelector>
+              ></UsedProvenanceSelector>
             </n-collapse-item>
           </n-collapse>
         </n-form>
@@ -99,7 +100,7 @@ import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import DeviceSelector from "@/components/devices/DeviceSelector.vue";
 import DateTimeForm from "@/components/common/forms/DateTimeForm.vue";
-import DataProvenanceSelector from "@/components/data/DataProvenanceSelector.vue";
+import UsedProvenanceSelector from "@/components/data/UsedProvenanceSelector.vue";
 import DataVisuGraphic from "@/components/visualization/DataVisuGraphic.vue";
 import DataVisuEventsSwitch from "@/components/visualization/DataVisuEventsSwitch.vue";
 import type {DataVisuEvent, DataVisuSerie, DataVisuYAxisNames} from "@/components/visualization/DataVisuTypes";

@@ -5,6 +5,7 @@
 | Date       | Editor(s)              | OpenSILEX version   | Comment           |
 |------------|------------------------|---------------------|-------------------|
 | 30/09/2026 | yvan.roux@opensilex.fr | 1.5.0 Freaky Fossil | Document creation |
+| 08/12/2026 | yvan.roux@opensilex.fr | 1.6.0               | Mention that the CSS of opensilex-vue-library can be overridden too |
 
 <!-- TOC -->
 * [Technical documentation : [module front-end theme] What theme personalization allows and how to use it](#technical-documentation--module-front-end-theme-what-theme-personalization-allows-and-how-to-use-it)
@@ -82,6 +83,15 @@ theme without the light-green main color theme (used in buttons, header and more
 The same way you can customize CSS style. Your CSS wil always be loaded after the OpenSILEX default CSS, so it will
 have priority over it with the same selector level.
 
+The CSS files of the `opensilex-vue-library` (`opensilex-vue-library/styles/*.css`, e.g. `card.css` or `buttons.css`) can be
+overridden the same way: they are bundled with the front-end and always loaded before the theme, so a rule of your theme
+with the same selector wins. For example, to give a grey header to every card:
+```css
+.card .card-header {
+    background-color: #f5f5f5;
+}
+```
+
 > ⚠️Please note that layout, classes and style can be changed in future releases. Overriding them may require some manual
 > work when upgrading OpenSILEX.
 
@@ -99,3 +109,5 @@ to learn other ways to personalize the OpenSILEX front-end.
 
 The `loadtheme` function of the `main.ts` file of the `opensilex-front` module loads the theme by adding it directly
 in the DOM. CSS file is served by the `vuejs/theme/{moduleId}/{themeId}/style.css` route (code in `FrontAPI#getThemeCss`).
+
+The main theme contained in the `opensilex-front` module is always loaded.

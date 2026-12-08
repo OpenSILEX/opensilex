@@ -68,7 +68,7 @@ front:
 #### Color personalization
 
 Many colors used by OpenSILEX default theme can be customized by just changing the value of the corresponding variable in the
-`variables.scss` file.
+`variables.scss` file of the `opensilex-vue-library/styles` folder.
 
 in the example of our **minimal structure reference**, filling your `main.css` file with only the four lines below will result in a
 theme without the light-green main color theme (used in buttons, header and more) but with a light-blue instead :

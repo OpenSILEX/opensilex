@@ -10,10 +10,10 @@ const meta = {
       control: "select",
       options: ["primary", "outline-primary", "secondary", "outline-info", "outline-success", "danger"],
     },
-    icon: { control: "text", description: "`fa#<nom>` (FontAwesome) ou `bi-<nom>` (Bootstrap Icons)" },
+    icon: { control: "text", description: "`fa#<name>` (FontAwesome) or `bi-<name>` (Bootstrap Icons)" },
     label: { control: "text" },
     helpMessage: { control: "text" },
-    small: { control: "boolean", description: "Masque le label (icône seule)" },
+    small: { control: "boolean", description: "Hides the label (icon only)" },
     disabled: { control: "boolean" },
   },
   args: {
@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 
 export const GreenTheme: Story = {
   args: {
-    label: "Ajouter",
+    label: "Add",
     icon: "bi-plus-lg",
     class: "greenThemeColor",
   },
@@ -34,7 +34,7 @@ export const GreenTheme: Story = {
 
 export const OutlinePrimary: Story = {
   args: {
-    label: "Modifier",
+    label: "Edit",
     icon: "fa#pencil-alt",
     variant: "outline-primary",
   },
@@ -42,7 +42,7 @@ export const OutlinePrimary: Story = {
 
 export const IconOnly: Story = {
   args: {
-    label: "Modifier",
+    label: "Edit",
     icon: "fa#pencil-alt",
     variant: "outline-primary",
     small: true,
@@ -51,7 +51,7 @@ export const IconOnly: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: "Ajouter",
+    label: "Add",
     icon: "bi-plus-lg",
     class: "greenThemeColor",
     disabled: true,
@@ -61,7 +61,7 @@ export const Disabled: Story = {
 export const WithHelpMessage: Story = {
   args: {
     label: "Trait",
-    helpMessage: "Message d'aide au survol",
+    helpMessage: "Help message shown on hover",
     icon: "fa#globe-americas",
     variant: "outline-primary",
   },

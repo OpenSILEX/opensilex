@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     OButton: typeof import('./src/components/common/OButton.vue')['default']
+    OCard: typeof import('./src/components/common/OCard.vue')['default']
     OIcon: typeof import('./src/components/common/OIcon.vue')['default']
   }
 }

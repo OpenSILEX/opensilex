@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import OCard from "./OCard.vue";
-import {unstableDialogRtl} from "naive-ui";
+import OButton from "./OButton.vue";
 
 const meta = {
   title: "Library/OCard",
@@ -57,12 +57,12 @@ export const WithHeaderSlots: Story = {
   decorators: [withWidth("30vw")],
   args: { label: undefined },
   render: (args) => ({
-    components: { OCard },
+    components: { OCard, OButton },
     setup: () => ({ args }),
     template: `
       <OCard v-bind="args">
         <template #header><span class="ms-3 text-muted">Title without label prop</span></template>
-        <template #rightHeader><button class="btn btn-outline-primary btn-sm">Action</button></template>
+        <template #rightHeader><OButton label="Action" variant="outline-primary" icon="bi-pencil" /></template>
         <template #body>Card content</template>
       </OCard>`,
   }),

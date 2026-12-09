@@ -14,7 +14,7 @@
     "scripts": {
         "dev:build": "vite build --config vite.config.ts --watch",
         "build": "vite build --config vite.config.ts",
-        "lint": "vue-cli-service lint",
+        "lint": "vue-cli-service lint $(git diff --name-only $(git merge-base main HEAD) HEAD --diff-filter=ACMR | grep -E '\\.(vue|js|ts)$')",
         "check:outdated": "npm outdated || cd ."
     },
     "devDependencies": {

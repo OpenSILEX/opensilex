@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
+import prettier from 'eslint-config-prettier/flat';
 import { defineConfig } from "eslint/config";
 
 const SOURCE_FILES = ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"];
@@ -131,4 +132,5 @@ export default defineConfig([
       ],
     },
   },
+    prettier,
 ]);

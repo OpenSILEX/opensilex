@@ -1,35 +1,24 @@
 <template>
-  <div
-    v-if="isVisible"
-    class="modal fade show d-block"
-    tabindex="-1"
-    role="dialog"
-    style="background: rgba(0, 0, 0, 0.5);"
-  >
-    <div class="modal-dialog modal-lg" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">{{ $t('component.skos.link-external') }}</h5>
-          <button type="button" class="btn-close" @click="hide" />
-        </div>
-        <div class="modal-body">
-          <opensilex-ExternalReferencesForm
-            v-model:references="skosReferences"
-            :includeAgroportalSearch="includeAgroportalSearch"
-            :displayInsertButton="false"
-            @onUpdate="update"
-            @onAdd="update"
-            @onDelete="update"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
+  <Modal ref="modalRef" modalSize="lg" :hideFooter="true" :destroyOnClose="true">
+    <template #header>
+      <h5 class="modal-title">{{ $t('component.skos.link-external') }}</h5>
+    </template>
+
+    <opensilex-ExternalReferencesForm
+      v-model:references="skosReferences"
+      :includeAgroportalSearch="includeAgroportalSearch"
+      :displayInsertButton="false"
+      @onUpdate="update"
+      @onAdd="update"
+      @onDelete="update"
+    />
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, defineExpose } from 'vue';
+import { ref, watch, useTemplateRef } from 'vue';
 import ExternalReferencesForm from './ExternalReferencesForm.vue';
+import Modal from '@/components/common/views/Modal.vue';
 
 interface Props {
   references: any;
@@ -43,7 +32,7 @@ const emit = defineEmits<{
 }>();
 
 // Internal state
-const isVisible = ref(false);
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef');
 const skosReferences = ref(props.references);
 
 // Keep local copy in sync with parent
@@ -56,11 +45,11 @@ watch(
 
 // Show/hide modal
 const show = () => {
-  isVisible.value = true;
+  modalRef.value?.show();
 };
 
 const hide = () => {
-  isVisible.value = false;
+  modalRef.value?.hide();
 };
 
 // Reset logic (optional - from original class version)

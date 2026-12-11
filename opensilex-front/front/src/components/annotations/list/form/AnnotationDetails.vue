@@ -1,60 +1,56 @@
 <template>
-  <teleport to="body">
-    <div
-      v-if="visible"
-      class="ad-modal-backdrop"
-      @click.self="close"
-    >
-      <div class="ad-modal" @keydown.enter.stop="">
-        <div class="ad-modal-header">
-          <strong>{{ t('component.annotation.details') }}</strong>
-          <button class="ad-modal-close" @click="close" aria-label="Close">×</button>
-        </div>
+  <Modal
+    ref="modalRef"
+    modalSize="md"
+    :maskClosable="true"
+  >
+    <template #header>
+      {{ t('component.annotation.details') }}
+    </template>
 
-        <div class="ad-modal-body">
-          <div class="details-container">
-            <p>
-              <strong>URI :</strong>
-              <opensilex-UriLink
-                :uri="annotationDetails?.uri"
-                :value="annotationDetails?.uri"
-              />
-            </p>
+    <div class="details-container">
+      <p>
+        <strong>URI :</strong>
+        <opensilex-UriLink
+          :uri="props.annotationDetails?.uri"
+          :value="props.annotationDetails?.uri"
+        />
+      </p>
 
-            <p>
-              <strong>{{ t('component.annotation.motivation') }} :</strong>
-              {{ annotationDetails?.motivation?.name || t('component.common.not-specified') }}
-            </p>
+      <p>
+        <strong>{{ t('component.annotation.motivation') }} :</strong>
+        {{ props.annotationDetails?.motivation?.name || t('component.common.not-specified') }}
+      </p>
 
-            <p>
-              <strong>{{ t('component.annotation.publisher') }} :</strong>
-              {{ annotationDetails?.publisher || t('component.common.not-specified') }}
-            </p>
+      <p>
+        <strong>{{ t('component.annotation.publisher') }} :</strong>
+        {{ props.annotationDetails?.publisher || t('component.common.not-specified') }}
+      </p>
 
-            <p>
-              <strong>{{ t('component.annotation.published') }} :</strong>
-              {{ formatDate(annotationDetails?.published) || t('component.common.not-specified') }}
-            </p>
+      <p>
+        <strong>{{ t('component.annotation.published') }} :</strong>
+        {{ formatDate(props.annotationDetails?.published) || t('component.common.not-specified') }}
+      </p>
 
-            <p>
-              <strong>{{ t('component.annotation.description') }} :</strong>
-              {{ annotationDetails?.description || t('component.common.not-specified') }}
-            </p>
-          </div>
-        </div>
-
-        <div class="ad-modal-footer">
-          <button class="helpButton" type="button" @click="close">OK</button>
-        </div>
-      </div>
+      <p>
+        <strong>{{ t('component.annotation.description') }} :</strong>
+        {{ props.annotationDetails?.description || t('component.common.not-specified') }}
+      </p>
     </div>
-  </teleport>
+
+    <template #footer>
+      <button type="button" class="helpButton" @click="hide">
+        OK
+      </button>
+    </template>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { inject, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { OpenSilexVuePlugin } from '@/models/OpenSilexVuePlugin'
+import Modal from '@/components/common/views/Modal.vue'
 
 type AnnDetails = {
   uri?: string
@@ -64,81 +60,38 @@ type AnnDetails = {
   description?: string
 }
 
-// Props
-const props = withDefaults(defineProps<{
-  value?: boolean
+const props = defineProps<{
   annotationDetails?: AnnDetails
-}>(), {
-  value: false,
-  annotationDetails: () => ({})
-})
-
-// Emits
-const emit = defineEmits<{
-  (e: 'update:value', v: boolean): void
-  (e: 'close'): void
 }>()
 
 const { t } = useI18n()
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
-const visible = computed({
-  get: () => !!props.value,
-  set: (v: boolean) => emit('update:value', v)
-})
-
-function close () {
-  visible.value = false
-  emit('close')
+function show(): void {
+  modalRef.value?.show()
 }
 
-function formatDate (dateStr?: string): string {
+function hide(): void {
+  modalRef.value?.hide()
+}
+
+function formatDate(dateStr?: string): string {
   if (!dateStr) return ''
-  // Utilise le même formateur que la liste (YYYY-MM-DD HH:mm:ss)
   return opensilex.$dateTimeFormatter.formatLocalFixedDateTime(dateStr)
 }
+
+defineExpose({
+  show,
+  hide
+})
 </script>
 
 <style scoped>
-.ad-modal-backdrop {
-  position: fixed; 
-  inset: 0;
-  background: rgba(0,0,0,.45);
-  display: flex; 
-  align-items: center; 
-  justify-content: center;
-  z-index: 1050;
+.details-container {
+  text-align: left;
+  padding: 4px 4px;
 }
-.ad-modal {
-  background: white; 
-  border-radius: 8px;
-  width: min(620px, 92vw);
-  box-shadow: 0 10px 30px rgba(0,0,0,.2);
-  display: flex; 
-  flex-direction: column;
-}
-.ad-modal-header {
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between;
-  padding: 12px 16px; 
-  border-bottom: 1px solid #eee;
-}
-.ad-modal-close {
-  background: transparent; 
-  border: none; 
-  font-size: 20px; 
-  line-height: 1; 
-  cursor: pointer;
-}
-.ad-modal-body { padding: 16px; }
-
-.ad-modal-footer { 
-  padding: 12px 16px; 
-  text-align: right; 
-}
-
-.details-container { text-align: left; padding: 4px 4px; }
 
 .helpButton {
   color: #f1f1f1;
@@ -147,11 +100,10 @@ function formatDate (dateStr?: string): string {
   border-radius: 4px;
   padding: 6px 12px;
 }
+
 .helpButton:hover {
   background-color: #00A2B0;
   color: #f1f1f1;
   border: none;
 }
-.title-popup { font-weight: bold; padding-right: 1%; }
-.champ-popup { display: flex; }
 </style>

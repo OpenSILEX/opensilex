@@ -10,9 +10,9 @@
 </template>
 
 <script setup lang="ts">
-import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OButton from "./OButton.vue";
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     label?: string
     small?: boolean
@@ -26,10 +26,6 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
-  (e: 'click'): void
+  (event: "click"): void
 }>()
-
-const { label, small, disabled } = props
 </script>
-
-<style scoped lang="scss"></style>

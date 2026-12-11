@@ -5,12 +5,12 @@
       @select="displayPropertyNodeDetail($event[0])">
     <template #buttons="{ node }">
       <n-button-group size="small" class="btn-group btn-group-sm">
-        <AddChildButton
+        <OAddChildButton
             v-if="user.isAdmin()"
             @click="emit('createChildProperty' ,node.data.uri)"
             :label="t('OntologyPropertyTreeView.add-child')"
             :small="true"
-        ></AddChildButton>
+        ></OAddChildButton>
       </n-button-group>
     </template>
   </TreeView>
@@ -28,7 +28,7 @@ import {useI18n} from "vue-i18n";
 import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
 import {RDFPropertyGetDTO} from "opensilex-core/model/rDFPropertyGetDTO";
 import TreeView from "@/components/common/views/TreeView.vue";
-import AddChildButton from "@/components/common/buttons/AddChildButton.vue";
+import OAddChildButton from "opensilex-vue-library/components/common/OAddChildButton.vue";
 
 //#region Public
 const props = defineProps<{

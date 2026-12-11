@@ -182,12 +182,12 @@
                         @click="editScientificObject(node.data.uri)"
                         label="component.scientificObjects.actions.edit"
                     ></EditButton>
-                    <AddChildButton
+                    <OAddChildButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="createChildScientificObject(node.data.uri)"
                         :label="t('component.scientificObjects.actions.add-child')"
-                    ></AddChildButton>
+                    ></OAddChildButton>
                     <DeleteButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_DELETE_ID)"
                         :small="true"
@@ -286,7 +286,7 @@ import TreeViewAsync from "@/components/common/views/TreeViewAsync.vue";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
-import AddChildButton from "@/components/common/buttons/AddChildButton.vue";
+import OAddChildButton from "opensilex-vue-library/components/common/OAddChildButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";

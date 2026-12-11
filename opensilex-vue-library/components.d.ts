@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    OAddChildButton: typeof import('./src/components/common/OAddChildButton.vue')['default']
     OButton: typeof import('./src/components/common/OButton.vue')['default']
     OCard: typeof import('./src/components/common/OCard.vue')['default']
     OIcon: typeof import('./src/components/common/OIcon.vue')['default']

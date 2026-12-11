@@ -277,7 +277,7 @@ function getEmptyForm(): MoveCreationDTO {
 watch(
   () => modalFormLogic.form.value.targets,
   () => {
-    formRef.value.restoreValidation();
+    formRef.value?.restoreValidation();
   }
 );
 

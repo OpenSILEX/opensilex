@@ -1,74 +1,67 @@
 <template>
-  <div class="modal fade" ref="modalRef" tabindex="-1" :class="{ show: isVisible }" style="display: block;" v-if="isVisible">
-    <div class="modal-dialog" :class="'modal-' + modalSize">
-      <div class="modal-content">
+  <Modal ref="modalRef" :modalSize="modalSize">
+    <template #header>
+      <h5 class="modal-title">{{ t('EventModalView.event') }}</h5>
+    </template>
 
-        <div class="modal-header">
-          <h5 class="modal-title">{{ t('EventModalView.event') }}</h5>
+    <div v-if="event">
+      <UriView :uri="event.uri" />
+      <TypeView :type="event.rdf_type" :typeLabel="event.rdf_type_name" />
+      <TextView label="component.common.description" :value="event.description" /><br>
+
+      <StringView v-if="event.start" label="EventModalView.start" :value="formatDate(event.start)" />
+      <StringView v-if="event.end" :label="t('EventModalView.end')" :value="formatDate(event.end)" />
+      <StringView :label="t('EventModalView.publisher')" :value="displayPublisher(event.publisher)" />
+      <StringView :label="t('EventModalView.datePublication')" :value="event.publication_date" />
+      <StringView :label="t('EventModalView.lastUpdateDate')" :value="event.last_updated_date" />
+      <br>
+      <StringView class="overflow-auto" style="height: 100px" :label="t('EventModalView.targets')" :uri="event.targets">
+        <div v-for="targetURI in event.targets" :key="targetURI">
+          <UriLink :uri="targetURI" :value="uriLabels[targetURI]" :to="{ path: uriPaths[targetURI] }" />
         </div>
+      </StringView>
+    </div>
 
-        <div class="modal-body">
-          <div class="card-body" v-if="event">
-            <UriView :uri="event.uri" />
-            <TypeView :type="event.rdf_type" :typeLabel="event.rdf_type_name" />
-            <TextView label="component.common.description" :value="event.description" /><br>
-
-            <StringView v-if="event.start" label="EventModalView.start" :value="formatDate(event.start)" />
-            <StringView v-if="event.end" :label="t('EventModalView.end')" :value="formatDate(event.end)" />
-            <StringView :label="t('EventModalView.publisher')" :value="displayPublisher(event.publisher)" />
-            <StringView :label="t('EventModalView.datePublication')" :value="event.publication_date" />
-            <StringView :label="t('EventModalView.lastUpdateDate')" :value="event.last_updated_date" />
-            <br>
-            <StringView class="overflow-auto" style="height: 100px" :label="t('EventModalView.targets')" :uri="event.targets">
-              <div v-for="targetURI in event.targets" :key="targetURI">
-                <UriLink :uri="targetURI" :value="uriLabels[targetURI]" :to="{ path: uriPaths[targetURI] }" />
-              </div>
-            </StringView>
-          </div>
-
-          <div v-if="event && isMove()">
-            <MoveView
-              :event="event"
-              :positionsUriLabels="positionsUriLabels"
-              :positionsUriPaths="positionsUriPaths"
-            />
-          </div>
-          <div v-if="hasRelations(event)" class="card-body">
-            <br>
-            <p><b>{{ t('EventModalView.specific-properties') }} ({{ event.rdf_type_name }})</b></p>
-            <hr />
-            <div v-for="(relation, index) in event.relations" :key="index">
-              <UriView
-                :uri="relation.value"
-                :value="specificPropertiesLabels[relation.value] || relation.value"
-                :title="getPropertyName(relation.property)"
-                :to="specificPropertiesPaths[relation.value] ? { path: specificPropertiesPaths[relation.value] } : null"
-                customClass="specificProperties"
-              />
-            </div>
-          </div>
-          <br>
-
-          <DocumentTabList
-            :modificationCredentialId="credentials.CREDENTIAL_DOCUMENT_MODIFICATION_ID"
-            :uri="event.uri"
-            :search="false"
-          />
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn greenThemeColor" @click="hide()">
-            {{ t('component.common.ok') }}
-          </button>
-        </div>
-
+    <div v-if="event && isMove()">
+      <MoveView
+        :event="event"
+        :positionsUriLabels="positionsUriLabels"
+        :positionsUriPaths="positionsUriPaths"
+      />
+    </div>
+    <div v-if="hasRelations(event)">
+      <br>
+      <p><b>{{ t('EventModalView.specific-properties') }} ({{ event.rdf_type_name }})</b></p>
+      <hr />
+      <div v-for="(relation, index) in event.relations" :key="index">
+        <UriView
+          :uri="relation.value"
+          :value="specificPropertiesLabels[relation.value] || relation.value"
+          :title="getPropertyName(relation.property)"
+          :to="specificPropertiesPaths[relation.value] ? { path: specificPropertiesPaths[relation.value] } : null"
+          customClass="specificProperties"
+        />
       </div>
     </div>
-  </div>
+    <br>
+
+    <DocumentTabList
+      v-if="event"
+      :modificationCredentialId="credentials.CREDENTIAL_DOCUMENT_MODIFICATION_ID"
+      :uri="event.uri"
+      :search="false"
+    />
+
+    <template #footer>
+      <button type="button" class="btn greenThemeColor" @click="hide()">
+        {{ t('component.common.ok') }}
+      </button>
+    </template>
+  </Modal>
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, computed, nextTick, inject } from 'vue';
+import { ref, reactive, computed, nextTick, inject, useTemplateRef } from 'vue';
 import { useStore } from 'vuex';
 import { EventDetailsDTO, MoveDetailsDTO } from 'opensilex-core/index';
 import { VueJsOntologyExtensionService, VueRDFTypeDTO } from '../../../lib';
@@ -82,14 +75,17 @@ import StringView from "@/components/common/views/StringView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import MoveView from "@/components/events/view/MoveView.vue";
 import DocumentTabList from "@/components/documents/DocumentTabList.vue";
+import Modal from "@/components/common/views/Modal.vue";
 
-const props = defineProps({
-  modalSize: { type: String, default: 'lg' },
-  static: { type: Boolean, default: true }
+const props = withDefaults(defineProps<{
+  modalSize?: 'sm' | 'md' | 'lg' | 'xl';
+  static?: boolean;
+}>(), {
+  modalSize: 'lg',
+  static: true
 });
 
-const modalRef = ref<HTMLDivElement | null>(null);
-const isVisible = ref(false);
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef');
 const store = useStore();
 
 const { t } = useI18n()
@@ -180,7 +176,7 @@ async function show(getEventPromiseHttpResult: any) {
   buildPropertyMap();
   await nextTick();
   buildPropertyMap();
-  isVisible.value = true;
+  modalRef.value?.show();
 }
 
 function buildPropertyMap() {
@@ -195,7 +191,7 @@ function buildPropertyMap() {
 }
 
 function hide() {
-  isVisible.value = false;
+  modalRef.value?.hide();
 }
 
 defineExpose({
@@ -205,9 +201,6 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
-.modal.show {
-  display: block;
-}
 .overflow-auto {
   overflow: auto;
 }

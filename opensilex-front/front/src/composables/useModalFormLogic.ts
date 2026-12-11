@@ -1,4 +1,4 @@
-import {computed, EmitFn, inject, ref, TemplateRef} from 'vue'
+import {computed, EmitFn, inject, nextTick, ref, TemplateRef} from 'vue'
 import {useI18n} from 'vue-i18n'
 import Modal from "@/components/common/views/Modal.vue";
 import {NForm} from "naive-ui";
@@ -92,20 +92,22 @@ export default function useModalFormLogic<T>(options: UseModalFormOptions<T>) {
     options.onHide?.()
   }
 
-  function showCreateForm(passedForm?: T) {
+  async function showCreateForm(passedForm?: T): Promise<void> {
     isEditMode.value = false
     form.value = passedForm ?? options.getEmptyForm()
-    options.reset?.()
-    options.nFormRef.value.restoreValidation()
     options.modalRef.value.show()
+    await nextTick()
+    await options.reset?.()
+    options.nFormRef.value?.restoreValidation()
   }
 
-  function showEditForm(editForm: T) {
+  async function showEditForm(editForm: T): Promise<void> {
     isEditMode.value = true
     form.value = editForm
-    options.reset?.()
-    options.nFormRef.value.restoreValidation()
     options.modalRef.value.show?.()
+    await nextTick()
+    await options.reset?.()
+    options.nFormRef.value?.restoreValidation()
   }
 
   function showLoader(): void {

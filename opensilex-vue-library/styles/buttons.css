@@ -120,6 +120,45 @@
         color: var(--color-white) !important;
     }
 }
+
+.createButton {
+    margin-bottom: 10px;
+    margin-top: -15px;
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+.createButton:hover {
+    background-color: var(--main-color-theme-hover);
+    border-color:var(--main-color-theme-hover);
+}
+.createButton:focus, .totalCountDetailButton:focus{
+    background-color: #007969;
+}
+
+.addChildButton,
+.DeviceImportHelpEyeIcon,
+.ScientificObjectImportHelpEyeIcon,
+.EventHelpTableViewHelpEyeIcon,
+.DataHelpTableViewHelpEyeIcon {
+    color: var(--main-color-theme);
+    border-color: var(--main-color-theme);
+    margin-bottom: 5px;
+}
+.addChildButton:hover{
+    background-color: var(--main-color-theme);
+    border-color: var(--main-color-theme);
+    color: #f1f1f1
+}
+
+.resetButton {
+    background-color: rgba(46, 51, 56, .05)
+}
+
+.resetButton:hover {
+    background-color: rgba(46, 51, 56, .09)
+}
+
 .btn-facebook {
     background: var(--color-facebook);
 }

@@ -7,7 +7,7 @@
 
       <div class="row ms-2">
         <div class="col-md-4">
-          <opensilex-AddChildButton
+          <OAddChildButton
             class="me-2 addChildButton"
             @click="addEmptyRow"
             :label="t('AttributesTable.add')"
@@ -33,6 +33,7 @@ import { useI18n } from 'vue-i18n'
 import { TabulatorFull as Tabulator } from 'tabulator-tables'
 import type { ColumnDefinition } from 'tabulator-tables'
 import 'tabulator-tables/dist/css/tabulator.min.css'
+import OAddChildButton from "opensilex-vue-library/components/common/OAddChildButton.vue";
 
 export type Attribute = {
   attribute?: string
@@ -56,6 +57,7 @@ export function readAttributes(metadata: Record<string, string> | undefined): At
 
 export default defineComponent({
   name: 'AttributesTable',
+  components: { OAddChildButton },
 
   props: {
     editMode: {

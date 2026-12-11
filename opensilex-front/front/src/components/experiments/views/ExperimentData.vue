@@ -9,21 +9,21 @@
           class="greenThemeColor createButton"
       ></CreateButton>
       <!-- Export button-->
-      <Button
+      <OButton
           @click="exportModal.show()"
           class="exportButton greenThemeColor createButton"
           :small="false"
           :label="t('component.data.export.export')"
-      ></Button>
+      ></OButton>
       <!-- Delete by batch button -->
-      <Button
+      <OButton
           @click="deleteByBatchModal.show()"
           class="createButton greenThemeColor"
           icon="fa#trash-alt"
           :small="false"
           :label="t('component.data.deleteByBatch')"
           :disabled="false"
-      ></Button>
+      ></OButton>
     </PageActions>
 
     <DataExportModal
@@ -202,7 +202,7 @@ import HttpResponse, {OpenSilexResponse} from "opensilex-core/HttpResponse";
 import DeleteByBatchModal from "../../data/DeleteByBatchModal.vue";
 import PageActions from "@/components/layout/PageActions.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
-import Button from "@/components/common/buttons/Button.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import TagInputForm from "@/components/common/forms/TagInputForm.vue";
 import ModalFormSelector from "@/components/variables/form/ModalFormSelector.vue";

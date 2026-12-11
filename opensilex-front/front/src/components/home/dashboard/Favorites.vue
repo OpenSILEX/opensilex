@@ -1,6 +1,6 @@
 <template>
   <div>
-        <opensilex-Card class="fav-card" :no-footer="true" icon="bi-star-half" :label="t('Favorites.title')">
+        <OCard class="fav-card" :no-footer="true" icon="bi-star-half" :label="t('Favorites.title')">
         
       <template #rightHeader>
         <opensilex-HelpButton
@@ -16,7 +16,7 @@
         <ul class="fav-list">
           <li v-for="(item, index) in favorites" :key="index" class="fav-entry">
             <slot name="icon">
-                <opensilex-Icon v-if="getIcon(item.type).startsWith('fa#')" :icon="getIcon(item.type)" class="fav-icon" />
+                <OIcon v-if="getIcon(item.type).startsWith('fa#')" :icon="getIcon(item.type)" class="fav-icon" />
                 <i v-else :class="['fav-icon', getIcon(item.type)]"></i>
             </slot>
             <opensilex-UriLink
@@ -27,7 +27,7 @@
               :to="getLink(item.type, item.uri)"
             />
 
-            <opensilex-Button
+            <OButton
               :label="t('Favorites.delete')"
               icon="bi-x-lg"
               @click="removeFavorite(item.uri)"
@@ -38,7 +38,7 @@
         </ul>
       </template>
 
-    </opensilex-Card>
+    </OCard>
 
     <opensilex-FavoritesHelp ref="favoritesHelpModal" />
   </div>
@@ -53,6 +53,9 @@ export const FAVORITE_TYPES = [
 ];
 </script>
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref, onMounted, inject } from "vue";
 import { SecurityService } from "opensilex-security/api/security.service";
 import FavoritesHelp from "./FavoritesHelp.vue";

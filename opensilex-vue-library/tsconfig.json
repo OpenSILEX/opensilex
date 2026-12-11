@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "strict": true,
+        "jsx": "preserve",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "skipLibCheck": true,
+        "types": ["vite/client"],
+        "lib": ["esnext", "dom", "dom.iterable"]
+    },
+    "include": ["components.d.ts", "src/**/*.ts", "src/**/*.vue", ".storybook/**/*.ts"]
+}

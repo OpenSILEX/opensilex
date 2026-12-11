@@ -1,7 +1,7 @@
 <template>
   <div class="monitoringView">
     <!-- Only displayed if the facility has variable groups, otherwise it would be empty -->
-    <Card
+    <OCard
       v-if="hasVariableGroup"
       :no-footer="true"
       :no-header="true"
@@ -31,7 +31,7 @@
           ></FormSelector>
         </div>
       </template>
-    </Card>
+    </OCard>
 
     <TextView
       v-if="isNoVariableFound"
@@ -72,7 +72,7 @@ import {DataService} from "opensilex-core/api/data.service";
 import {NamedResourceDTOVariableModel} from "opensilex-core/model/namedResourceDTOVariableModel";
 import {VariablesGroupGetDTO} from "opensilex-core/model/variablesGroupGetDTO";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import TextView from "@/components/common/views/TextView.vue";
 import VariableVisualizationTile from "@/components/variables/views/VariableVisualizationTile.vue";

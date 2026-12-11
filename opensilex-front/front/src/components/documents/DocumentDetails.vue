@@ -14,7 +14,7 @@
       <div class="details-grid">
         <!-- Col gauche : infos -->
         <div class="left-col">
-          <opensilex-Card label="component.common.informations" icon="bi-clipboard">
+          <OCard :label="t('component.common.informations')" icon="bi-clipboard">
             <template #rightHeader>
               <span
                 v-if="document?.deprecated"
@@ -118,12 +118,12 @@
                 />
               </div>
             </template>
-          </opensilex-Card>
+          </OCard>
         </div>
 
         <!-- Col droite : fichier -->
         <div class="right-col">
-          <opensilex-Card
+          <OCard
             v-if="hasFile"
             :label="t('DocumentDetails.file')"
             icon="bi-download"
@@ -140,7 +140,7 @@
               </div>
               <div id="preview" ref="previewEl"></div>
             </template>
-          </opensilex-Card>
+          </OCard>
         </div>
       </div>
     </opensilex-PageContent>
@@ -158,6 +158,7 @@
 
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import { ref, computed, inject, onMounted, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStore } from 'vuex'

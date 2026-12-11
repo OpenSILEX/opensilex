@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid">
     <div>
-      <Card
+      <OCard
           v-if="batchDetails"
           :label="t('component.data.batchDetails.title')"
           class="dataImportBatchDetails"
@@ -31,7 +31,7 @@
           />
 
         </template>
-      </Card>
+      </OCard>
     </div>
   </div>
 </template>
@@ -41,7 +41,7 @@ import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {inject, onMounted, ref} from "vue";
 import {useI18n} from "vue-i18n";
 import {BatchHistoryGetDTO, DataService} from "../../../../../opensilex-core/front/src/lib";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import UriView from "@/components/common/views/UriView.vue";
 import StringView from "@/components/common/views/StringView.vue";
 

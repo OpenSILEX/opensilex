@@ -10,7 +10,7 @@
     <div v-if="project" class="row">
       <div class="col col-xl-5" style="min-width: 400px">
         <!-- General Informations Card -->
-        <opensilex-Card icon="bi-clipboard" :no-footer="true" :label="t('component.common.informations')">
+        <OCard icon="bi-clipboard" :no-footer="true" :label="t('component.common.informations')">
           <!-- Boutons -->  
           <template #rightHeader>
               <opensilex-EditButton
@@ -84,12 +84,12 @@
             />
             </div>
           </template>
-        </opensilex-Card>
+        </OCard>
       </div>
 
       <div class="col col-xl-7">
         <!-- Contacts Card -->
-        <opensilex-Card label="component.common.contacts" icon="bi-people" :no-footer="true">
+        <OCard :label="t('component.common.contacts')" icon="bi-people" :no-footer="true">
           <template #body>
           <div class="detailsCard">
             <opensilex-ContactsList
@@ -106,7 +106,7 @@
             />
           </div>
           </template>
-        </opensilex-Card>
+        </OCard>
 
         <opensilex-AssociatedExperimentsList
           :searchMethod="loadExperiments"
@@ -120,6 +120,7 @@
 </template>
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import { computed, inject, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useStore } from 'vuex'

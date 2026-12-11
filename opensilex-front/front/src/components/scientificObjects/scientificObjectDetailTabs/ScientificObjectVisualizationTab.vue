@@ -72,7 +72,7 @@
       </SearchFiltersSidebar>
 
       <n-layout-content class="visualisation-content">
-        <Card :noHeader="true" :noFooter="true">
+        <OCard :noHeader="true" :noFooter="true">
           <template #body>
             <VisuImagePanel
                 v-if="panelImages.length > 0"
@@ -97,7 +97,7 @@
               ></DataVisuGraphic>
             </n-spin>
           </template>
-        </Card>
+        </OCard>
       </n-layout-content>
     </n-layout>
   </PageContent>
@@ -111,7 +111,7 @@ import {VariableDetailsDTO} from "opensilex-core/index";
 import {ScientificObjectDetailByExperimentsDTO} from "opensilex-core/model/scientificObjectDetailByExperimentsDTO";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import PageContent from "@/components/layout/PageContent.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import VariableSelectorWithFilter from "@/components/variables/views/VariableSelectorWithFilter.vue";
 import DateTimeForm from "@/components/common/forms/DateTimeForm.vue";

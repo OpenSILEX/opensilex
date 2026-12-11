@@ -137,19 +137,19 @@
               :small="true"
             />
 
-            <Button
+            <OButton
               v-if="!data.item.source"
               component="DocumentDetails"
               @click="() => loadFile(data.item.uri, data.item.title, data.item.format)"
-              label="component.document.download"
+              :label="t('component.document.download')"
               :small="true"
               icon="bi-download"
               variant="outline-info"
             />
-            <Button
+            <OButton
               v-if="data.item.source"
               @click="() => browseSource(data.item.source)"
-              label="component.document.browseSource"
+              :label="t('component.document.browseSource')"
               :small="true"
               icon="bi-link-45deg"
               variant="outline-info"
@@ -172,6 +172,7 @@
 </template>
 
 <script setup lang="ts">
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import { computed, inject, nextTick, onMounted, ref, useTemplateRef, withDefaults } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -196,12 +197,10 @@ import {
 } from "naive-ui";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import TypeForm from "@/components/common/forms/TypeForm.vue";
-import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeprecatedButton from "@/components/common/buttons/DeprecatedButton.vue";
-import Button from "@/components/common/buttons/Button.vue";
 
 const emit = defineEmits<{
   (e: 'onEdit', document: any): void

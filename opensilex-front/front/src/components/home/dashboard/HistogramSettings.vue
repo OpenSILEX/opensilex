@@ -2,7 +2,7 @@
   <Modal ref="modal">
     <template #header>
       <h4>
-        <Icon icon="fa#cog"/>
+        <OIcon icon="fa#cog"/>
         {{ t("component.common.graphs.settings") }}
       </h4>
     </template>
@@ -49,7 +49,7 @@ import {DeviceGetDTO} from "opensilex-core/index";
 import Modal from "@/components/common/views/Modal.vue";
 import FormFooter from "@/components/common/forms/FormFooter.vue";
 import DatePeriodPicker, {Period} from "@/components/common/forms/DatePeriodPicker.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 /**
  * Settings of the dashboard graphic: the displayed period, and the displayed devices (all of them by default).

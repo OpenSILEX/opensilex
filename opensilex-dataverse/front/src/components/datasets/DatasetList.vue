@@ -109,11 +109,11 @@
                                     :small="true"
                                     @click="deprecatedDocument(data.item.uri)"
                                 />
-                                <Button
+                                <OButton
                                     v-if="data.item.source"
                                     :small="true"
                                     icon="bi-link-45deg"
-                                    label="DatasetList.browseSource"
+                                    :label="t('DatasetList.browseSource')"
                                     variant="outline-info"
                                     @click="openLink(data.item.source)"
                                 />
@@ -167,8 +167,8 @@ import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import PersonContact from "@/components/persons/PersonContact.vue";
 import DeprecatedButton from "@/components/common/buttons/DeprecatedButton.vue";
-import Button from "@/components/common/buttons/Button.vue";
 import Modal from "@/components/common/views/Modal.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 //#region Public
 const emit = defineEmits<{

@@ -2,7 +2,7 @@
   <div v-if="props.selected?.uri" class="card">
     <div class="card-header">
       <h3 class="mb-0 d-flex align-items-center">
-        <Icon icon="bi#bi-clipboard" class="me-2" />
+        <OIcon icon="bi#bi-clipboard" class="me-2" />
         {{ t('component.common.details-label') }}
       </h3>
     </div>
@@ -33,7 +33,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import type { GermplasmGroupGetDTO } from 'opensilex-core/index';
-import Icon from '@/components/common/views/Icon.vue';
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import MetadataView from '@/components/common/views/MetadataView.vue';
 import TextView from '@/components/common/views/TextView.vue';
 import UriView from '@/components/common/views/UriView.vue';

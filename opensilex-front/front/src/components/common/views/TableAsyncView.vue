@@ -112,7 +112,6 @@ import type HttpResponse from '../../../lib/HttpResponse';
 import {OpenSilexResponse} from 'opensilex-core/HttpResponse';
 import {DataTableRowKey, GlobalThemeOverrides, NDataTable, NConfigProvider, NSpace, NDropdown, NButton, type DropdownOption} from 'naive-ui';
 import LoadingOverlay from '@/components/layout/LoadingOverlay.vue';
-import Icon from '@/components/common/views/Icon.vue';
 import {TableField} from '@/components/common/views/TableField';
 
 export type RowWithData<T> = {

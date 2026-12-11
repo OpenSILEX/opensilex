@@ -1,0 +1,185 @@
+.btn {
+    font-weight: 600;
+    transition: 0.3s ease-in-out;
+    i {
+	    margin-right: 5px;
+	}
+}
+.btn-icon {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    text-align: center;
+    line-height: 32px;
+    font-size: 14px;
+    display: inline-block;
+    border-radius: 50%;
+    transition: all .5s ease-in-out;
+    i {
+	    margin-right: 0 !important;
+	}
+}
+.social-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 30px;
+    color: var(--color-white);
+	i {
+		margin: 0;
+	}
+}
+.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-inverse, .btn-purple, .btn-pink, .btn-twitter, .btn-facebook, .btn-linkedin, .btn-google, .btn-dribbble, .btn-instagram {
+    color: var(--color-white);
+}
+
+.btn-theme {
+    background: linear-gradient(150deg, #f05138 15%, #ee3a5b 70%, #ed1375 94%);
+    color: #fff;
+}
+.btndefault {
+    background-color: #dae6ec;
+    border-color: #dae6ec;
+    &:focus, &:hover, &:active, &.active {
+        background-color: #dae6ec;
+        border-color: #C2CED4;
+        color: var(--color-white) !important;
+    }
+}
+.btn-primary {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-primary) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-primary) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-success {
+    background-color: var(--color-success);
+    border: 1px solid var(--color-success);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-success) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-success) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-info {
+    background-color: var(--color-info);
+    border: 1px solid var(--color-info);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-info) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-info) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-warning {
+    background-color: var(--color-warning);
+    border: 1px solid var(--color-warning);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-warning) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-warning) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-danger {
+    background-color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+    &:focus, &:hover, &.active {
+        background-color: color-mix(in srgb, var(--color-danger) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-danger) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-inverse {
+    background-color: var(--color-inverse);
+    border: 1px solid var(--color-inverse);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-inverse) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-inverse) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-purple {
+    background-color: var(--color-purple);
+    border: 1px solid var(--color-purple);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-purple) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-purple) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+.btn-pink {
+    background-color: var(--color-pink);
+    border: 1px solid var(--color-pink);
+    &:hover, &:focus, &.active {
+        background-color: color-mix(in srgb, var(--color-pink) 95%, black);
+        border: 1px solid color-mix(in srgb, var(--color-pink) 95%, black);
+        color: var(--color-white) !important;
+    }
+}
+
+.createButton {
+    margin-bottom: 10px;
+    margin-top: -15px;
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+.createButton:hover {
+    background-color: var(--main-color-theme-hover);
+    border-color:var(--main-color-theme-hover);
+}
+.createButton:focus, .totalCountDetailButton:focus{
+    background-color: #007969;
+}
+
+.addChildButton,
+.DeviceImportHelpEyeIcon,
+.ScientificObjectImportHelpEyeIcon,
+.EventHelpTableViewHelpEyeIcon,
+.DataHelpTableViewHelpEyeIcon {
+    color: var(--main-color-theme);
+    border-color: var(--main-color-theme);
+    margin-bottom: 5px;
+}
+.addChildButton:hover{
+    background-color: var(--main-color-theme);
+    border-color: var(--main-color-theme);
+    color: #f1f1f1
+}
+
+.resetButton {
+    background-color: rgba(46, 51, 56, .05)
+}
+
+.resetButton:hover {
+    background-color: rgba(46, 51, 56, .09)
+}
+
+.btn-facebook {
+    background: var(--color-facebook);
+}
+.btn-twitter {
+    background: var(--color-twitter);
+}
+.btn-dribbble {
+    background: var(--color-dribbble);
+}
+.btn-linkedin {
+    background: var(--color-linkedin);
+}
+.btn-google {
+    background: var(--color-google);
+}
+.btn-instagram {
+    background: var(--color-instagram);
+}
+.template-demo {
+    .btn {
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+}

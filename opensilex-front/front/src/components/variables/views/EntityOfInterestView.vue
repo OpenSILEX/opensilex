@@ -46,11 +46,11 @@
 
        <!-- Références SKOS -->
       <div>
-        <opensilex-Card label="component.skos.ontologies-references-label" icon="fa#globe-americas" :no-footer="true">
+        <OCard :label="t('component.skos.ontologies-references-label')" icon="fa#globe-americas" :no-footer="true">
           <template #body>
             <opensilex-ExternalReferencesDetails :skosReferences="selected" />
           </template>
-        </opensilex-Card>
+        </OCard>
       </div>
 
       <!-- Formulaire édition entité d'intếret -->
@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import { ref, computed, onBeforeMount, resolveComponent, onMounted, inject, defineExpose, nextTick, watch, h} from 'vue';
 import { useI18n } from 'vue-i18n';
 import { VariablesService, NamedResourceDTO } from 'opensilex-core/index';

@@ -25,6 +25,7 @@
         "bootstrap-icons": "^1.13.1",
         "copy-to-clipboard": "^3.3.3",
         "jwt-decode": "^4.0.0",
+        "opensilex-vue-library": "file:../../opensilex-vue-library",
         "papaparse": "^5.7.0",
         "vee-validate": "^4.15.0",
         "vue-draggable-plus": "^0.6.1",

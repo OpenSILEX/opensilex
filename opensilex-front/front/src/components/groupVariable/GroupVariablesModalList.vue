@@ -1,72 +1,51 @@
 <template>
-  <div>
-    <!-- MODAL -->
-    <div
-      class="modal fade"
-      :class="{ show: isVisible }"
-      style="display: block;"
-      tabindex="-1"
-      role="dialog"
-      v-if="isVisible"
-    >
-      <div class="modal-dialog modal-xl" role="document">
-        <div class="modal-content">
+  <Modal ref="modalRef" modalSize="xl" :hideHeader="true">
+    <opensilex-GroupVariablesList
+      v-if="loadList"
+      ref="groupVariableSelection"
+      :maximumSelectedRows="maximumSelectedRows"
+      iconNumberOfSelectedRow="fa#fa-flask-vial"
+    />
 
-          <!-- Modal Body -->
-          <div class="modal-body">
-            <div class="card">
-              <opensilex-GroupVariablesList
-                v-if="loadList"
-                ref="groupVariableSelection"
-                :maximumSelectedRows="maximumSelectedRows"
-                iconNumberOfSelectedRow="fa#fa-flask-vial"
-              />
-            </div>
-          </div>
-
-          <!-- Modal Footer -->
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" @click="hide(false)">
-              {{ $t('component.common.close') }}
-            </button>
-            <button type="button" class="btn greenThemeColor" @click="hide(true)">
-              {{ $t('component.common.validateSelection') }}
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Backdrop -->
-    <div v-if="isVisible" class="modal-backdrop fade show"></div>
-  </div>
+    <template #footer>
+      <button type="button" class="btn btn-secondary" @click="hide(false)">
+        {{ $t('component.common.close') }}
+      </button>
+      <button type="button" class="btn greenThemeColor" @click="hide(true)">
+        {{ $t('component.common.validateSelection') }}
+      </button>
+    </template>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref, defineExpose, nextTick } from 'vue';
+import { ref, useTemplateRef } from 'vue';
+import Modal from '@/components/common/views/Modal.vue';
+
+defineProps<{
+  maximumSelectedRows?: number;
+}>();
 
 const emit = defineEmits<{
   (e: 'onValidate', value: any): void
   (e: 'onValidateEmpty'): void
 }>()
 
-const isVisible = ref(false);
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef');
 const loadList = ref(false);
 
 const groupVariableSelection = ref();
 
 function show() {
   loadList.value = true;
-  nextTick(() => {
-    isVisible.value = true;
-  });
+  modalRef.value?.show();
 }
 
 function hide(validate: boolean) {
   if (!validate) {
     // Cas bouton "Fermer" -> fermer directement
-    isVisible.value = false;
+    modalRef.value?.hide();
+    loadList.value = false;
     return;
   }
   // Cas bouton "Valider" -> passe par validateAndSubmit
@@ -81,7 +60,8 @@ function validateAndSubmit() {
     return;
   }
   emit('onValidate', selected);
-  isVisible.value = false;
+  modalRef.value?.hide();
+  loadList.value = false;
 }
 
 // Appelés depuis l’extérieur
@@ -101,10 +81,3 @@ defineExpose({
   unSelect,
 });
 </script>
-
-
-<style scoped>
-.modal-xl {
-  max-width: 1400px;
-}
-</style>

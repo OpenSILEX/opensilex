@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import OButton from "./OButton.vue";
+import {fn} from "storybook/test";
 
 const meta = {
   title: "Library/OButton",
@@ -17,7 +18,7 @@ const meta = {
     disabled: { control: "boolean" },
   },
   args: {
-    onclick: () => alert("button clicked")
+    onClick: fn()
 },
 } satisfies Meta<typeof OButton>;
 

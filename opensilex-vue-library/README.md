@@ -5,13 +5,13 @@ own `package.json` and its own Vite config, but it is neither versioned nor publ
 
 This library aims to contain only pure Vue components. A pure component means that this component
 - does not depend on any state (store, localstorage, ...) of the application
-- does not depend on any external service (even OpenSILEX API)
+- does not depend on any external service (even the OpenSILEX API)
 - limit usage of external libraries (that is why internationalization is not handled here)
 
 Because of this, every component should have a deterministic behavior. Its behavior and visuals depend on its props but
 should not depend on the application state, nor on the API responses.
 
-Every component is documented in the Storybook.
+Every component should be documented using the Storybook.
 
 ## Build
 

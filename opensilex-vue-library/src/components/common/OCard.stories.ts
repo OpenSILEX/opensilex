@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import type { Decorator, Meta, StoryObj } from "@storybook/vue3-vite";
 import OCard from "./OCard.vue";
 import OButton from "./OButton.vue";
 
@@ -41,10 +41,11 @@ export const WithoutHeader: Story = {
   args: { noHeader: true },
 };
 
-const withWidth = (width: string) => (story: () => unknown) => ({
-  components: { story },
-  template: `<div style="width: ${width}"><story /></div>`,
-});
+const withWidth = (width: string): Decorator =>
+        (story) => ({
+          components: { story },
+          template: `<div style="width: ${width}"><story /></div>`,
+        });
 
 export const WithoutFooter: Story = {
   name: "Without footer - Large",

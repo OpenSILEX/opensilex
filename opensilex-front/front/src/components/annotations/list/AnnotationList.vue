@@ -82,9 +82,8 @@
     <!-- Détails en modal -->
     <AnnotationDetails
       v-if="selectedAnnotation"
-      :value="isModalVisible"
+      ref="annotationDetailsRef"
       :annotationDetails="selectedAnnotation"
-      @close="isModalVisible = false"
     />
 
     <!-- Formulaire création/édition -->
@@ -184,12 +183,12 @@ const user = computed(() => store.state.user);
 // Refs
 const tableRef = ref<any>(null);
 const annotationFormRef = useTemplateRef<InstanceType<typeof AnnotationForm>>('annotationFormRef');
+const annotationDetailsRef = useTemplateRef<InstanceType<typeof AnnotationDetails>>('annotationDetailsRef');
 
 // État local
 const accountsByUri = ref<Map<string, AccountGetDTO>>(new Map());
 const renderComponent = ref(true);
 const selectedAnnotation = ref<AnnotationGetDTO | null>(null);
-const isModalVisible = ref(false);
 
 // Formatters
 function formatDate(dateStr: string): string {
@@ -312,7 +311,7 @@ function showDetails(row: RowWithData<AnnotationGetDTO>) {
     publisher: getAccountNames(annotation.publisher) as any,
     description: annotation.description,
   } as AnnotationGetDTO;
-  isModalVisible.value = true;
+  nextTick(() => annotationDetailsRef.value?.show());
 }
 
 function deleteAnnotation(uri: string) {

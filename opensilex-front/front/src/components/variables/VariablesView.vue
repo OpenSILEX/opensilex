@@ -118,21 +118,26 @@
     />
 
     <!-- Modale d'aide -->
-    <teleport to="body">
-      <div v-if="showHelpModal" class="modal-backdrop">
-        <div class="modal-content">
-          <component
-            :is="currentTab === 'groups' ? 'opensilex-GroupVariablesHelp' : 'opensilex-VariableHelp'"
-            @close="closeHelpModal"
-          />
-        </div>
-      </div>
-    </teleport>
+    <Modal
+      ref="helpModal"
+      modalSize="xl"
+      :hideHeader="true"
+      :destroyOnClose="true"
+    >
+      <component
+        :is="currentTab === 'groups' ? 'opensilex-GroupVariablesHelp' : 'opensilex-VariableHelp'"
+      />
+      <template #footer>
+        <button type="button" class="btn greenThemeColor" @click="closeHelpModal">
+          {{ t('component.common.ok') }}
+        </button>
+      </template>
+    </Modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import {computed, defineAsyncComponent, inject, nextTick, ref, type Ref, watch} from 'vue'
+import {computed, defineAsyncComponent, inject, nextTick, ref, type Ref, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import {useRoute, useRouter} from 'vue-router'
@@ -144,6 +149,7 @@ import {useStore} from 'vuex'
 import VariableForm from './form/VariableForm.vue'
 import DTOConverter from '../../models/DTOConverter'
 import GroupVariablesForm from '../groupVariable/GroupVariablesForm.vue'
+import Modal from '@/components/common/views/Modal.vue'
 
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!
 const variablesService = opensilex.getService<VariablesService>('opensilex.VariablesService')
@@ -243,12 +249,14 @@ const buttonTitle = computed(() => {
 // ----------------------
 // Gestion modale d'aide
 // ----------------------
-const showHelpModal = ref(false)
-function openHelpModal() {
-  showHelpModal.value = true
+const helpModal = useTemplateRef<InstanceType<typeof Modal>>('helpModal')
+
+function openHelpModal(): void {
+  helpModal.value?.show()
 }
-function closeHelpModal() {
-  showHelpModal.value = false
+
+function closeHelpModal(): void {
+  helpModal.value?.hide()
 }
 
 // ----------------------
@@ -471,22 +479,4 @@ const variableListeners = {
   margin: -10px 15px 5px 0
 }
 
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.modal-content {
-  background: white;
-  padding: 2rem;
-  border-radius: 10px;
-  max-width: 800px;
-  width: 100%;
-}
 </style>

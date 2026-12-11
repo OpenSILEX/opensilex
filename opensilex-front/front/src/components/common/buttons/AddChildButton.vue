@@ -4,16 +4,14 @@
     variant="outline-success"
     icon="fa#plus"
     :small="small"
-    :label="label && t(label)"
+    :label="label"
     :disabled="disabled"
   />
 </template>
 
 <script setup lang="ts">
-import { useI18n } from "vue-i18n";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
-const { t } = useI18n();
 const props = withDefaults(
   defineProps<{
     label?: string

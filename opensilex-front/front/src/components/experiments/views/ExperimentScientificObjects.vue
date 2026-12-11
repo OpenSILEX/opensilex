@@ -186,7 +186,7 @@
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="createChildScientificObject(node.data.uri)"
-                        label="component.scientificObjects.actions.add-child"
+                        :label="t('component.scientificObjects.actions.add-child')"
                     ></AddChildButton>
                     <DeleteButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_DELETE_ID)"

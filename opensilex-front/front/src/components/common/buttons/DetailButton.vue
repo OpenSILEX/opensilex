@@ -1,36 +1,40 @@
 <template>
-  <Button
+  <OButton
     v-if="!automaticToogle"
     @click="$emit('click', {})"
     variant="outline-success"
     :small="small"
-    :label="label"
+    :label="t(label)"
     :disabled="disabled"
   >
     <template #icon>
-      <opensilex-Icon v-if="!detailVisible" icon="fa#eye" />
-      <opensilex-Icon v-else icon="fa#eye-slash" />
+      <OIcon v-if="!detailVisible" icon="fa#eye" />
+      <OIcon v-else icon="fa#eye-slash" />
     </template>
-  </Button>
+  </OButton>
 
-  <Button
+  <OButton
     v-else
     @click="automaticToogleClick"
     variant="outline-success"
     :small="small"
-    :label="label"
+    :label="t(label)"
     :disabled="disabled"
   >
     <template #icon>
-      <opensilex-Icon v-if="automaticSwitch" icon="fa#eye" />
-      <opensilex-Icon v-else icon="fa#eye-slash" />
+      <OIcon v-if="automaticSwitch" icon="fa#eye" />
+      <OIcon v-else icon="fa#eye-slash" />
     </template>
-  </Button>
+  </OButton>
 </template>
 
 <script lang="ts" setup>
 import { ref }  from 'vue';
-import Button from "@/components/common/buttons/Button.vue";
+import { useI18n } from "vue-i18n";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
+
+const { t } = useI18n();
 
 const props = defineProps<{
   label: string;

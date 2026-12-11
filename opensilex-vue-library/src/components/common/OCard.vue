@@ -5,7 +5,7 @@
       <h3 class="capitalize-first-letter">
       <!-- si le parent passe une propriété "title" -->
         <slot name="title">
-          <opensilex-Icon
+          <OIcon
             v-if="icon && icon.startsWith('fa#')"
             :icon="icon"
             class="icon-title"
@@ -14,7 +14,7 @@
             v-else-if="icon && icon.startsWith('bi-')"
             :class="['icon-title', icon]"
           ></i>
-          {{ t(label || '') }}
+          {{ label }}
         </slot>
       </h3>
       <slot name="header"></slot>
@@ -36,10 +36,7 @@
 </template>
 
 <script setup lang="ts">
- 
-import { useI18n } from 'vue-i18n';
-
-const { t } = useI18n();
+import OIcon from "./OIcon.vue";
 
 const props = defineProps<{
   noFooter?: boolean;

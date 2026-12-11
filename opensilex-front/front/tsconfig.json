@@ -22,7 +22,7 @@
             "opensilex-security": ["../../opensilex-security/front/types/index.d.ts"],
             "opensilex-security/*": ["../../opensilex-security/front/types/*"],
             "opensilex-core": ["../../opensilex-core/front/types/index.d.ts"],
-            "opensilex-core/*": ["../../opensilex-core/front/types/*"]
+            "opensilex-core/*": ["../../opensilex-core/front/types/*"],
         },
         "lib": [
             "esnext",
@@ -41,6 +41,7 @@
         "tests/**/*.ts",
         "tests/**/*.tsx",
         "src/**/*.d.ts",
+        "../../opensilex-vue-library/components.d.ts",
         "vite.config.ts"
     ],
     "exclude": [

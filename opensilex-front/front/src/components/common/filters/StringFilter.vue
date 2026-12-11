@@ -24,18 +24,18 @@
         type="button"
         @click="clear"
       >
-        <Icon icon="fa#times" />
+        <OIcon icon="fa#times" />
       </button>
     </div>
   </form>
 </template>
 
 <script lang="ts" setup>
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref, watch, onMounted, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";
 import FormInputLabelHelper from "@/components/common/forms/FormInputLabelHelper.vue";
-import Icon from "@/components/common/views/Icon.vue";
 
 // Props
 const {

@@ -175,7 +175,7 @@ import StringView from "@/components/common/views/StringView.vue";
 import TypeView from "@/components/common/views/TypeView.vue";
 import GeometryCopy from "@/components/common/views/GeometryCopy.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import OntologyObjectProperties from "@/components/ontology/OntologyObjectProperties.vue";
 import {useI18n} from "vue-i18n";

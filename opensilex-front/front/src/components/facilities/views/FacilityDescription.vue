@@ -1,5 +1,5 @@
 <template>
-  <Card
+  <OCard
     icon="bi-clipboard"
     :label="t('component.common.informations')"
     class="facilityDetailComponent"
@@ -135,7 +135,7 @@
         :lastUpdatedDate="selected.last_updated_date"
       ></MetadataView>
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -148,7 +148,7 @@ import OpenSilexVuePlugin from "../../../models/OpenSilexVuePlugin";
 import {useRouter} from "vue-router";
 import {useStore} from "vuex";
 import {useI18n} from "vue-i18n";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import FacilityModalForm from "@/components/facilities/FacilityModalForm.vue";

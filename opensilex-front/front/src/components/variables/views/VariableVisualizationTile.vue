@@ -2,7 +2,7 @@
   <LoadingOverlay :show="!isDataLoaded && !isNoDataFound">
     <n-tooltip trigger="hover" placement="top">
       <template #trigger>
-        <Card
+        <OCard
           ref="tilePanel"
           class="item variableTile clickableTile"
           :label="variable.name"
@@ -63,17 +63,17 @@
               <div class="graphic-modal-header-actions">
                 <!-- Period badge-->
                 <n-tag v-if="period" round class="greenThemeColor">
-                  <Icon icon="fa#hourglass-half"/>
+                  <OIcon icon="fa#hourglass-half"/>
                   {{ t("component.common.date-time.period-descriptions." + period) }}
                 </n-tag>
 
                 <!-- Settings button -->
-                <Button
+                <OButton
                   label="component.facility.monitoring.settings"
                   class="settingsButton"
                   icon="fa#cog"
                   @click="histogramSettings.show()"
-                ></Button>
+                ></OButton>
               </div>
 
               <div class="d-flex justify-content-center">
@@ -106,7 +106,7 @@
             </Modal>
 
           </template>
-        </Card>
+        </OCard>
       </template>
       {{ t("VariableVisualizationTile.clickToViewGraphic") }}
     </n-tooltip>
@@ -133,13 +133,12 @@ import {getGraphicColor} from "@/composables/useDataVisualisation";
 import {Period} from "@/components/common/forms/DatePeriodPicker.vue";
 import FacilityHistogramSettings from "@/components/facilities/FacilityHistogramSettings.vue";
 import LoadingOverlay from "@/components/layout/LoadingOverlay.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import TextView from "@/components/common/views/TextView.vue";
 import DateView from "@/components/common/views/DateView.vue";
-import Icon from "@/components/common/views/Icon.vue";
 import Modal from "@/components/common/views/Modal.vue";
-import Button from "@/components/common/buttons/Button.vue";
-
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 /**
  * Last data displayed on the tile: the last median (with its value), or the last stored data when there is no data
  * in the default period (then only its date is displayed)

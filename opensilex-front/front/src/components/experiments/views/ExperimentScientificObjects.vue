@@ -15,13 +15,13 @@
           class="createButton"
       ></CreateButton>
 
-      <Button
+      <OButton
           @click="exportCSV(true)"
           class="createButton greenThemeColor"
           icon="bi-download"
           :disabled="soTree?.nodeList.length === 0"
-          label="component.menu.experimentalDesign.btn-exportAll"
-      ></Button>
+          :label='t("component.menu.experimentalDesign.btn-exportAll")'
+      ></OButton>
 
       <ScientificObjectCSVImporter
           ref="importForm"
@@ -127,7 +127,7 @@
             <n-card class="treePanel">
               <div class="card-header">
                 <h3 class="d-inline">
-                  <Icon icon="bi#bi-bullseye" class="title-icon"></Icon>
+                  <OIcon icon="bi#bi-bullseye" class="title-icon"></OIcon>
                   {{ t("component.experiment.selected-scientific-object" +
                     "") }}
                 </h3>&nbsp;
@@ -182,12 +182,12 @@
                         @click="editScientificObject(node.data.uri)"
                         label="component.scientificObjects.actions.edit"
                     ></EditButton>
-                    <AddChildButton
+                    <OAddChildButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_MODIFICATION_ID)"
                         :small="true"
                         @click="createChildScientificObject(node.data.uri)"
-                        label="component.scientificObjects.actions.add-child"
-                    ></AddChildButton>
+                        :label="t('component.scientificObjects.actions.add-child')"
+                    ></OAddChildButton>
                     <DeleteButton
                         v-if="user.hasCredential(credentials.CREDENTIAL_SCIENTIFIC_OBJECT_DELETE_ID)"
                         :small="true"
@@ -209,7 +209,7 @@
 
             <n-card v-if="selected" class="selectedCard">
               <h5>
-                <Icon icon="bi#bi-bullseye" class="title-icon"></Icon>
+                <OIcon icon="bi#bi-bullseye" class="title-icon"></OIcon>
                 <slot name="name">&nbsp;{{ selected.name }}</slot>
               </h5>
 
@@ -281,12 +281,12 @@ import {PositionsService} from "opensilex-core/api/positions.service";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import PageActions from "@/components/layout/PageActions.vue";
 import PageContent from "@/components/layout/PageContent.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import TreeViewAsync from "@/components/common/views/TreeViewAsync.vue";
-import Button from "@/components/common/buttons/Button.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
-import AddChildButton from "@/components/common/buttons/AddChildButton.vue";
+import OAddChildButton from "opensilex-vue-library/components/common/OAddChildButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";

@@ -58,7 +58,7 @@
                     @click="() => deprecatedDocument(data.item.uri)"
                     :small="true"
                   />
-                  <Button
+                  <OButton
                     v-if="!data.item.source"
                     component="DocumentDetails"
                     @click="() => loadFile(data.item.uri, data.item.title, data.item.format)"
@@ -67,7 +67,7 @@
                     icon="bi-download"
                     variant="outline-info"
                   />
-                  <Button
+                  <OButton
                     v-if="data.item.source"
                     @click="() => browseSource(data.item.source)"
                     :label="t('DocumentTabList.browseSource')"
@@ -93,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import { ref, computed, watch, onMounted, nextTick, inject, useTemplateRef } from 'vue'
 import { useStore } from 'vuex'
 import { useRoute } from 'vue-router'
@@ -108,7 +109,6 @@ import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeprecatedButton from "@/components/common/buttons/DeprecatedButton.vue";
-import Button from "@/components/common/buttons/Button.vue";
 
 const props = defineProps({
   uri: [String, Array] as unknown as () => string | string[] | undefined,

@@ -230,6 +230,7 @@
 <script lang="ts" setup>
 import {computed, h, inject, nextTick, onMounted, PropType, reactive, ref, resolveComponent, useTemplateRef, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import {
   DataTableColumns,
   DataTableRowKey,
@@ -280,7 +281,6 @@ const DetailButton = resolveComponent('opensilex-DetailButton')
 const InteroperabilityButton = resolveComponent('opensilex-InteroperabilityButton')
 const DeleteButton = resolveComponent('opensilex-DeleteButton')
 const UriLink = resolveComponent('opensilex-UriLink')
-const Icon = resolveComponent('opensilex-Icon')
 
 /** Données */
 const variables = ref<Array<{ item: VariableGetDTO }>>([])  // page courante (serveur)
@@ -638,7 +638,7 @@ function createColumns(t: Function, emit: Function, loadVariablesGroupFromVariab
       key: 'db_logo',
       width: 40,
       render: row => row.item.onLocal
-        ? h(Icon, { icon: 'fa#database', title: t('component.sharedResourceInstances.on-local') })
+        ? h(OIcon, { icon: 'fa#database', title: t('component.sharedResourceInstances.on-local') })
         : null
     },
     {
@@ -646,7 +646,7 @@ function createColumns(t: Function, emit: Function, loadVariablesGroupFromVariab
       key: 'share_logo',
       width: 40,
       render: row => row.item.sharedResourceInstance
-        ? h(Icon, { icon: 'fa#share-alt', title: row.item.sharedResourceInstance.label })
+        ? h(OIcon, { icon: 'fa#share-alt', title: row.item.sharedResourceInstance.label })
         : null
     },
     {

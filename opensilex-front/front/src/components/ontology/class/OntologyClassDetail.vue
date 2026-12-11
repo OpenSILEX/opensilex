@@ -1,5 +1,5 @@
 <template>
-  <Card v-if="selected">
+  <OCard v-if="selected">
     <template #header>
       <h3>{{ t("component.ontology.class.detail.title") }}</h3>
     </template>
@@ -50,24 +50,24 @@
           </div>
 
           <div class="col-lg-8">
-            <Button
+            <OButton
                 v-if="user.isAdmin()"
                 @click="showClassPropertyForm"
                 class="greenThemeColor addPropertyButton"
                 icon="ik#ik-plus"
                 :small="false"
                 :label="t('component.ontology.class.detail.addProperty')"
-                helpMessage="component.ontology.class.detail.add-property-help"
-            ></Button>
+                :helpMessage="t('component.ontology.class.detail.add-property-help')"
+            ></OButton>
             &nbsp;
-            <Button
+            <OButton
                 v-if="user.isAdmin()"
                 @click="startSetPropertiesOrder"
                 class="greenThemeColor"
                 icon="fa#pencil-alt"
                 :small="false"
                 :label="t('component.ontology.class.detail.setPropertiesOrder')"
-            ></Button>
+            ></OButton>
           </div>
         </div>
 
@@ -127,7 +127,7 @@
       </div>
 
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -144,10 +144,10 @@ import {VueDraggable} from "vue-draggable-plus";
 import IconView from "@/components/common/views/IconView.vue";
 import UriView from "@/components/common/views/UriView.vue";
 import TextView from "@/components/common/views/TextView.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";
-import Button from "@/components/common/buttons/Button.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import OntologyClassPropertyForm from "@/components/ontology/class/OntologyClassPropertyForm.vue";
 import {OntologyService} from "../../../../../../opensilex-core/front/src/lib";
 

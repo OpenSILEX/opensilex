@@ -5,7 +5,7 @@
       @select="displayClassDetail($event[0]?.data?.uri)">
     <template #node="{ node, selected }">
       <span v-if="classParametersByURI[node.data.uri] && classParametersByURI[node.data.uri].icon" class="item-icon">
-        <Icon :icon="classParametersByURI[node.data.uri].icon"/>&nbsp;
+        <OIcon :icon="classParametersByURI[node.data.uri].icon"/>&nbsp;
       </span>
       <strong v-if="selected">{{ node.title }}</strong>
       <span v-else>{{ node.title }}</span>
@@ -19,12 +19,12 @@
             :label="t('OntologyClassTreeView.edit')"
             :small="true"
         ></EditButton>
-        <AddChildButton
+        <OAddChildButton
             v-if="user.isAdmin()"
             @click="emit('createChildClass' ,node.data.uri)"
             :label="t('OntologyClassTreeView.add-child')"
             :small="true"
-        ></AddChildButton>
+        ></OAddChildButton>
         <DeleteButton
             v-if="isManagedClass(node.data.uri) && user.isAdmin()"
             @click="emit('deleteRDFType', node.data)"
@@ -48,8 +48,8 @@ import {VueJsOntologyExtensionService, VueRDFTypeDTO} from "@/lib";
 import {FontAwesomeIcon} from "@fortawesome/vue-fontawesome";
 import {useI18n} from "vue-i18n";
 import TreeView, {TreeViewOption} from "@/components/common/views/TreeView.vue";
-import Icon from "@/components/common/views/Icon.vue";
-import AddChildButton from "@/components/common/buttons/AddChildButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
+import OAddChildButton from "opensilex-vue-library/components/common/OAddChildButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 

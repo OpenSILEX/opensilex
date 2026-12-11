@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Card :noFooter="true" icon="fa#chart-bar" class="histogramCard">
+    <OCard :noFooter="true" icon="fa#chart-bar" class="histogramCard">
       <template #header>
         <span class="graphicTitle">
           {{ dataLocationInformations || t("Histogram.graphicInformations") }}
@@ -10,16 +10,16 @@
       <template #rightHeader>
         <div class="graphicOptions">
           <n-tag round class="greenThemeColor">
-            <Icon icon="fa#hourglass-half"/>
+            <OIcon icon="fa#hourglass-half"/>
             {{ t(`Histogram.period.${period}`) }}
           </n-tag>
-          <Button
+          <OButton
               class="settingsButton"
               label="component.facility.monitoring.settings"
               icon="fa#cog"
               :small="true"
               @click="histogramSettings?.show()"
-          ></Button>
+          ></OButton>
         </div>
       </template>
 
@@ -34,7 +34,7 @@
           ></DataVisuGraphic>
         </n-spin>
       </template>
-    </Card>
+    </OCard>
 
     <HistogramSettings
         ref="histogramSettings"
@@ -58,9 +58,9 @@ import useDataVisualisation, {
   DataSeriesRequest,
   styleDeviceTargetSeries
 } from "@/composables/useDataVisualisation";
-import Button from "@/components/common/buttons/Button.vue";
-import Card from "@/components/common/views/Card.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 /**
  * Graphic of the home dashboard: the data of the variable configured in the front configuration

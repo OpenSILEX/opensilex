@@ -3,18 +3,18 @@
     <!-- Clicked data point: its provenance and data, then its annotations -->
     <template v-if="data">
       <div class="dataCards">
-        <Card label="DataVisuDetails.provenance" :noFooter="true" class="detailCard">
+        <OCard :label="t('DataVisuDetails.provenance')" :noFooter="true" class="detailCard">
           <template #body>
             <pre>{{ provenanceJson }}</pre>
           </template>
-        </Card>
-        <Card label="DataVisuDetails.data" :noFooter="true" class="detailCard">
+        </OCard>
+        <OCard :label="t('DataVisuDetails.data')" :noFooter="true" class="detailCard">
           <template #body>
             <pre>{{ dataJson }}</pre>
           </template>
-        </Card>
+        </OCard>
       </div>
-      <Card label="component.annotation.list-title" :noFooter="true">
+      <OCard :label="t('component.annotation.list-title')" :noFooter="true">
         <template #body>
           <AnnotationList
               ref="annotationList"
@@ -24,11 +24,11 @@
               :enableActions="false"
           ></AnnotationList>
         </template>
-      </Card>
+      </OCard>
     </template>
 
     <!-- Clicked event pin -->
-    <Card v-else-if="eventDetails" label="component.events.event" :noFooter="true">
+    <OCard v-else-if="eventDetails" :label="t('component.events.event')" :noFooter="true">
       <template #body>
         <TypeView :type="eventDetails.rdf_type" :typeLabel="eventDetails.rdf_type_name ?? eventDetails.rdf_type"></TypeView>
         <!-- An instant event only has an end date, displayed as its begin -->
@@ -51,7 +51,7 @@
         <TextView v-if="eventDetails.description" label="component.common.description" :value="eventDetails.description"></TextView>
         <StringView label="component.common.creator" :value="publisherName"></StringView>
       </template>
-    </Card>
+    </OCard>
   </n-spin>
 </template>
 
@@ -61,7 +61,7 @@ import {useI18n} from "vue-i18n";
 import {NSpin} from "naive-ui";
 import {DataGetSearchDTO, DataService, EventDetailsDTO, EventGetDTO, EventsService, ProvenanceGetDTO} from "opensilex-core/index";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import TypeView from "@/components/common/views/TypeView.vue";
 import DateView from "@/components/common/views/DateView.vue";
 import StringView from "@/components/common/views/StringView.vue";

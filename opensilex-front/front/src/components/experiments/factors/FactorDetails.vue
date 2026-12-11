@@ -3,7 +3,7 @@
     class="container-fluid"
     v-if="factor.uri"
   >
-        <Card label="component.common.description">
+        <OCard :label="t('component.common.description')">
           <template v-slot:rightHeader>
             <div class="ml-3">
               <n-button-group size="small" class="btn-group btn-group-sm">
@@ -55,10 +55,10 @@
               :lastUpdatedDate="factor.last_updated_date"
             ></MetadataView>
           </template>
-        </Card>
+        </OCard>
 
-        <Card
-          label="component.skos.ontologies-references-label"
+        <OCard
+          :label="t('component.skos.ontologies-references-label')"
           icon="fa#globe-americas"
         >
           <template v-slot:body>
@@ -67,9 +67,9 @@
               :skosReferences="factor"
             ></ExternalReferencesDetails>
           </template>
-        </Card>
-        <Card
-          label="component.menu.experimentalDesign.associated-level-factor"
+        </OCard>
+        <OCard
+          :label="t('component.menu.experimentalDesign.associated-level-factor')"
           icon="fa#list"
         >
           <template v-slot:body>
@@ -100,7 +100,7 @@
               <strong>{{ $t('component.factor.details.no-factorLevels-provided') }}</strong>
             </p>
           </template>
-        </Card>
+        </OCard>
     <FactorForm
       v-if="user.hasCredential(credentials.CREDENTIAL_FACTOR_MODIFICATION_ID)"
       ref="factorForm"
@@ -125,7 +125,7 @@
 import {computed, inject, onMounted, useTemplateRef} from "vue";
 import { FactorDetailsGetDTO, FactorsService } from 'opensilex-core/index';
 import HttpResponse, { OpenSilexResponse } from '@/lib/HttpResponse';
-import Card from '@/components/common/views/Card.vue';
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import EditButton from '@/components/common/buttons/EditButton.vue';
 import DeleteButton from '@/components/common/buttons/DeleteButton.vue';
 import LabelUriView from '@/components/common/views/LabelUriView.vue';

@@ -14,7 +14,8 @@ export default defineConfig({
       { find: '@dataverse', replacement: moduleSource },
       { find: '@', replacement: frontSource },
       { find: 'opensilex-core', replacement: resolve(import.meta.dirname, '../../opensilex-core/front/src') },
-      { find: 'opensilex-security', replacement: resolve(import.meta.dirname, '../../opensilex-security/front/src') }
+      { find: 'opensilex-security', replacement: resolve(import.meta.dirname, '../../opensilex-security/front/src') },
+      { find: 'opensilex-vue-library', replacement: resolve(import.meta.dirname, '../../opensilex-vue-library/src') }
     ]
   },
   build: {

@@ -1,7 +1,7 @@
 <template>
   <div class="row">
     <div class="col-md-5">
-      <Card
+      <OCard
           noHeader
           noFooter
       >
@@ -43,7 +43,7 @@
               class="scrollable-container"
           ></OntologyPropertyTreeView>
         </template>
-      </Card>
+      </OCard>
     </div>
     <div class="col-md-7">
       <OntologyPropertyDetail :selected="selected"/>
@@ -62,7 +62,7 @@ import {RDFPropertyDTO} from "opensilex-core/model/rDFPropertyDTO";
 import {ResourceTreeDTO} from "opensilex-core/model/resourceTreeDTO";
 import {useI18n} from "vue-i18n";
 import OntologyPropertyTreeView from "@/components/ontology/property/OntologyPropertyTreeView.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";
 import OntologyPropertyDetail from "@/components/ontology/property/OntologyPropertyDetail.vue";

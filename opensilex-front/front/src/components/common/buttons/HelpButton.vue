@@ -1,8 +1,7 @@
 <template>
-
-  <Button
+  <OButton
     @click=" () => emit('click')"
-    :label="label"
+    :label="label && t(label)"
     class="helpButton"
     :variant="variant"
     :disabled="disabled"
@@ -13,7 +12,10 @@
 
 <script setup lang="ts">
 
-import Button from "@/components/common/buttons/Button.vue";
+import { useI18n } from "vue-i18n";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+
+const { t } = useI18n();
 
 withDefaults(
     defineProps<{

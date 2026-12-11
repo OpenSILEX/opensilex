@@ -1,5 +1,5 @@
 <template>
-  <opensilex-Card :label="t('AssociatedVariablesList.relatedVariables')" icon="bi-layers">
+  <OCard :label="t('AssociatedVariablesList.relatedVariables')" icon="bi-layers">
     <template v-slot:body>
       <opensilex-TableView
         ref="tableRef"
@@ -35,11 +35,12 @@
       </opensilex-TableView>
 
     </template>
-  </opensilex-Card>
+  </OCard>
 
 </template>
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import {inject, onMounted, ref} from 'vue';
 import {NamedResourceDTOVariableModel} from "opensilex-core/model/namedResourceDTOVariableModel";
 import {DeviceGetDTO} from "opensilex-core/model/deviceGetDTO";

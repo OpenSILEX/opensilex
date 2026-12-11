@@ -3,7 +3,7 @@
     <template #header>
       <i>
         <h4>
-          <Icon icon="fa#image" />
+          <OIcon icon="fa#image" />
           {{ t('component.datafile.image-modal.title') }}
         </h4>
       </i>
@@ -27,9 +27,9 @@
 </template>
 
 <script setup lang="ts">
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import Icon from "@/components/common/views/Icon.vue";
 import Modal from "@/components/common/views/Modal.vue";
 
 const { t } = useI18n()

@@ -9,7 +9,7 @@
   >
     <template #header>
       <div class="modal-title">
-        <Icon icon="fa#magnifying-glass" />
+        <OIcon icon="fa#magnifying-glass" />
         {{ $t('component.germplasms.list.selectLabel') }}
       </div>
     </template>
@@ -45,7 +45,7 @@
 import { ref, nextTick } from 'vue'
 import { NModal, NButton, NSpace } from 'naive-ui'
 import GermplasmList from "@/components/germplasm/GermplasmList.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 defineProps<{
   /**

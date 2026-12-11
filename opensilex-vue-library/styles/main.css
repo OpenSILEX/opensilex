@@ -1,13 +1,8 @@
+
+
 /*********************************
 * GLOBAL STYLE
 *********************************/
-
-@property --couleur-test {
-    syntax: '<color>';
-    inherits: true;
-    initial-value: red;
-}
-
 .bg-phis-green {
     background-color: var(--main-color-theme)
 }
@@ -693,36 +688,6 @@ body.modal-open {
     color: #fff;
 }
 
-.createButton {
-    margin-bottom: 10px;
-    margin-top: -15px;
-    margin-left: 0;
-    margin-right: 5px;
-}
-
-.createButton:hover {
-    background-color: var(--main-color-theme-hover);
-    border-color:var(--main-color-theme-hover);
-}
-.createButton:focus, .totalCountDetailButton:focus{
-    background-color: #007969;
-}
-
-.addChildButton,
-.DeviceImportHelpEyeIcon,
-.ScientificObjectImportHelpEyeIcon,
-.EventHelpTableViewHelpEyeIcon,
-.DataHelpTableViewHelpEyeIcon {
-    color: var(--main-color-theme);
-    border-color: var(--main-color-theme);
-    margin-bottom: 5px;
-}
-.addChildButton:hover{
-    background-color: var(--main-color-theme);
-    border-color: var(--main-color-theme);
-    color: #f1f1f1
-}
-
 .page-header {
     height: 20px;
 }
@@ -742,14 +707,6 @@ body.modal-open {
 }
 .greenThemeColorText:hover {
     color: var(--main-color-theme-hover);
-}
-
-.resetButton {
-    background-color: rgba(46, 51, 56, .05)
-}
-
-.resetButton:hover {
-    background-color: rgba(46, 51, 56, .09)
 }
 
 /********************************
@@ -782,12 +739,6 @@ body.modal-open {
 
 .navigationTabs {
     margin-bottom: -18px;
-}
-  
-.searchFilterField {
-    width: 360px;
-    border-radius: 15px;
-    margin-right: 25px;
 }
 
 .searchFilter {
@@ -890,8 +841,5 @@ body.modal-open {
 
     .searchMenuIcon .ik-search{
         font-size: 1.1em;
-    }
-    .searchFilterField {
-        width: 100%;
     }
 }

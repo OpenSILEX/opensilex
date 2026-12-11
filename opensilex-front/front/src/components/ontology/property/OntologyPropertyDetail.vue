@@ -1,5 +1,5 @@
 <template>
-  <Card
+  <OCard
       v-if="selected?.uri"
       :label="t('OntologyPropertyDetail.title')"
       noFooter
@@ -27,7 +27,7 @@
           :lastUpdatedDate="selected.last_updated_date"
       ></MetadataView>
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -36,7 +36,7 @@ import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {RDFPropertyGetDTO} from "opensilex-core/model/rDFPropertyGetDTO";
 import OWL from "@/ontologies/OWL";
 import {useI18n} from "vue-i18n";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import UriView from "@/components/common/views/UriView.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";

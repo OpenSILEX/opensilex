@@ -32,7 +32,7 @@
           @click="soList?.exportCSV(true)"
           class="createButton greenThemeColor"
           icon="bi-download"
-          :disabled="soList?.total === 0"
+          :disabled="!soList || soList?.total === 0"
           :label='t("component.menu.experimentalDesign.btn-exportAll")'
       ></OButton>
     </PageActions>

@@ -8,46 +8,23 @@
       @click="openModal"
     />
 
-    <!-- Modal Bootstrap 5 -->
-    <teleport to="body">
-    <div
-      class="modal fade delete-confirm-modal"
-      tabindex="-1"
-      ref="modalRef"
-      aria-labelledby="deleteModalLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-sm modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-body">
-            {{ t('component.common.delete-confirmation') }}
-          </div>
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              data-bs-dismiss="modal"
-              @click="closeModal"
-            >
-              {{ t('component.common.cancel') }}
-            </button>
-            <button
-              type="button"
-              class="btn btn-danger"
-              @click="confirmDelete"
-            >
-              {{ t('component.common.delete') }}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-    </teleport>
+    <Modal ref="modalRef" modalSize="sm" :hideHeader="true">
+      {{ t('component.common.delete-confirmation') }}
+
+      <template #footer>
+        <button type="button" class="btn btn-secondary" @click="closeModal">
+          {{ t('component.common.cancel') }}
+        </button>
+        <button type="button" class="btn btn-danger" @click="confirmDelete">
+          {{ t('component.common.delete') }}
+        </button>
+      </template>
+    </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { Modal } from 'bootstrap'
+import { useTemplateRef } from 'vue'
+import Modal from '@/components/common/views/Modal.vue'
 import { useI18n } from 'vue-i18n'
 import Button from "@/components/common/buttons/Button.vue";
 
@@ -63,41 +40,18 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
-const modalRef = ref<HTMLElement | null>(null)
-let modalInstance: Modal | null = null
-
-onMounted(() => {
-  if (modalRef.value) {
-    modalInstance = new Modal(modalRef.value, {
-      backdrop: 'static',
-      keyboard: false,
-    })
-  }
-});
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
 function openModal() {
-  modalInstance?.show()
-
-  setTimeout(() => {
-    // force z-index modal au dessus pour les modales supperpo
-    if (modalRef.value) (modalRef.value as any).style.zIndex = '10050'
-
-    // force z-index du backdrop Bootstrap (celui créé en dernier)
-    const backdrops = document.querySelectorAll('.modal-backdrop')
-    const last = backdrops[backdrops.length - 1] as HTMLElement | undefined
-    if (last) {
-      last.classList.add('delete-confirm-backdrop')
-      last.style.zIndex = '10040'
-    }
-  })
+  modalRef.value?.show()
 }
 
 function closeModal() {
-  modalInstance?.hide()
+  modalRef.value?.hide()
 }
 
 function confirmDelete() {
-  modalInstance?.hide()
+  modalRef.value?.hide()
   emit('click')
 }
 </script>

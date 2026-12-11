@@ -1,80 +1,48 @@
 <template>
-  <div v-if="isVisible" class="modal-overlay" @click.self="hide">
-    <div class="modal-content">
-      <header class="modal-header">
-        <h4><i>{{ t("FavoritesHelp.title") }}</i></h4>
-      </header>
+  <Modal
+    ref="modalRef"
+    modalSize="md"
+    :hideCloseButton="true"
+    :headerDivider="false"
+    :footerDivider="false"
+    :maskClosable="true"
+    :destroyOnClose="true"
+  >
+    <template #header>
+      <h4><i>{{ t("FavoritesHelp.title") }}</i></h4>
+    </template>
 
-      <p>{{ t("FavoritesHelp.body") }}
-      <opensilex-Icon icon="fa#star" class="sm" /></p>
+    <p>
+      {{ t("FavoritesHelp.body") }}
+      <opensilex-Icon icon="fa#star" class="sm" />
+    </p>
 
-      <div class="modal-footer">
-        <button type="button" class="btn greenThemeColor" @click="hide">
-          {{ t("component.common.ok") }}
-        </button>
-      </div>
-    </div>
-  </div>
+    <template #footer>
+      <button type="button" class="btn greenThemeColor" @click="hide">
+        {{ t("component.common.ok") }}
+      </button>
+    </template>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
+import Modal from "@/components/common/views/Modal.vue";
 
 const { t } = useI18n();
-const isVisible = ref(false);
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>("modalRef");
 
-const show = () => {
-    console.log("SHOW")
-  isVisible.value = true;
-};
+function show(): void {
+  modalRef.value?.show();
+}
 
-const hide = () => {
-  isVisible.value = false;
-};
+function hide(): void {
+  modalRef.value?.hide();
+}
 
-// Exposer `show()` et `hide()` pour les appeler depuis un autre composant
 defineExpose({ show, hide });
 </script>
-
-<style scoped>
-/* Fond semi-transparent */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-/* Contenu de la modale */
-.modal-content {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  min-width: 300px;
-  max-width: 500px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-/* En-tête */
-.modal-header {
-  margin-bottom: 15px;
-  font-size: 1.2em;
-  font-weight: bold;
-}
-
-/* Bouton en bas */
-.modal-footer {
-  text-align: right;
-  margin-top: 20px;
-}
-</style>
 
 <i18n>
 en:

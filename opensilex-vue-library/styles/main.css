@@ -778,12 +778,6 @@ body.modal-open {
 .navigationTabs {
     margin-bottom: -18px;
 }
-  
-.searchFilterField {
-    width: 360px;
-    border-radius: 15px;
-    margin-right: 25px;
-}
 
 .searchFilter {
     width: 320px;
@@ -885,8 +879,5 @@ body.modal-open {
 
     .searchMenuIcon .ik-search{
         font-size: 1.1em;
-    }
-    .searchFilterField {
-        width: 100%;
     }
 }

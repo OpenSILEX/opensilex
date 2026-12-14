@@ -402,7 +402,8 @@ merge-request:linter:
   stage: check
   image: alpine
   script:
-    - ls
+    - npm --version
+    - npm i
     - npx eslint opensilex-front/front/src
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"!

@@ -381,7 +381,7 @@ merge-request:check:
       | yq -f extract -o json '.')
     - CHANGELOG=$(echo $FRONT_MATTER | yq '.changelog // ""')
     - IGNORE_CHANGELOG=$(echo $FRONT_MATTER | yq '.ignore-changelog // ""')
-    - echo $CHANGELOG
+    - echo $CHANGELOGmerge-request:check
     - echo $IGNORE_CHANGELOG
     # check that the changelog entry is empty when ignore-changelog is set to true
     - if [[ ${#CHANGELOG} -gt 0 && "$IGNORE_CHANGELOG" == "true" ]]; then
@@ -396,7 +396,17 @@ merge-request:check:
     -   exit 1
     - fi
   rules:
-    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"!
+
+merge-request:linter:
+  stage: check
+  image: alpine
+  script:
+    - ls
+    - npx eslint opensilex-front/front/src
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"!
+
 
 # Builds the merge request
 merge-request:build:

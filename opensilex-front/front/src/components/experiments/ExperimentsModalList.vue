@@ -14,42 +14,26 @@
       {{ experiments.length }}
     </button>
 
-    <!-- modal -->
-    <teleport to="body">
-      <div
-        v-if="isOpen"
-        class="modal fade show"
-        tabindex="-1"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="t('ExperimentsModalList.title', [currentFacility?.name])"
-        style="display: block;"
-        @click.self="closePopup"
-      >
-        <div class="modal-dialog modal-dialog-centered" role="document">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title">
-                {{ t("ExperimentsModalList.title", [currentFacility?.name]) }}
-              </h5>
-              <button type="button" class="btn-close" aria-label="Close" @click="closePopup" />
-            </div>
+    <Modal
+      ref="modalRef"
+      modalSize="md"
+      :hideFooter="true"
+      :maskClosable="true"
+      :closeOnEsc="true"
+      :destroyOnClose="true"
+    >
+      <template #header>
+        {{ t("ExperimentsModalList.title", [currentFacility?.name]) }}
+      </template>
 
-            <div class="modal-body">
-                <opensilex-ExperimentSimpleList :experimentList="experiments" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- modal backdrop -->
-      <div v-if="isOpen" class="modal-backdrop fade show" />
-    </teleport>
+      <opensilex-ExperimentSimpleList :experimentList="experiments" />
+    </Modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { useTemplateRef } from "vue";
+import Modal from "@/components/common/views/Modal.vue";
 import { useI18n } from "vue-i18n";
 import type { NamedResourceDTO } from "opensilex-core/model/namedResourceDTO";
 import type { ExperimentGetListDTO } from "opensilex-core/model/experimentGetListDTO";
@@ -61,26 +45,11 @@ const props = defineProps<{
   currentFacility?: NamedResourceDTO | null;
 }>();
 
-const isOpen = ref(false);
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>("modalRef");
 
-function showPopup() {
-  isOpen.value = true;
+function showPopup(): void {
+  modalRef.value?.show();
 }
-
-function closePopup() {
-  isOpen.value = false;
-}
-
-// pouvoir fermer avec echap
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === "Escape") closePopup();
-}
-
-watch(isOpen, (open) => {
-  if (open) window.addEventListener("keydown", onKeydown);
-  else window.removeEventListener("keydown", onKeydown);
-});
 </script>
 
-<style scoped lang="scss">
-</style>
+<style scoped lang="scss"></style>

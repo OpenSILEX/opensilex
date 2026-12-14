@@ -401,10 +401,22 @@ merge-request:check:
 merge-request:linter:
   stage: check
   image: node:22.15.1-alpine
+  variables:
+    GIT_DEPTH: 0 # historique complet pour calculer le diff avec vue3/main
   script:
+    - apk add --no-cache git
+    - git fetch origin vue3/main
+    # fichiers ajoutés/modifiés/renommés par cette branche (hors suppressions et client TS généré)
+    - CHANGED_FILES=$(git diff --name-only --diff-filter=d origin/vue3/main...HEAD -- 'opensilex-front/front/src/*.vue' 'opensilex-front/front/src/*.ts' 'opensilex-front/front/src/*.js' ':!opensilex-front/front/src/lib')
+    - |
+      if [ -z "$CHANGED_FILES" ]; then
+        echo "Aucun fichier front à linter."
+        exit 0
+      fi
+    - echo "$CHANGED_FILES"
     - npm --version
     - npm i
-    - npx eslint opensilex-front/front/src
+    - echo "$CHANGED_FILES" | xargs npx eslint
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"!
 

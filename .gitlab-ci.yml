@@ -400,9 +400,8 @@ merge-request:check:
 
 merge-request:linter:
   stage: check
-  image: alpine
+  image: node:22.15.1-alpine
   script:
-    - apt get nvm
     - npm --version
     - npm i
     - npx eslint opensilex-front/front/src

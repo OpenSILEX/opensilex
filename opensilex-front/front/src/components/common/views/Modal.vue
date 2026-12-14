@@ -5,10 +5,13 @@
       :close-on-esc="closeOnEsc"
       :display-directive="destroyOnClose ? 'if' : 'show'"
       to="body"
+      @after-enter="emit('after-enter')"
+      @after-leave="emit('after-leave')"
   >
     <n-card
         class="modal-card"
         :class="'modal-card-' + modalSize"
+        :style="modalWidth ? { width: modalWidth, maxWidth: '95vw' } : undefined"
         :closable="!hideHeader && !hideCloseButton"
         :segmented="{ content: headerDivider, footer: footerDivider }"
         role="dialog"
@@ -42,8 +45,14 @@ import {ref} from 'vue';
 import {useI18n} from 'vue-i18n';
 import {NCard, NModal} from 'naive-ui';
 
+const emit = defineEmits<{
+  'after-enter': [];
+  'after-leave': [];
+}>();
+
 withDefaults(defineProps<{
   modalSize?: 'sm' | 'md' | 'lg' | 'xl';
+  modalWidth?: string;
   hideHeader?: boolean;
   hideCloseButton?: boolean;
   headerDivider?: boolean;

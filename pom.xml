@@ -165,7 +165,7 @@
         <dependency>
             <groupId>org.opensilex</groupId>
             <artifactId>opensilex-incubator</artifactId>
-            <version>0.1.1-opensilex-BUILD-SNAPSHOT</version>
+            <version>0.2.0-opensilex-BUILD-SNAPSHOT</version>
         </dependency>
 
         <dependency>

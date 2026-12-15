@@ -13,7 +13,7 @@
             @click="emit('click')"
         >
           <template #icon>
-            <Icon :icon="icon"/>
+            <OIcon :icon="icon"/>
           </template>
         </n-button>
       </span>
@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import {useI18n} from 'vue-i18n';
 import {NButton, NTooltip} from 'naive-ui';
-import Icon from '@/components/common/views/Icon.vue';
+import OIcon from 'opensilex-vue-library/components/common/OIcon.vue';
 
 /**
  * Icon button with a tooltip, displayed over a map (experiment map, global map).

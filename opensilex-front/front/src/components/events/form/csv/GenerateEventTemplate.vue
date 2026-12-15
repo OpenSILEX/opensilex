@@ -1,74 +1,57 @@
 <template>
-  <n-modal
-    v-model:show="showModal"
-    :mask-closable="false"
-    @after-leave="requiredField = false"
-    @after-enter="requiredField = true"
+  <Modal
+    ref="modalRef"
+    modalWidth="800px"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
+    :hideCloseButton="true"
+    :headerDivider="false"
+    :footerDivider="false"
   >
-    <n-card
-      style="width: 800px; max-width: 95vw"
-      :bordered="false"
-      role="dialog"
-      aria-modal="true"
-      :title="t('GenerateEventTemplate.title')"
-    >
-      <div>
-        <div class="row g-3">
-          <div class="col-md-8">
-            <opensilex-TypeForm
-              :type="types"
-              :multiple="true"
-              :required="false"
-              :baseType="baseType"
-              :ignoreRoot="false"
-              :unselectableTypes="unselectableTypes"
-              :tree="true"
-              :placeholder="t('GenerateEventTemplate.type-placeholder')"
-              @update:type="types = $event"
-            />
-          </div>
+    <template #header>{{ t('GenerateEventTemplate.title') }}</template>
 
-          <div class="col-md">
-            <opensilex-CSVSelectorInputForm
-              :separator="separator"
-              @update:separator="separator = $event"
-            />
-          </div>
-        </div>
-
-        <div class="mt-3">
-          <n-button class="greenThemeColor" @click="csvExport">
-            {{ t('GenerateEventTemplate.downloadTemplate') }}
-          </n-button>
-        </div>
+    <div class="row g-3">
+      <div class="col-md-8">
+        <opensilex-TypeForm
+          :type="types"
+          :multiple="true"
+          :required="false"
+          :baseType="baseType"
+          :ignoreRoot="false"
+          :unselectableTypes="unselectableTypes"
+          :tree="true"
+          :placeholder="t('GenerateEventTemplate.type-placeholder')"
+          @update:type="types = $event"
+        />
       </div>
 
-      <template #footer>
-        <div class="d-flex justify-content-end">
-          <button
-            type="button"
-            class="btn greenThemeColor"
-            @click="hide"
-          >
-            {{ t('component.common.close') }}
-          </button>
-        </div>
-      </template>
-    </n-card>
-  </n-modal>
+      <div class="col-md">
+        <opensilex-CSVSelectorInputForm
+          :separator="separator"
+          @update:separator="separator = $event"
+        />
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <n-button class="greenThemeColor" @click="csvExport">
+        {{ t('GenerateEventTemplate.downloadTemplate') }}
+      </n-button>
+    </div>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue'
+import { computed, inject, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { NModal, NCard, NButton } from 'naive-ui'
+import { NButton } from 'naive-ui'
 import Papa from 'papaparse'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type {
   VueJsOntologyExtensionService,
   VueRDFTypePropertyDTO
 } from '../../../../lib'
-import GenerateEventTemplate from "@/components/events/form/csv/GenerateEventTemplate.vue";
+import Modal from "@/components/common/views/Modal.vue";
 import { MOVE_DESCRIPTION_GENERATOR_BY_HEADER } from "./EventTemplateConstants"
 
 interface DescriptionGeneratorInformation {
@@ -93,8 +76,7 @@ const vueOntologyService =
     'opensilex-front.VueJsOntologyExtensionService'
   )
 
-const showModal = ref(false)
-const requiredField = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 const separator = ref(',')
 const types = ref<string[]>([])
 
@@ -126,11 +108,11 @@ function reset() {
 }
 
 function show() {
-  showModal.value = true
+  modalRef.value?.show()
 }
 
 function hide() {
-  showModal.value = false
+  modalRef.value?.hide()
 }
 
 async function validateTemplate() {

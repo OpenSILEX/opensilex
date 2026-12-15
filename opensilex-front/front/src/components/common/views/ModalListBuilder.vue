@@ -47,15 +47,12 @@
         </div>
       </div>
 
-      <n-modal
-        v-model:show="showModal"
-        preset="card"
-        :title="modalTitle"
-        size="huge"
-        :mask-closable="false"
-        :closable="false"
-        :segmented="{ content: true, footer: 'soft' }"
-        class="modal-list-builder-modal"
+      <Modal
+        ref="modalRef"
+        modalWidth="95vw"
+        :hideCloseButton="true"
+        :closeOnEsc="true"
+        :destroyOnClose="true"
       >
         <template #header>
           <div class="d-flex align-items-center gap-2">
@@ -136,15 +133,16 @@
             </n-tooltip>
           </div>
         </template>
-      </n-modal>
+      </Modal>
     </template>
   </FormField>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { NModal, NSteps, NStep, NButton, NSpace, NTooltip} from 'naive-ui'
+import { computed, ref, useTemplateRef } from 'vue'
+import { NButton, NTooltip } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
+import Modal from "@/components/common/views/Modal.vue";
 import FormField from "@/components/common/forms/FormField.vue";
 
 export interface SelectableItem {
@@ -182,7 +180,7 @@ const props = withDefaults(defineProps<{
   requiredBlue: false
 })
 
-const showModal = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
 const listToOutput = ref<any[]>([])
 const lineList = ref<LineData[]>([])
@@ -260,21 +258,23 @@ function addNewSingleLineToList(optionalProvidedLine: any) {
 
 function show() {
   if (props.disabled) return
-  showModal.value = true
+  if (lineList.value.length === 0) {
+    resetLineList()
+  }
+  modalRef.value?.show()
 }
 
 function hide(validate: boolean) {
   if (validate) {
     setOnLastValidateParameters()
     setOutputList()
-    showModal.value = false
   } else {
     idCount.value = idCountOnLastValidate.value
     lineList.value = lineListOnLastValidate.value.map((line) =>
       copySingleLineWithAttributesForFront(line)
     )
-    showModal.value = false
   }
+  modalRef.value?.hide()
 }
 
 function resetCriteriaListAndSave() {

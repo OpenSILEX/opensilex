@@ -1,11 +1,12 @@
 <template>
-  <n-modal
-    v-model:show="visible"
-    :mask-closable="false"
-    preset="card"
-    closable
-    :style="{ width: '1400px', maxWidth: '95vw' }"
-    @after-leave="$emit('hide')"
+  <Modal
+    ref="modalRef"
+    modalWidth="1400px"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
+    :headerDivider="false"
+    :footerDivider="false"
+    @after-leave="emit('hide')"
   >
     <template #header>
       <div class="modal-title">
@@ -38,12 +39,13 @@
         </n-button>
       </n-space>
     </template>
-  </n-modal>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick } from 'vue'
-import { NModal, NButton, NSpace } from 'naive-ui'
+import { ref, nextTick, useTemplateRef } from 'vue'
+import { NButton, NSpace } from 'naive-ui'
+import Modal from "@/components/common/views/Modal.vue";
 import GermplasmList from "@/components/germplasm/GermplasmList.vue";
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
@@ -55,7 +57,7 @@ defineProps<{
 }>()
 
 const germplasmSelection = ref<any>(null)
-const visible = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
 const emit = defineEmits<{
   onValidate: [value: any[]]
@@ -80,7 +82,7 @@ function setInitiallySelectedItems(initiallySelectedItems: Array<any>) {
 }
 
 async function show() {
-  visible.value = true
+  modalRef.value?.show()
   await nextTick()
   emit('shown')
 }
@@ -90,7 +92,7 @@ function refresh() {
 }
 
 function hide(validate: boolean) {
-  visible.value = false
+  modalRef.value?.hide()
   if (validate) {
     emit('onValidate', germplasmSelection.value?.getSelected?.() ?? [])
   } else {

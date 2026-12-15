@@ -25,34 +25,39 @@
       </span>
     </n-button>
 
-    <n-modal v-model:show="show" class="facilities-modal">
-      <n-card
-        :title="t('FacilitiesModalList.title', [hostNameForTitle])"
-        closable
-        style="width: 65%; height: 90%;"
-        @close="show = false"
-      >
-        <div id="facility-view">
-          <opensilex-FacilitiesView
-            :withActions="true"
-            @onUpdate="emitOnCRUD"
-            @onCreate="emitOnCRUD"
-            @onDelete="emitOnCRUD"
-            :facilities="safeFacilities"
-            :site="currentSite"
-            :isSelectable="false"
-            isScrollable
-          />
-        </div>
-      </n-card>
-    </n-modal>
+    <Modal
+      ref="modalRef"
+      modalWidth="65%"
+      modalHeight="90%"
+      :hideFooter="true"
+      :headerDivider="false"
+      :maskClosable="true"
+      :closeOnEsc="true"
+      :destroyOnClose="true"
+    >
+      <template #header>{{ t('FacilitiesModalList.title', [hostNameForTitle]) }}</template>
+
+      <div id="facility-view">
+        <opensilex-FacilitiesView
+          :withActions="true"
+          @onUpdate="emitOnCRUD"
+          @onCreate="emitOnCRUD"
+          @onDelete="emitOnCRUD"
+          :facilities="safeFacilities"
+          :site="currentSite"
+          :isSelectable="false"
+          isScrollable
+        />
+      </div>
+    </Modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { NButton, NModal, NCard } from 'naive-ui'
+import { NButton } from 'naive-ui'
+import Modal from '@/components/common/views/Modal.vue'
 import type { NamedResourceDTO } from 'opensilex-core/model/namedResourceDTO'
 
 const { t } = useI18n()
@@ -70,7 +75,7 @@ const props = withDefaults(defineProps<{
   hostNameForTitle: ''
 })
 
-const show = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
 const safeFacilities = computed(() => Array.isArray(props.facilities) ? props.facilities : [])
 
@@ -79,7 +84,7 @@ function emitOnCRUD() {
 }
 
 function showPopup() {
-  show.value = true
+  modalRef.value?.show()
 }
 </script>
 
@@ -92,9 +97,6 @@ function showPopup() {
   padding-top: 5%;
 }
 
-// .facilities-modal .n-card {
-//   width: fit-content;
-// }
 </style>
 
 <i18n>

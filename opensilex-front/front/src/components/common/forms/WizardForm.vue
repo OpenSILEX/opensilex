@@ -1,11 +1,10 @@
 <template>
-  <n-modal
-    v-model:show="visible"
-    preset="card"
-    :mask-closable="false"
-    :style="{ width: modalWidth }"
-    to="body"
-    display-directive="if"
+  <Modal
+    ref="modalRef"
+    :modalWidth="modalWidth"
+    :maskClosable="false"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
   >
     <!-- Header interne au contenu -->
     <!-- <div class="wizard-header mb-3">
@@ -110,14 +109,15 @@
         </div>
       </n-space>
     </template>
-  </n-modal>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, nextTick, inject } from 'vue'
+import { ref, computed, nextTick, inject, useTemplateRef } from 'vue'
 import OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import { useI18n } from 'vue-i18n'
-import { NModal, NSteps, NStep, NButton, NSpace } from 'naive-ui'
+import { NSteps, NStep, NButton, NSpace } from 'naive-ui'
+import Modal from "@/components/common/views/Modal.vue";
 import HelpButton from "@/components/common/buttons/HelpButton.vue";
 import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
@@ -159,7 +159,7 @@ const props = defineProps<{
 const { t } = useI18n()
 const opensilex = inject<OpenSilexVuePlugin>('opensilex')!
 
-const visible = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 const editMode = ref(false)
 const currentStepIndex = ref(0)
 const form = ref<any>(null)
@@ -193,7 +193,7 @@ function showCreateForm () {
   editMode.value = false
   currentStepIndex.value = 0
   opensilex.disableLoader()
-  visible.value = true
+  modalRef.value?.show()
   nextTick(() => stepComponent.value?.reset?.())
 }
 
@@ -203,11 +203,11 @@ function showEditForm (inputForm: any) {
   editMode.value = true
   currentStepIndex.value = 0
   opensilex.disableLoader()
-  visible.value = true
+  modalRef.value?.show()
   nextTick(() => stepComponent.value?.reset?.())
 }
 
-function close () { visible.value = false }
+function close () { modalRef.value?.hide() }
 
 async function validateStep () {
   if (stepComponent.value?.validate) return await stepComponent.value.validate()

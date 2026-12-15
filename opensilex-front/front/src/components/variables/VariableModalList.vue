@@ -1,11 +1,12 @@
 <template>
-  <n-modal
-    v-model:show="visible"
-    :mask-closable="false"
-    :preset="'dialog'"
-    :show-icon="false"
-    :style="{ width: '1400px', maxWidth: '95vw' }"
-    @after-leave="$emit('hide')"
+  <Modal
+    ref="modalRef"
+    modalWidth="1400px"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
+    :headerDivider="false"
+    :footerDivider="false"
+    @after-leave="emit('hide')"
   >
     <template #header>
       <div class="modal-title">
@@ -31,7 +32,7 @@
       />
     </div>
 
-    <template #action>
+    <template #footer>
       <n-space justify="end">
         <n-button tertiary @click="hide(false)">
           {{ $t('component.common.close') }}
@@ -41,19 +42,20 @@
         </n-button>
       </n-space>
     </template>
-  </n-modal>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick} from 'vue'
-import { NModal, NButton, NSpace } from 'naive-ui'
+import { ref, nextTick, useTemplateRef } from 'vue'
+import { NButton, NSpace } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
+import Modal from "@/components/common/views/Modal.vue";
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 const { t } = useI18n()
 
 const variableSelection = ref<any>(null)
-const visible = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
 const props = defineProps<{
   maximumSelectedRows?: number
@@ -74,14 +76,14 @@ const emit = defineEmits<{
 }>()
 
 async function show() {
-  visible.value = true
+  modalRef.value?.show()
   await nextTick()
   emit('shown')
 }
 
 function hide(validate: boolean) {
   // on ferme toujours la modale
-  visible.value = false
+  modalRef.value?.hide()
   // puis on remonte le contenu si validation
   if (validate) {
     const sel = variableSelection.value?.getSelected?.()

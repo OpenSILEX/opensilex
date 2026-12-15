@@ -11,7 +11,7 @@
     <n-card
         class="modal-card"
         :class="'modal-card-' + modalSize"
-        :style="modalWidth ? { width: modalWidth, maxWidth: '95vw' } : undefined"
+        :style="{ width: modalWidth, maxWidth: modalWidth ? '95vw' : undefined, height: modalHeight }"
         :closable="!hideHeader && !hideCloseButton"
         :segmented="{ content: headerDivider, footer: footerDivider }"
         role="dialog"
@@ -45,6 +45,7 @@ import {ref} from 'vue';
 import {useI18n} from 'vue-i18n';
 import {NCard, NModal} from 'naive-ui';
 
+//#region Public
 const emit = defineEmits<{
   'after-enter': [];
   'after-leave': [];
@@ -53,6 +54,7 @@ const emit = defineEmits<{
 withDefaults(defineProps<{
   modalSize?: 'sm' | 'md' | 'lg' | 'xl';
   modalWidth?: string;
+  modalHeight?: string;
   hideHeader?: boolean;
   hideCloseButton?: boolean;
   headerDivider?: boolean;
@@ -72,7 +74,9 @@ withDefaults(defineProps<{
   closeOnEsc: false,
   destroyOnClose: false
 });
+//#endregion
 
+//#region Private
 const {t} = useI18n();
 
 const visible = ref<boolean>(false);
@@ -84,6 +88,7 @@ function show(): void {
 function hide(): void {
   visible.value = false;
 }
+//#endregion
 
 defineExpose({
   show,

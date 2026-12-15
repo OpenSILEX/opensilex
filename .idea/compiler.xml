@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Annotation profile for opensilex" enabled="true">
+        <sourceOutputDir name="target/generated-sources/apt" />
+        <sourceTestOutputDir name="target/generated-sources/apt-test" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$MAVEN_REPOSITORY$/org/hibernate/validator/hibernate-validator-annotation-processor/7.0.2.Final/hibernate-validator-annotation-processor-7.0.2.Final.jar" />
+        </processorPath>
+        <module name="opensilex-swagger-codegen-maven-plugin" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="opensilex" options="-proc:none" />
+      <module name="opensilex-brapi" options="-proc:none" />
+      <module name="opensilex-core" options="-proc:none" />
+      <module name="opensilex-deref" options="-proc:none" />
+      <module name="opensilex-dev-tools" options="-proc:none" />
+      <module name="opensilex-doc" options="-proc:none" />
+      <module name="opensilex-faidare" options="-proc:none" />
+      <module name="opensilex-front" options="-proc:none" />
+      <module name="opensilex-fs" options="-proc:none" />
+      <module name="opensilex-graphql" options="-proc:none" />
+      <module name="opensilex-incubator" options="-proc:none" />
+      <module name="opensilex-main" options="-proc:none" />
+      <module name="opensilex-migration" options="-proc:none" />
+      <module name="opensilex-module" options="-proc:none" />
+      <module name="opensilex-nosql" options="-proc:none" />
+      <module name="opensilex-parent" options="-proc:none" />
+      <module name="opensilex-phis" options="-proc:none" />
+      <module name="opensilex-release" options="-proc:none" />
+      <module name="opensilex-report" options="-proc:none" />
+      <module name="opensilex-security" options="-proc:none" />
+      <module name="opensilex-sixtine-citrus" options="-proc:none" />
+      <module name="opensilex-sparql" options="-proc:none" />
+      <module name="opensilex-swagger-codegen-maven-plugin" options="-proc:none" />
+    </option>
+  </component>
+</project>

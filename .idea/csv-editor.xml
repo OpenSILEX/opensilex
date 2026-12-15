@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CsvFileAttributes">
+    <option name="attributeMap">
+      <map>
+        <entry key="/opensilex-core/src/test/resources/data/importAnnotation.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importAnnotationsNoTargetColumnError.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importAnnotationsNoTargetError.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importBoolean.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDataFacility.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=":" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDataFacilityDeviceCol.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=":" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDate.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDateDatatypeError.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDatetime.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=":" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDatetimeDatatypeError.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importDecimal.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importInteger.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importIntegerDatatypeError.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importSomeAnnotations.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/importString.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=";" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/invalidDatasetToImport.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=":" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/data/validDatasetToImport.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value=":" />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/compatibility/os_import_compat_has_geometry.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/compatibility/os_import_compat_has_geometry_with_move_should_fail.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/compatibility/os_import_compat_is_hosted.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/compatibility/os_import_compat_is_hosted_with_move_should_fail.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/compatibility/os_reimport_compat_has_geometry_should_fail.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/compatibility/os_reimport_compat_is_hosted_should_fail.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/export/os_export_test_file.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_basic.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_basic_empty_name_empty_uri.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_basic_empty_name_with_uri.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_basic_fail_with_bad_type.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_basic_with_fixed_uri_and_type.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_basic_with_incorrect_uri.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_create.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_dup_uris_dup_names.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_duplicate_names.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_duplicate_uris.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_facility.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_facility_multiple.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_facility_unknown.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_factor_level.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_factor_level_multiple.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_factor_level_unknown.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_germplasm.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_germplasm_multiple.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_germplasm_unknown.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_location_create.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_location_invalid_geometry.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_location_new_experiment.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_location_new_experiment_update.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_location_update.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_import_so_xp-relation.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_reimport.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_reimport_typechange_with_custom_property.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="/opensilex-core/src/test/resources/scientificObject/csv/os_update_to_fail_because_no_dates_match.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

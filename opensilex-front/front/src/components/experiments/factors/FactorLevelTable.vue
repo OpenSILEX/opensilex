@@ -1,15 +1,15 @@
 <template>
       <h6 class="mb-3">
         <strong
-        >{{ $t("component.menu.experimentalDesign.factorLevels") }}
+        >{{ t("component.menu.experimentalDesign.factorLevels") }}
           <span class="required">*</span></strong
         >
       </h6>
-      <p>{{ $t("component.experiment.associated-factor-help") }}</p>
+      <p>{{ t("component.experiment.associated-factor-help") }}</p>
       <p v-if="editMode" class="divHelpMsg">
-        {{ $t("component.menu.experimentalDesign.factorLevel-alert-help") }}
+        {{ t("component.menu.experimentalDesign.factorLevel-alert-help") }}
       </p>
-          <!-- <p>{{$t('component.common.tabulator.add-multiple')}}</p> -->
+          <!-- <p>{{t('component.common.tabulator.add-multiple')}}</p> -->
   <n-button-group size="small" class="btn-group btn-group-sm">
   <n-space>
     <n-button
@@ -18,7 +18,7 @@
         @click="csvExport"
         type="primary"
     >
-      {{ $t("component.common.import-files.csv-template") }}
+      {{ t("component.common.import-files.csv-template") }}
     </n-button>
 
       <CSVInputFile
@@ -34,7 +34,7 @@
         @click="resetTable"
         type="secondary"
     >
-      {{ $t("component.common.tabulator.reset-table") }}
+      {{ t("component.common.tabulator.reset-table") }}
     </n-button>
 
     <n-button
@@ -44,7 +44,7 @@
         :small="false"
         type="tertiary"
     >
-      {{ $t("component.experiment.factor-level-add") }}
+      {{ t("component.experiment.factor-level-add") }}
     </n-button>
   </n-space>
   </n-button-group>
@@ -202,50 +202,37 @@ function remove_blanks_factors(
 }
 
 function cellActions(evt: any, clickedCell: any): void {
-  console.debug(evt, clickedCell);
-
   let columnName = clickedCell.getField();
-  console.debug(columnName);
 
   if (columnName == "actions") {
     let row = clickedCell.getRow();
-    console.debug("actions row", row);
 
     let nameCell = row.getCell("name");
-    console.debug("name value", row.getCell("name").getValue());
-
     let uriCell = row.getCell("uri");
-    console.debug("uri value", row.getCell("uri").getValue());
 
-    let factorLevelUri = row.getCell("uri").getValue();
+    let factorLevelUri = uriCell.getValue();
 
-    if (factorLevels.value.length == 1) {
-      opensilex.showWarningToast(
-          t("component.factorLevel.errors.minimum-factor-level")
-      );
-    } else {
-      dialog.error({
-        content: t("component.common.delete-confirmation").toString(),
-        positiveText: t("component.common.delete").toString(),
-        negativeText: t("component.common.cancel").toString(),
-        showIcon: false,
-        closable: false,
+    dialog.error({
+      content: t("component.common.delete-confirmation").toString(),
+      positiveText: t("component.common.delete").toString(),
+      negativeText: t("component.common.cancel").toString(),
+      showIcon: false,
+      closable: false,
 
-        onPositiveClick: () => {
-          if (factorLevelUri != null) {
-            deleteFactorLevelRow(
-                factorLevelUri,
-                uriCell
-            );
-          } else {
-            factorLevels.value = factorLevels.value.filter(
-                (factorLevel) =>
-                    factorLevel.name !== nameCell.getValue()
-            );
-          }
+      onPositiveClick: () => {
+        if (factorLevelUri != null) {
+          deleteFactorLevelRow(
+              factorLevelUri,
+              uriCell
+          );
+        } else {
+          factorLevels.value = factorLevels.value.filter(
+              (factorLevel) =>
+                  factorLevel.name !== nameCell.getValue()
+          );
         }
-      });
-    }
+      }
+    });
   }
 }
 
@@ -333,7 +320,6 @@ function resetTable(): void {
 }
 
 function addEmptyRow(): void {
-  console.debug("Add row", "empty row", hasEmptyValue());
   if (!hasEmptyValue()) {
     factorLevels.value.push({
       uri: null,

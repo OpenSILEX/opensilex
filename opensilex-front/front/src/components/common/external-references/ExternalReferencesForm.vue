@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <Card noHeader :noFooter="true">
+    <OCard noHeader :noFooter="true">
       <template #body>
         <div class="row">
           <div class="col">
@@ -101,8 +101,8 @@
               </n-form-item>
 
               <div class="text-end">
-                <Button
-                    label="component.skos.add"
+                <OButton
+                    :label="t('component.skos.add')"
                     @click="addRelationsToSkosReferences"
                     class="greenThemeColor"
                 />
@@ -111,14 +111,14 @@
           </div>
         </div>
       </template>
-    </Card>
+    </OCard>
 
     <div
         v-if="displayInsertButton"
         class="text-end mt-2"
     >
-      <Button
-          label="component.skos.update"
+      <OButton
+          :label="t('component.skos.update')"
           @click="update"
       />
     </div>
@@ -159,8 +159,8 @@ import AgroportalSearch from "@/components/common/external-references/agroportal
 import AgroportalResults from "@/components/common/external-references/agroportal/AgroportalResults.vue";
 import FormSelector from "@/components/common/forms/FormSelector.vue";
 import FormField from "@/components/common/forms/FormField.vue";
-import Card from "@/components/common/views/Card.vue";
-import Button from "@/components/common/buttons/Button.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 
 const opensilex = inject<OpenSilexVuePlugin>("$opensilex");

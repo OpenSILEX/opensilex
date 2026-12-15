@@ -28,13 +28,13 @@
         @csvImported="soList.refresh()"
       ></ScientificObjectCSVImporter>
 
-      <Button
+      <OButton
           @click="soList?.exportCSV(true)"
           class="createButton greenThemeColor"
           icon="bi-download"
-          :disabled="soList?.total === 0"
-          label="component.menu.experimentalDesign.btn-exportAll"
-      ></Button>
+          :disabled="!soList || soList?.total === 0"
+          :label='t("component.menu.experimentalDesign.btn-exportAll")'
+      ></OButton>
     </PageActions>
 
 
@@ -67,7 +67,6 @@
               :multiple="false"
               class="searchFilter"
               @handlingEnterKey="soList.refresh()"
-              :key="resetExperimentSelectorKey"
             />
           </n-form-item>
 
@@ -97,7 +96,7 @@
               <!-- Germplasm -->
               <n-form-item :show-feedback="false" class="compact-form-item">
                 <GermplasmSelector
-                  :multiple="false"
+                  :multiple="true"
                   :germplasm="filter.germplasm"
                   :experiment="filter.experiment"
                   class="searchFilter"
@@ -195,7 +194,7 @@
 
 <script setup lang="ts">
 
-import {computed, ref} from "vue";
+import {computed, nextTick, ref} from "vue";
 import EventCsvForm from "../events/form/csv/EventCsvForm.vue";
 import CriteriaSearchModalCreator from "./CriteriaSearchModalCreator.vue";
 import {useStore} from "vuex";
@@ -226,7 +225,7 @@ import {
 } from "naive-ui";
 import GermplasmSelector from "@/components/germplasm/GermplasmSelector.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
-import Button from "@/components/common/buttons/Button.vue";
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 
 //#region Constant values
 const $store = useStore();
@@ -245,8 +244,7 @@ const filter = ref<ScientificObjectFilter>({
   creationDate: undefined,
   criteriaDto: {criteria_list:[]}
 });
-const resetExperimentSelectorKey = ref(0);
-const searchFiltersToggle = ref(true);
+const searchFiltersToggle = ref(false);
 const loadAdvancedSearchFilters = ref(false);
 const expandedNCollapseNames = ref<string[]>([])
 //#endregion
@@ -343,7 +341,7 @@ function initForm(): DocumentFormModel{
   };
 }
 
-function reset(): void {
+async function reset(): Promise<void> {
   filter.value = {
     name: "",
     experiment: undefined,
@@ -354,9 +352,10 @@ function reset(): void {
     creationDate: undefined,
     criteriaDto: {criteria_list:[]}
   };
-  criteriaSearchCreateModal.value.resetCriteriaListAndSave();
-  soList.value.refresh();
-  resetExperimentSelectorKey.value++;
+  criteriaSearchCreateModal.value?.resetCriteriaListAndSave();
+  // The list keeps its own copy of the filter, synced by a watcher: wait for it before searching
+  await nextTick();
+  soList.value?.refresh();
 }
 
 function onCollapseUpdate(names: string[]) {

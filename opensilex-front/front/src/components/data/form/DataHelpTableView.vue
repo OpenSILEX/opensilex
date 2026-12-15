@@ -2,8 +2,8 @@
   <div>
     <p @click="visible = !visible" style="cursor: pointer">
       <strong>{{ t("component.data.dataHelp.exceptedFormat") }} </strong>
-      <Icon v-if="!visible" icon="fa#eye" class="DataHelpTableViewHelpEyeIcon" />
-      <Icon v-if="visible" icon="fa#eye-slash" class="DataHelpTableViewHelpEyeIcon" />
+      <OIcon v-if="!visible" icon="fa#eye" class="DataHelpTableViewHelpEyeIcon" />
+      <OIcon v-if="visible" icon="fa#eye-slash" class="DataHelpTableViewHelpEyeIcon" />
     </p>
     <div v-show="visible" class="mt-2 table-responsive">
       <table class="table">
@@ -117,7 +117,7 @@
 import {computed, inject, ref} from "vue";
 import {useI18n} from "vue-i18n";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
-import Icon from "@/components/common/views/Icon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 const props = defineProps<{
   experiment?: string

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Card
+    <OCard
       v-if="selected"
       icon="bi-clipboard"
       :no-footer="true"
@@ -87,7 +87,7 @@
           />
         </div>
       </template>
-    </Card>
+    </OCard>
 
     <OrganizationForm
       ref="organizationForm"
@@ -110,7 +110,7 @@ import { inject } from "vue";
 import DTOConverter from "../../models/DTOConverter";
 import { OrganizationsService } from "opensilex-core/api/organizations.service";
 import type { OrganizationGetDTO } from "opensilex-core/index";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import UriView from "@/components/common/views/UriView.vue";

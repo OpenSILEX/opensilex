@@ -57,15 +57,15 @@
       <VariableStructureDetails :selected="selected" />
 
       <div>
-        <Card
-          label="component.skos.ontologies-references-label"
+        <OCard
+          :label="t('component.skos.ontologies-references-label')"
           icon="fa#globe-americas"
           :no-footer="true"
         >
           <template #body>
             <ExternalReferencesDetails :skosReferences="selected" />
           </template>
-        </Card>
+        </OCard>
       </div>
 
       <!-- Formulaire édition entité -->
@@ -95,7 +95,7 @@ import EditButton from "@/components/common/buttons/EditButton.vue";
 import AgroportalEntityForm from "@/components/variables/agroportal/AgroportalEntityForm.vue";
 import ExternalReferencesDetails from "@/components/common/external-references/ExternalReferencesDetails.vue";
 import VariableStructureDetails from "@/components/variables/views/VariableStructureDetails.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 
 const { t } = useI18n()
 const opensilex = inject<OpenSilexVuePlugin>("$opensilex")!

@@ -1,27 +1,5 @@
 .card {
-    border-color: #ffff;
-    position: relative;
-    width: 100%;
-    border: none;
-    margin-bottom: 20px;
-    @include box-shadow(0 6px 0 0 rgba(0, 0, 0, 0.01), 0 15px 32px 0 rgba(0, 0, 0, 0.06));
-    @include transition(all 0.5s ease-in-out);
-    @include border-radius(4px);
     .card-header {
-	    padding: 20px 20px;
-	    border: 0;
-	    background: none;
-	    @include flexbox();
-	    @include align-items(center);
-	    &:first-child {
-		    border-radius: calc(.25rem - 1px) calc(.25rem - 1px) 0 0;
-		}
-		h3 {
-			margin: 0;
-		    font-size: 18px;
-		    font-weight: normal;
-		    color: #212121;
-		}
 		.card-options {
 			a:not(.dropdown-item) {
 			    width: 30px;
@@ -113,16 +91,6 @@
 			}
 		}
 	}
-    .card-body {
-	    padding: 20px 20px;
-	    flex: 1 1 auto;
-	    position: relative;
-	}
-	.card-footer {
-		background-color: transparent;
-		padding: 20px 20px;
-		border-top: 1px solid #f1f1f1;
-	}
 	.card-img {
 	    height: 100%;
 	    object-fit: cover;
@@ -170,10 +138,4 @@
 			}
 		}
 	}
-}
-
-.detailsCard {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
 }

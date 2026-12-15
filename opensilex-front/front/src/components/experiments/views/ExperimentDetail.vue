@@ -10,7 +10,7 @@
 
     <div v-if="experiment" class="row">
       <div class="col col-xl-6" style="min-width: 400px">
-        <Card
+        <OCard
             icon="ik#ik-clipboard"
             :label="t('component.common.informations')"
         >
@@ -114,11 +114,11 @@
             >
           </template>
 
-        </Card>
+        </OCard>
       </div>
 
       <div class="col col-xl-6">
-        <Card
+        <OCard
             icon="ik#ik-box"
             :label="t('component.experiment.context')"
         >
@@ -149,9 +149,9 @@
                 :list="groupsList"
             ></UriListView>
           </template>
-        </Card>
+        </OCard>
 
-        <Card
+        <OCard
             icon="ik#ik-users"
             :label="t('component.experiment.contacts')"
         >
@@ -172,7 +172,7 @@
             >
             </UriView>
           </template>
-        </Card>
+        </OCard>
       </div>
     </div>
   </div>
@@ -193,7 +193,7 @@ import HttpResponse, {OpenSilexResponse} from "opensilex-core/HttpResponse";
 import DTOConverter from "../../../models/DTOConverter";
 import {PersonDTO} from "opensilex-security/index";
 import ExperimentForm from "@/components/experiments/form/ExperimentForm.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import FavoriteButton from "@/components/common/buttons/FavoriteButton.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import UriView from "@/components/common/views/UriView.vue";

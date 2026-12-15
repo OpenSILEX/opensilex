@@ -3,7 +3,7 @@
 
     <!-- List and create button -->
     <div class="col-md-5">
-      <Card
+      <OCard
           noHeader
           noFooter
       >
@@ -46,7 +46,7 @@
           ></OntologyClassTreeView>
 
         </template>
-      </Card>
+      </OCard>
     </div>
 
     <!-- Détails of selected element from list  -->
@@ -72,7 +72,7 @@ import OntologyClassTreeView from "@/components/ontology/class/OntologyClassTree
 import OntologyClassDetail from "@/components/ontology/class/OntologyClassDetail.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import OntologyClassForm from "@/components/ontology/class/OntologyClassForm.vue";
 
 //#region Public

@@ -10,6 +10,9 @@ import 'bootstrap';
 import * as VueRuntime from "vue";
 import {createApp} from "vue";
 import * as VueI18nRuntime from 'vue-i18n';
+import * as VueRouterRuntime from 'vue-router';
+import * as VuexRuntime from 'vuex';
+import * as NaiveUIRuntime from 'naive-ui';
 import {createI18n} from 'vue-i18n';
 import en from '@/lang/message-en.json';
 import fr from '@/lang/message-fr.json';
@@ -33,6 +36,8 @@ import {ModuleComponentDefinition} from '@/models/ModuleComponentDefinition'
 import OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 // Load default components
 import components from '@/components';
+// Load opensilex-vue-library components (registered as opensilex-library-*)
+import opensilexLibraryComponents from 'opensilex-vue-library/index';
 import App from '@/App.vue';
 // Import and assignation to enable auto rebuild on ws library change (hot reload forced by server on module change ex: phis)
 import * as LATEST_UPDATE from "@/opensilex.dev";
@@ -98,6 +103,9 @@ declare var window: any;
 // Vue and I18n rather than their own instances.
 window.Vue = { ...VueRuntime };
 window.VueI18n = { ...VueI18nRuntime };
+window.VueRouter = { ...VueRouterRuntime };
+window.Vuex = { ...VuexRuntime };
+window.NaiveUI = { ...NaiveUIRuntime };
 
 
 let urlParams = new URLSearchParams(window.location.search);
@@ -166,6 +174,10 @@ app.component('font-awesome-icon', FontAwesomeIcon);
 for (let componentName in components) {
   let component = components[componentName];
   app.component(componentName, component);
+}
+
+for (let componentName in opensilexLibraryComponents) {
+  app.component(componentName, opensilexLibraryComponents[componentName]);
 }
 
 
@@ -252,7 +264,7 @@ function loadTheme(vueJsService: VueJsService, config: FrontConfigDTO) {
 const modulesToLoad: string[] = [
   "opensilex-security",
   "opensilex-core",
-  // "opensilex-dataverse"
+  "opensilex-dataverse"
 ];
 $opensilex.loadModules(modulesToLoad).then(() => {
   // Not seems mandatory in vue 3, need to test when component are loaded from other modules

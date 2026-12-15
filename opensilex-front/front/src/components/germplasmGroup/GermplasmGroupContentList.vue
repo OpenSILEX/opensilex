@@ -1,5 +1,5 @@
 <template>
-  <Card
+  <OCard
     :label="t('component.germplasms.title')"
     icon="fa#seedling"
     :noFooter="true"
@@ -24,7 +24,7 @@
         </template>
       </TableAsyncView>
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -32,7 +32,7 @@ import { computed, inject, useTemplateRef, watch  } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { GermplasmService } from 'opensilex-core/api/germplasm.service';
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin';
-import Card from '@/components/common/views/Card.vue';
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import TableAsyncView from '@/components/common/views/TableAsyncView.vue';
 import UriLink from '@/components/common/views/UriLink.vue';
 

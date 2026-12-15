@@ -3,7 +3,7 @@
     <div class="two-cols">
       <!-- Infos principales -->
       <div>
-        <Card :no-footer="true" :label="t('component.common.informations')" icon="bi-clipboard">
+        <OCard :no-footer="true" :label="t('component.common.informations')" icon="bi-clipboard">
           
           <!-- Boutons -->  
           <template #rightHeader>
@@ -81,12 +81,12 @@
               :lastUpdatedDate="mutableVariable.last_updated_date"
             />
           </template>
-        </Card>
+        </OCard>
       </div>
 
       <!-- Structure -->
       <div>
-        <Card :no-footer="true" :label="t('component.variable.structure')" icon="bi-clipboard">
+        <OCard :no-footer="true" :label="t('component.variable.structure')" icon="bi-clipboard">
           <template #body>
             <UriView
               title="component.variable.entity.entity"
@@ -128,24 +128,24 @@
               :allowCopy="true"
             />
           </template>
-        </Card>
+        </OCard>
       </div>
     </div>
 
     <div class="two-cols mt-3">
       <!-- Références SKOS -->
       <div>
-        <Card label="component.skos.ontologies-references-label" icon="fa#globe-americas" :no-footer="true">
+        <OCard :label="t('component.skos.ontologies-references-label')" icon="fa#globe-americas" :no-footer="true">
             
           <template #body>
             <ExternalReferencesDetails :skosReferences="mutableVariable" />
           </template>
-        </Card>
+        </OCard>
       </div>
 
       <!-- Avancé -->
       <div>
-        <Card :no-footer="true" :label="t('component.variable.advanced')" icon="bi-clipboard">
+        <OCard :no-footer="true" :label="t('component.variable.advanced')" icon="bi-clipboard">
           <template #body>
             <UriListView
               v-if="!isGermplasmMenuExcluded"
@@ -181,7 +181,7 @@
               :value="mutableVariable.trait_name"
             />
           </template>
-        </Card>
+        </OCard>
       </div>
     </div>
   </div>
@@ -204,7 +204,7 @@ import type {
   VariableDetailsDTO,
   VariableUpdateDTO
 } from 'opensilex-core/index';
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import InteroperabilityButton from "@/components/common/buttons/InteroperabilityButton.vue";
 import ExternalReferencesModalForm from "@/components/common/external-references/ExternalReferencesModalForm.vue";

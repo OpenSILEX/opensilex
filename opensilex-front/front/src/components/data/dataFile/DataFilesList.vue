@@ -27,16 +27,17 @@
             </span>
           </strong>
 
-          <Button
+
+          <OButton
             :small="true"
             @click="loadTotalCount"
-            label="component.common.list.pagination.showTotalCount"
+            :label="t('component.common.list.pagination.showTotalCount')"
             class="totalCountDetailButton"
           >
             <template v-slot:icon>
-              <Icon icon="fa#eye" />
+              <OIcon icon="fa#eye" />
             </template>
-          </Button>
+          </OButton>
         </div>
 
         <div v-else>
@@ -82,10 +83,10 @@
 
       <template #cell(actions)="{ data }">
         <n-button-group size="small" class="btn-group btn-group-sm">
-          <Button
+          <OButton
             :disabled="!images_rdf_types.includes(data.item.rdf_type)"
             @click="showImage(data.item)"
-            label="component.datafile.list.displayImage"
+            :label="t('component.datafile.list.displayImage')"
             :small="true"
             icon="fa#image"
             variant="outline-info"
@@ -96,9 +97,9 @@
             label="component.datafile.list.details"
             :small="true"
           />
-          <DeleteButton
+          <OButton
             @click="deleteDatafile(data.item.uri)"
-            label="component.common.delete"
+            :label="t('component.common.delete')"
             :small="true"
           />
         </n-button-group>
@@ -129,6 +130,8 @@
 </template>
 
 <script setup lang="ts">
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { computed, inject, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
@@ -147,9 +150,7 @@ import ExportDataFileModal from "@/components/data/ExportDataFileModal.vue";
 import EventCsvForm from "@/components/events/form/csv/EventCsvForm.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
-import Button from "@/components/common/buttons/Button.vue";
 import DetailButton from "@/components/common/buttons/DetailButton.vue";
-import Icon from "@/components/common/views/Icon.vue";
 
 export type DatafileFilter = {
   name?: string | null

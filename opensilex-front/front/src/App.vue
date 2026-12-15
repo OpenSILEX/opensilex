@@ -41,13 +41,13 @@
         >
           <span class="notificationText" v-html="t(notificationMessageDisplayed)"></span>
           <span class="notificationButtonContainer">
-              <opensilex-Button
-                  label="component.common.close"
+              <OButton
+                  :label="t('component.common.close')"
                   icon="bi-x"
                   :small="true"
                   class="closeNotificationButton"
                   @click="closeNotification()"
-              ></opensilex-Button>
+              ></OButton>
             </span>
         </div>
 
@@ -88,6 +88,7 @@
 </template>
 
 <script setup>
+import OButton from "opensilex-vue-library/components/common/OButton.vue";
 import {ref, computed, onMounted, watch, inject, getCurrentInstance} from 'vue';
 import {useRoute, useRouter} from 'vue-router';
 import {useStore} from 'vuex';
@@ -230,7 +231,6 @@ defineExpose({
 
 <style lang="scss">
 @use "./styles/common.scss" as *;
-@import "./../theme/opensilex/main.css";
 
 .toast-container {
   z-index: 9999 !important;

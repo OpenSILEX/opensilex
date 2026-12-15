@@ -1,5 +1,5 @@
 <template>
-  <Card :label="t('component.experiment.related-experiments.relatedExperiments')" icon="bi-layers" :no-footer="true">
+  <OCard :label="t('component.experiment.related-experiments.relatedExperiments')" icon="bi-layers" :no-footer="true">
     <template #body>
       <StringFilter
         v-model:filter="filter"
@@ -44,21 +44,21 @@
         </template>
 
         <template #cell(state)="{ data }">
-          <Icon
+          <OIcon
             v-if="!isEnded(data.item)"
             icon="bi#bi-activity"
             :title="t('component.experiment.common.status.in-progress')"
             class="badge-icon badge-pill badge-info-phis p-1"
           />
 
-          <Icon
+          <OIcon
             v-else
             icon="bi#bi-archive"
             :title="t('component.experiment.common.status.finished')"
             class="badge-icon badge-pill p-1"
           />
 
-          <Icon
+          <OIcon
             v-if="data.item.is_public"
             icon="bi#bi-people"
             :title="t('component.experiment.common.status.public')"
@@ -67,7 +67,7 @@
         </template>
       </TableAsyncView>
     </template>
-  </Card>
+  </OCard>
 </template>
 
 <script setup lang="ts">
@@ -79,12 +79,12 @@ import type { SpeciesService } from 'opensilex-core/api/species.service'
 import type HttpResponse from 'opensilex-core/HttpResponse'
 import type { OpenSilexResponse } from 'opensilex-core/HttpResponse'
 import type { SpeciesDTO } from 'opensilex-core/index'
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import DateView from "@/components/common/views/DateView.vue";
-import Icon from "@/components/common/views/Icon.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 
 /** Props */
 const props = defineProps<{

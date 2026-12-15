@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid">
     <PageContent>
-      <Card icon="bi-info-circle" :label="t('component.system.details')">
+      <OCard icon="bi-info-circle" :label="t('component.system.details')">
         <template #body>
             <h4>{{ t("component.system.info") }} </h4>
 
@@ -86,7 +86,7 @@
                 :fixedPageSize="30"
             />
         </template>
-      </Card>
+      </OCard>
     </PageContent>
   </div>
 </template>
@@ -100,7 +100,7 @@ import UriView from "@/components/common/views/UriView.vue";
 import TableView from "@/components/common/views/TableView.vue";
 import LabelUriView from "@/components/common/views/LabelUriView.vue";
 import TextView from "@/components/common/views/TextView.vue";
-import Card from "@/components/common/views/Card.vue";
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import {VersionInfoDTO} from "opensilex-core/model/versionInfoDTO";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 

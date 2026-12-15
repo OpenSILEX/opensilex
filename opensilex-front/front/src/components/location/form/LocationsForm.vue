@@ -40,7 +40,7 @@
 
         <!-- Add position -->
         <div class="col-4" style="margin-top: 35px">
-          <opensilex-AddChildButton
+          <OAddChildButton
             @click="addPosition"
             :label="t('LocationsForm.add-position')"
             :small="true"
@@ -102,6 +102,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { NButtonGroup } from 'naive-ui'
 import type { FacilityUpdateDTO, LocationObservationDTO } from 'opensilex-core/index'
+import OAddChildButton from "opensilex-vue-library/components/common/OAddChildButton.vue";
 
 const { t } = useI18n()
 

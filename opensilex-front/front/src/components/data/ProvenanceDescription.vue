@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-md-6 mb-3">
       <!-- General Informations Card -->
-      <opensilex-Card label="component.common.informations" icon="bi-clipboard">
+      <OCard :label="t('component.common.informations')" icon="bi-clipboard">
         <template #rightHeader>
           <opensilex-EditButton
             v-if="user.hasCredential(credentials.CREDENTIAL_PROVENANCE_MODIFICATION_ID)"
@@ -68,12 +68,12 @@
             />
           </div>
         </template>
-      </opensilex-Card>
+      </OCard>
     </div>
 
     <!-- Provenance Agents Card -->
     <div class="col-md-6 mb-3">
-      <opensilex-Card :label="t('ProvenanceDescription.agents')" icon="bi-clipboard" :no-footer="true">
+      <OCard :label="t('ProvenanceDescription.agents')" icon="bi-clipboard" :no-footer="true">
         <template #body>
           <opensilex-TableView
             :items="provenance.prov_agent"
@@ -94,12 +94,13 @@
             </template>
           </opensilex-TableView>
         </template>
-      </opensilex-Card>
+      </OCard>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import { computed, inject } from 'vue'
 import { useStore } from 'vuex'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'

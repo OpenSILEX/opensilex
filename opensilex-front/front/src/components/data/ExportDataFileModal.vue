@@ -8,7 +8,7 @@
     >
       <template #header>
         <div class="d-flex align-items-center gap-2">
-          <opensilex-Icon icon="bi#bi-download" />
+          <OIcon icon="bi#bi-download" />
           <h4 class="mb-0">{{ t('component.datafile.export.export') }}</h4>
         </div>
       </template>
@@ -72,6 +72,7 @@
 </template>
 
 <script setup lang="ts">
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {

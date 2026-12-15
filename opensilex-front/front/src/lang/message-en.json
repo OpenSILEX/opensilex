@@ -1985,6 +1985,10 @@
         "batch-uri": "Batch URI",
         "uri-placeholder": "Enter a part of an uri"
     },
+    "ExperimentMap": {
+        "center": "Center the map on the scientific objects",
+        "no-located-objects": "No geolocated scientific objects in this experiment."
+    },
     "ExperimentDataVisualisationView": {
         "missingFilters": "Select at least one scientific object and one variable."
     },

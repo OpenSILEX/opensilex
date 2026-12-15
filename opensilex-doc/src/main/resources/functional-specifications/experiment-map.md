@@ -116,7 +116,7 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 | 5 to 14    | clusters                           | loaded for the visible extent and drawn                   |
 | 15 and above | their real shapes                | loaded for the visible extent and drawn                   |
 
-- The thresholds 5 and 15 are the ones of the previous version; see [D3](#open-decisions) about performance.
+- The thresholds 5 and 15 are the ones of the previous version and are kept ([D3](#open-decisions)).
 
 ### Scientific objects
 
@@ -142,13 +142,16 @@ events), where the devices are, and to act on these elements (see, edit, delete,
   [D1](#open-decisions).
 - Structural areas are drawn with a green outline and a light green fill (40 % opacity); temporal areas with a red
   outline and a grey fill (40 % opacity).
-- The date filter sent with the request is currently ignored by the backend (all areas are returned).
+- The date filter sent with the request is ignored by the backend (the filter is commented out with a "to
+  upgrade" TODO in `AreaAPI`): all areas are returned. Kept as is, no backend change in this migration.
 
 ### Devices
 
 - At zoom 5 and above, every time the map stops moving, the devices located in the visible extent are loaded again
   (`POST /core/positions/geospatializedPosition`, with the visible extent, the device type, and the **experiment**
-  start and end dates, not the date range).
+  start and end dates).
+- Devices don't follow the date range, which only applies to the scientific objects (and the areas): its button
+  says "Handle scientific objects with date range".
 - A device is placed at its last Move event between those dates, as an orange dot with a yellow outline. A device
   appears once, even if it has several Move events.
 - At most **500** positions are loaded. Above, the others are silently missing. See [D2](#open-decisions).
@@ -173,8 +176,8 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 
 ### Details popup
 
-- When **exactly one** element is selected, a popup shows its details. It is an overlay of the map. See
-  [D8](#open-decisions) about its position.
+- When **exactly one** element is selected, a popup shows its details, **next to the selected element** (an overlay
+  of the map, anchored to the element, which follows it when the map moves) ([D8](#open-decisions)).
 - **Scientific object**: its name and type as a link to its details page (new tab), and its properties (as in the
   object details, without the "hosted by" relation). "View all information" adds the geometry, with a copy button.
   The details are loaded at the selection (`GET /core/scientific_objects/{uri}` in the context of the experiment);
@@ -208,7 +211,10 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 
 ### Map panel
 
-- The map panel opens on the left when the tab opens. The "Map panel" button opens or closes it.
+- In the previous version, the map panel opened on the left **over the application menu**, and the events panel on
+  the right over the page. In Vue 3 there is one panel over the right part of the map, with the tabs "Layers" (this
+  section) and "Events" (see [Events panel](#events-panel)). See [D15](#open-decisions).
+- The map panel opens when the tab opens. The "Map panel" button opens or closes it.
 - It shows a tree with four sections, each with a checkbox and a count:
     - **Scientific objects** (number of located objects), then one line per type with its count;
     - **Areas**, then "Structural area" and "Temporal area" with their counts;
@@ -312,8 +318,9 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 | over 40 days    | months      | days        | month   |
 | up to 40 days   | days        | (hours)     | day     |
 
-- Releasing a handle loads the objects again for the chosen period, then the areas (devices keep the experiment
-  dates). Filters, selection and map position are kept. See [D6](#open-decisions) about the component and the ticks.
+- The date range applies to the scientific objects and the areas only; devices stay at their last position within
+  the experiment dates.
+- Releasing a handle loads the objects again for the chosen period, then the areas. Filters, selection and map position are kept. See [D6](#open-decisions) about the component and the ticks.
 - Hiding the range keeps the chosen period.
 - The period currently has no effect: see the backend problems listed at the top of the document.
 
@@ -333,20 +340,30 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 
 ### Performance
 
-The user tests of the previous version show that **zooming out can leave the map loading forever**. The Vue 3 version
-must avoid it:
+The user tests of the previous version show that **zooming out can leave the map loading forever**, and that the map
+**seems to reload everything at every move**, even a tiny one. In the previous version, at each end of move:
 
-- Loading must never block the page: no full-page loader for the area and device reloads; a small indicator on the
-  map instead.
-- A reload starts only once the map has stopped moving (e.g. 300 ms without move). Starting a new reload cancels the
-  previous one, or at least its result is ignored: only the latest reload is drawn.
-- An error in a reload shows a toast and keeps the map usable.
-- The scientific objects are loaded once (and on date range change), never on map moves.
-- Hypotheses on the previous version, to check while testing: the global loader shown when building clusters is only
-  hidden when all the layers are ready, so it can stay forever; at zoom 5 the visible extent covers a whole country
-  and every area and device of it is requested at each move, with the full geometries; the reloads are neither
-  delayed nor cancelled.
-- Expected times on the [test data](#test-data) (5 000 objects experiment): see [D3](#open-decisions).
+- the areas and devices were requested again, even when the new view was inside the one already loaded;
+- the areas and devices layers were emptied, then rebuilt, and the map panel tree reset;
+- the clusters of the scientific objects were emptied and rebuilt (the objects were not requested again, but they
+  were redrawn);
+- the full-page loader was shown, and it could stay forever (when building clusters, it is only hidden when all the
+  layers are ready).
+
+The thresholds stay the ones of the previous version ([D3](#open-decisions)). The Vue 3 version only reloads when
+needed:
+
+- The areas and devices are loaded for an extent **larger than the visible one** (e.g. the visible extent plus half
+  of it on each side). Moving or zooming in inside that extent **loads nothing**. A reload only happens when the view
+  goes out of it, when zooming out, or after a creation, an update or a deletion.
+- A reload starts only once the map has stopped moving (e.g. 300 ms without move). Its result replaces the previous
+  areas and devices **at once**: they are not removed while loading, so nothing blinks. A reload made outdated by a
+  new one is ignored.
+- The scientific objects and their clusters are loaded and built once (and on date range change or object
+  update), never on map moves. Showing or hiding a type only updates the clusters.
+- Loading never blocks the page: a small indicator on the map, not the full-page loader. An error shows a toast and
+  keeps the map usable.
+- Other performance work (e.g. load times on `MAP-BIG`) is done at the end of the migration.
 
 ### Changes from the previous version
 
@@ -371,85 +388,31 @@ To be decided before the implementation. The current behaviour is the one of the
 
 | #   | Question | Current behaviour | Options |
 |-----|----------|-------------------|---------|
-| D1  | Limit areas and devices to the experiment? | Every area and every located device of the visible extent is drawn. | a) keep; b) devices: only those of the experiment (backend filter needed); areas have no experiment link, so limiting them needs a backend change. |
+| D1  | Limit areas and devices to the experiment? | Every area and every located device of the visible extent is drawn. | **Decided: keep** (no backend change in this migration). |
 | D2  | 500 devices limit | The others are silently missing. | a) keep and say "500 of N devices displayed"; b) raise it (max 1000 per page on the API); c) load all pages. |
-| D3  | Performance thresholds | Areas and devices from zoom 5, shapes from zoom 15. | a) keep with debounce and cancel; b) raise the areas/devices threshold (e.g. 10); c) cap the number of areas; plus target times (e.g. tab ready in under 3 s, reload in under 2 s for the 5 000 objects experiment). |
+| D3  | Performance thresholds | Areas and devices from zoom 5, shapes from zoom 15. | **Decided: keep**, with the reload rules of [Performance](#performance); other performance work at the end. |
 | D4  | Base map | OpenStreetMap only. | a) keep; b) add the aerial imagery chosen for the global map ([global map D1](global-map-vue3.md#open-decisions)). |
 | D5  | Save filters? | Lost when leaving the tab. | a) keep unsaved; b) keep them for the session (per experiment); c) save them in the user's preferences. |
 | D6  | Date range component | jqWidgets range with ticks and labels. | a) Naive UI slider with two handles and marks per year/month/day; b) Naive UI date range picker (no ticks, simpler). |
 | D7  | Delete right | Modification right (server refuses without deletion right). | a) deletion right (proposed above); b) modification **and** deletion rights. |
-| D8  | Position of the details popup | Centre of the visible map. | a) next to the selected element; b) keep the centre; c) in the side panel instead of a popup. |
+| D8  | Position of the details popup | Centre of the visible map. | **Decided: next to the selected element.** |
 | D9  | Creation mode after an area creation | Stays active. | a) keep (several areas in a row); b) exit after each creation. |
 | D10 | Hover box position | Top-left corner of the map. | a) keep; b) tooltip next to the cursor. |
 | D11 | Shapes hidden under clusters (zoom 5–14) | Drawn invisible: Ctrl + drag selects them and the export includes them. | a) selectable and exported (current); b) only what the user can see. |
 | D12 | Selection on reload | Kept even when its areas or devices leave the visible extent. | a) keep; b) remove the elements that are no longer drawn. |
 | D13 | Link of a scientific object in the table and popup | Object details without the experiment. | a) keep; b) open the object in the context of the experiment. |
 | D14 | Map height | 700 px. | a) keep; b) fill the height of the window. |
+| D15 | Layout of the panels | Map panel fixed on the left of the window, over the application menu; events panel fixed on the right. | **Decided**: one closable panel over the right part of the map (the map keeps its size), with two tabs "Layers" and "Events"; fitting the map leaves room for it when open; the tool buttons are icon buttons with tooltips over the top of the map. Built so that the panel can easily go back to the left of the window, over the application menu. |
 
 Dependency: the Vue 3 experiment Visualization doesn't accept pre-selected objects yet (`selected` prop of the
 previous version). It must be added for the [Graphic](#graphic).
 
 ## Test data
 
-To be created on a test instance (e.g. with `opensilex dev install`), the objects by CSV import with a `geometry`
-column in WKT. Coordinates are longitude latitude (WGS 84), around Montpellier.
-
-**Users**
-
-| Login              | Rights                                                                                   | Used to check |
-|--------------------|------------------------------------------------------------------------------------------|---------------|
-| `admin`            | administrator                                                                            | everything |
-| `map.reader`       | read only, member of the experiments                                                     | no "Add area", no edit or delete button, all reading features |
-| `map.editor`       | scientific object, area and device **modification**, no deletion, member of the experiments | edit, add area, no delete ([D7](#open-decisions)) |
-| `map.manager`      | modification and deletion of scientific objects, areas and devices                       | delete, `LINKED_DEVICE_ERROR` |
-| `map.outsider`     | read only, **not** member of `MAP-PRIVATE`                                               | no access to the private experiment |
-
-**Experiments**
-
-| Name          | Dates                         | Content                                                         | Used to check |
-|---------------|-------------------------------|-----------------------------------------------------------------|---------------|
-| `MAP-FIELD`   | 2025-03-01 → 2025-10-31       | 40 plots, 20 plants, 2 rows, 2 objects without location         | main tests, ticks "over 40 days" |
-| `MAP-ONGOING` | 2026-11-20 → no end date      | 10 plots near Bordeaux                                          | end date = today, ticks "up to 40 days", clusters far from `MAP-FIELD` |
-| `MAP-LONG`    | 2023-01-01 → 2025-12-31       | 10 plots, one plot moved on 2024-06-01                          | ticks "over 600 days", date range |
-| `MAP-EMPTY`   | 2025-01-01 → 2025-12-31       | 5 objects, none located                                         | toast, world view |
-| `MAP-BIG`     | 2025-01-01 → 2025-12-31       | 5 000 plots (grid), then 10 001 for the limit test              | performance, export limit |
-| `MAP-PRIVATE` | 2025-01-01 → 2025-12-31       | 5 plots, private experiment                                     | access |
-
-`MAP-FIELD` also has 2 germplasms (`Variety-A` on half of the plots, `Variety-B` on the other half) and a factor
-`Irrigation` with levels `WW` and `WD`, crossed, for the filters.
-
-**Scientific objects (`MAP-FIELD`, examples)**
-
-```
-Plot_01   POLYGON((3.85500 43.61700, 3.85520 43.61700, 3.85520 43.61715, 3.85500 43.61715, 3.85500 43.61700))
-Plot_02   POLYGON((3.85525 43.61700, 3.85545 43.61700, 3.85545 43.61715, 3.85525 43.61715, 3.85525 43.61700))
-Plant_01  POINT(3.85510 43.61707)
-Row_01    LINESTRING(3.85500 43.61720, 3.85600 43.61720)
-Plot_99   (no geometry)
-```
-
-Plots are 20 m × 15 m, next to each other, so that they are clustered below zoom 15 and drawn as shapes above.
-
-**Areas**
-
-| Name            | Kind / type                            | Geometry                                                                     |
-|-----------------|----------------------------------------|------------------------------------------------------------------------------|
-| `Zone-North`    | structural, "Structural area"          | `POLYGON((3.85480 43.61690, 3.85650 43.61690, 3.85650 43.61740, 3.85480 43.61740, 3.85480 43.61690))` |
-| `Zone-Drainage` | structural, a sub-type                 | polygon covering the half of the plots                                       |
-| `Irrigation-June` | temporal, Irrigation, 2025-06-01 → 2025-06-03 | polygon covering 10 plots                                             |
-| `Hail-July`     | temporal, Incident, instant 2025-07-14  | polygon covering 5 plots                                                    |
-| `Other-Project` | structural, created for another context | polygon 200 m away from `MAP-FIELD`, visible at zoom 15                     |
-| (drawn in test) | bow-tie polygon                         | 4 points crossing each other → MultiPolygon                                 |
-
-**Devices (Move events)**
-
-| Name         | Move events                                                          | Expected on `MAP-FIELD` |
-|--------------|----------------------------------------------------------------------|-------------------------|
-| `Station-A`  | 2025-04-01 to `POINT(3.85570 43.61750)`                              | drawn |
-| `Station-B`  | 2024-12-01 to `POINT(3.85000 43.61000)`, 2025-05-01 to `POINT(3.85580 43.61760)` | drawn at its second position |
-| `Sensor-C`   | 2025-12-01 (after the experiment) to `POINT(3.85590 43.61770)`       | not drawn |
-| `Sensor-D`   | 2025-04-01 to `POINT(3.85600 43.61780)`, used in a data provenance   | deletion refused (`LINKED_DEVICE_ERROR`) |
-| `Logger-xxx` | 501 devices moved inside the visible extent (script)                 | 500 limit ([D2](#open-decisions)) |
+The minimal data covering every use case, with the exact coordinates and the steps to create it, is in the
+[experiment map test data](experiment-map-test-data.md): one main experiment (`MAP-FIELD`), one experiment without
+located objects (`MAP-EMPTY`), one big experiment for performance and the export limit (`MAP-BIG`), 8 areas and
+devices around them, and three users with different rights.
 
 ## Documentation
 

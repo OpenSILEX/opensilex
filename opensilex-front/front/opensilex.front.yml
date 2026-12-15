@@ -354,9 +354,8 @@ routes:
         component: opensilex-ExperimentFactors
       - path: 'datafiles/:uri'
         component: opensilex-ExperimentDataFiles
-  # TODO add the tab component as child of /experiment once MapView is migrated
-  - path: /experiment/map/:uri
-    component: opensilex-ExperimentView
+      - path: 'map/:uri'
+        component: opensilex-ExperimentMap
 
   - path: /facility/details/:uri
     component: opensilex-FacilityView

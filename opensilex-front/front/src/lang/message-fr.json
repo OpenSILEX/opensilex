@@ -1984,6 +1984,10 @@
         "batch-uri": "URI de batch",
         "uri-placeholder": "Entrer une partie d'une uri"
     },
+    "ExperimentMap": {
+        "center": "Recentrer la carte sur les objets scientifiques",
+        "no-located-objects": "Aucun objet scientifique géolocalisé dans cette expérimentation."
+    },
     "ExperimentDataVisualisationView": {
         "missingFilters": "Sélectionnez au moins un objet scientifique et une variable."
     },

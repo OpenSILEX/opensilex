@@ -182,6 +182,7 @@ const opensilex = inject<OpenSilexVuePlugin>("$opensilex")!;
 const dataverseService = opensilex.getService<DataverseService>(
   "opensilex-dataverse.DataverseService",
 );
+const testRef = ref();
 //#endregion
 
 //#region Template refs

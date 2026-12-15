@@ -1,10 +1,11 @@
 <template>
-  <n-modal
-    v-model:show="visible"
-    :mask-closable="false"
-    preset="dialog"
-    :show-icon="false"
-    :style="{ width: '1400px', maxWidth: '95vw' }"
+  <Modal
+    ref="modalRef"
+    modalWidth="1400px"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
+    :headerDivider="false"
+    :footerDivider="false"
     @after-enter="onModalShown"
   >
     <template #header>
@@ -153,7 +154,7 @@
       </n-layout>
     </div>
 
-    <template #action>
+    <template #footer>
       <n-space justify="end">
         <n-button tertiary @click="hide(false)">
           {{ $t('component.common.close') }}
@@ -163,13 +164,12 @@
         </n-button>
       </n-space>
     </template>
-  </n-modal>
+  </Modal>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 import {
-  NModal,
   NButton,
   NSpace,
   NLayout,
@@ -180,6 +180,7 @@ import {
 } from 'naive-ui'
 import CriteriaSearchModalCreator from './CriteriaSearchModalCreator.vue'
 import { useI18n } from 'vue-i18n'
+import Modal from "@/components/common/views/Modal.vue";
 import SearchFiltersSidebar from "@/components/common/filters/SearchFiltersSidebar.vue";
 import StringFilter from "@/components/common/filters/StringFilter.vue";
 import ExperimentSelector from "@/components/experiments/ExperimentSelector.vue";
@@ -233,7 +234,7 @@ const { t } = useI18n()
 const soList = ref<any>(null)
 const criteriaSearchCreateModal = ref<InstanceType<typeof CriteriaSearchModalCreator> | null>(null)
 
-const visible = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 const searchFiltersToggle = ref(true)
 const expandedNames = ref<string[]>([])
 
@@ -356,11 +357,11 @@ function emitFilterUpdate() {
 }
 
 function show() {
-  visible.value = true
+  modalRef.value?.show()
 }
 
 function hide(validate: boolean) {
-  visible.value = false
+  modalRef.value?.hide()
 
   if (validate) {
     emit('onValidate', selectedItems.value)

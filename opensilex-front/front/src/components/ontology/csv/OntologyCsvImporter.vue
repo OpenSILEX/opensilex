@@ -1,180 +1,165 @@
 <template>
-  <n-modal v-model:show="showModal" :mask-closable="false">
-    <n-card
-      style="width: 1200px; max-width: 95vw"
-      :bordered="false"
-      role="dialog"
-      aria-modal="true"
-    >
-      <template #header>
-        <div class="container-fluid px-0">
-          <div class="row mt-1 w-100 align-items-center">
-            <div class="col-11">
-              <i>
-                <h4 class="mb-0">
-                  <slot name="icon">
-                    <OIcon icon="fa#eye" class="icon-title" />
-                  </slot>
-                  <span>{{ t(title) }}</span>
-                </h4>
-              </i>
-            </div>
-            <div class="col-1 text-end">
-              <button
-                type="button"
-                class="btn-close"
-                aria-label="Close"
-                @click="hide"
-              ></button>
-            </div>
-          </div>
-        </div>
-      </template>
-      <hr>
+  <Modal
+    ref="modalRef"
+    modalWidth="1200px"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
+    :headerDivider="false"
+    :footerDivider="false"
+  >
+    <template #header>
+      <h4 class="mt-1 mb-0 fst-italic">
+        <slot name="icon">
+          <OIcon icon="fa#eye" class="icon-title" />
+        </slot>
+        <span>{{ t(title) }}</span>
+      </h4>
+    </template>
+    <hr>
 
-      <div class="container-fluid">
-        <label>
-          {{ t(title) }}
-          <span class="required">*</span>
-        </label>
+    <div class="container-fluid">
+      <label>
+        {{ t(title) }}
+        <span class="required">*</span>
+      </label>
 
-        <div class="row">
-          <div class="col-md-4">
-            <n-upload
-              accept=".csv,text/csv"
-              :max="1"
-              :default-upload="false"
-              @change="onFileChange"
-            >
-              <n-upload-dragger>
-                <div>{{ t('OntologyCsvImporter.csv-file-placeholder') }}</div>
-              </n-upload-dragger>
-            </n-upload>
-          </div>
-
-          <slot name="generator"></slot>
+      <div class="row">
+        <div class="col-md-4">
+          <n-upload
+            accept=".csv,text/csv"
+            :max="1"
+            :default-upload="false"
+            @change="onFileChange"
+          >
+            <n-upload-dragger>
+              <div>{{ t('OntologyCsvImporter.csv-file-placeholder') }}</div>
+            </n-upload-dragger>
+          </n-upload>
         </div>
 
-        <div class="row pt-3">
-          <div class="col-md-12">
-            <slot name="help"></slot>
-          </div>
-        </div>
+        <slot name="generator"></slot>
+      </div>
 
-        <!-- Validation Error  -->
-        <div
-          v-if="validationErrors && validationErrors.length > 0"
-          class="error-container mt-3"
-        >
-          <div class="static-field">
-            <span class="field-view-title">
-              {{ t('OntologyCsvImporter.csvErrors') }}:
-            </span>
-          </div>
-          <br>
-
-          <div class="table-responsive">
-            <table class="table table-striped table-hover table-sm align-middle">
-              <thead class="table-light">
-                <tr>
-                  <th>{{ t('OntologyCsvImporter.line') }}</th>
-                  <th>{{ t('OntologyCsvImporter.errorType') }}</th>
-                  <th>{{ t('OntologyCsvImporter.detail') }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <template
-                  v-for="row in validationErrors"
-                  :key="`row-${row.index}`"
-                >
-                  <tr>
-                    <th class="table-danger" :rowspan="row.listSize">
-                      {{ row.index }}
-                    </th>
-                    <td>
-                      <b>{{ t('OntologyCsvImporter.' + row.firstErrorType.type) }}</b>
-                    </td>
-                    <td>
-                      <ul>
-                        <li
-                          v-for="validationErr in row.firstErrorType.validationErrors"
-                          :key="getErrKey(validationErr, row.firstErrorType.type)"
-                        >
-                          {{
-                            getValidationErrorDetail(
-                              validationErr,
-                              row.firstErrorType.type,
-                              validation
-                            )
-                          }}
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-
-                  <tr
-                    v-for="(validationError, errorType) in row.list"
-                    :key="`${row.index}-${String(errorType)}`"
-                  >
-                    <td>
-                      <b>{{ t('OntologyCsvImporter.' + String(errorType)) }}</b>
-                    </td>
-                    <td>
-                      <ul>
-                        <li
-                          v-for="validationErr in validationError"
-                          :key="getErrKey(validationErr, String(errorType))"
-                        >
-                          {{
-                            getValidationErrorDetail(
-                              validationErr,
-                              String(errorType),
-                              validation
-                            )
-                          }}
-                        </li>
-                      </ul>
-                    </td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div
-          v-else-if="validationToken && nbLines"
-          class="validation-confirm-container mt-3"
-        >
-          {{ t('OntologyCsvImporter.CSVIsValid', { nb_lines: nbLines }) }}
+      <div class="row pt-3">
+        <div class="col-md-12">
+          <slot name="help"></slot>
         </div>
       </div>
 
-      <!-- Boutons Modal -->
-      <template #footer>
-        <div class="d-flex justify-content-end gap-2">
-          <button type="button" class="btn btn-secondary" @click="hide">
-            {{ t('component.common.close') }}
-          </button>
-
-          <button
-            type="button"
-            class="btn greenThemeColor"
-            :disabled="!csvFile || (!!validationErrors && validationErrors.length > 0)"
-            @click="importCSV"
-          >
-            {{ t('component.common.ok') }}
-          </button>
+      <!-- Validation Error  -->
+      <div
+        v-if="validationErrors && validationErrors.length > 0"
+        class="error-container mt-3"
+      >
+        <div class="static-field">
+          <span class="field-view-title">
+            {{ t('OntologyCsvImporter.csvErrors') }}:
+          </span>
         </div>
-      </template>
-    </n-card>
-  </n-modal>
+        <br>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover table-sm align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>{{ t('OntologyCsvImporter.line') }}</th>
+                <th>{{ t('OntologyCsvImporter.errorType') }}</th>
+                <th>{{ t('OntologyCsvImporter.detail') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template
+                v-for="row in validationErrors"
+                :key="`row-${row.index}`"
+              >
+                <tr>
+                  <th class="table-danger" :rowspan="row.listSize">
+                    {{ row.index }}
+                  </th>
+                  <td>
+                    <b>{{ t('OntologyCsvImporter.' + row.firstErrorType.type) }}</b>
+                  </td>
+                  <td>
+                    <ul>
+                      <li
+                        v-for="validationErr in row.firstErrorType.validationErrors"
+                        :key="getErrKey(validationErr, row.firstErrorType.type)"
+                      >
+                        {{
+                          getValidationErrorDetail(
+                            validationErr,
+                            row.firstErrorType.type,
+                            validation
+                          )
+                        }}
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+
+                <tr
+                  v-for="(validationError, errorType) in row.list"
+                  :key="`${row.index}-${String(errorType)}`"
+                >
+                  <td>
+                    <b>{{ t('OntologyCsvImporter.' + String(errorType)) }}</b>
+                  </td>
+                  <td>
+                    <ul>
+                      <li
+                        v-for="validationErr in validationError"
+                        :key="getErrKey(validationErr, String(errorType))"
+                      >
+                        {{
+                          getValidationErrorDetail(
+                            validationErr,
+                            String(errorType),
+                            validation
+                          )
+                        }}
+                      </li>
+                    </ul>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div
+        v-else-if="validationToken && nbLines"
+        class="validation-confirm-container mt-3"
+      >
+        {{ t('OntologyCsvImporter.CSVIsValid', { nb_lines: nbLines }) }}
+      </div>
+    </div>
+
+    <!-- Boutons Modal -->
+    <template #footer>
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-secondary" @click="hide">
+          {{ t('component.common.close') }}
+        </button>
+
+        <button
+          type="button"
+          class="btn greenThemeColor"
+          :disabled="!csvFile || (!!validationErrors && validationErrors.length > 0)"
+          @click="importCSV"
+        >
+          {{ t('component.common.ok') }}
+        </button>
+      </div>
+    </template>
+  </Modal>
 </template>
 
 <script setup lang="ts">
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
-import { ref, inject } from 'vue'
-import { NModal, NCard, NUpload, NUploadDragger } from 'naive-ui'
+import { ref, inject, useTemplateRef } from 'vue'
+import { NUpload, NUploadDragger } from 'naive-ui'
+import Modal from "@/components/common/views/Modal.vue";
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type { CSVValidationModel, OntologyService } from 'opensilex-core'
 import type { CSVValidationDTO } from 'opensilex-core/model/cSVValidationDTO'
@@ -216,7 +201,7 @@ const $opensilex = inject<OpenSilexVuePlugin>('$opensilex')!
 const { t } = useI18n()
 
 const ontologyService = ref<OntologyService | null>(null)
-const showModal = ref(false)
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 
 const rows = ref<any[]>([])
 const csvFile = ref<File | null>(null)
@@ -239,11 +224,11 @@ function resetState() {
 
 function show() {
   resetState()
-  showModal.value = true
+  modalRef.value?.show()
 }
 
 function hide() {
-  showModal.value = false
+  modalRef.value?.hide()
 }
 
 function getCellClass(index: string, _cell: any) {

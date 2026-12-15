@@ -1,11 +1,13 @@
 <template>
-  <n-modal v-model:show="showModal" :mask-closable="true">
-    <n-card
-      style="width: 700px; max-width: 95vw"
-      :bordered="false"
-      role="dialog"
-      aria-modal="true"
-    >
+  <Modal
+    ref="modalRef"
+    modalWidth="700px"
+    :maskClosable="true"
+    :closeOnEsc="true"
+    :destroyOnClose="true"
+    :headerDivider="false"
+    :footerDivider="false"
+  >
       <template #header>
         <div class="d-flex align-items-center gap-2">
           <OIcon icon="bi#bi-download" />
@@ -57,8 +59,7 @@
           <button
             type="button"
             class="btn btn-secondary"
-            data-bs-dismiss="modal"
-            @click="$emit(hide())"
+            @click="hide"
           >
             {{ t('component.common.cancel') }}
           </button>
@@ -67,17 +68,15 @@
           </n-button>
         </div>
       </template>
-    </n-card>
-  </n-modal>
+  </Modal>
 </template>
 
 <script setup lang="ts">
 import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
-import { ref } from 'vue'
+import Modal from "@/components/common/views/Modal.vue";
+import { ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  NModal,
-  NCard,
   NButton,
   NFormItem,
   NRadioGroup,
@@ -90,17 +89,18 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
-const showModal = ref(false)
+
+const modalRef = useTemplateRef<InstanceType<typeof Modal>>('modalRef')
 const format = ref('tsv')
 const includeAverage = ref(false)
 const includeSampleDatetime = ref(false)
 
 function show() {
-  showModal.value = true
+  modalRef.value?.show()
 }
 
 function hide() {
-  showModal.value = false
+  modalRef.value?.hide()
 }
 
 function handleExport() {

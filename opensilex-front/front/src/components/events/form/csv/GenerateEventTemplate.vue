@@ -12,7 +12,7 @@
 
     <div class="row g-3">
       <div class="col-md-8">
-        <opensilex-TypeForm
+        <TypeForm
           :type="types"
           :multiple="true"
           :required="false"
@@ -26,7 +26,7 @@
       </div>
 
       <div class="col-md">
-        <opensilex-CSVSelectorInputForm
+        <CSVSelectorInputForm
           :separator="separator"
           @update:separator="separator = $event"
         />
@@ -46,6 +46,8 @@ import { computed, inject, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { NButton } from 'naive-ui'
 import Papa from 'papaparse'
+import TypeForm from '@/components/common/forms/TypeForm.vue'
+import CSVSelectorInputForm from '@/components/common/forms/CSVSelectorInputForm.vue'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type {
   VueJsOntologyExtensionService,

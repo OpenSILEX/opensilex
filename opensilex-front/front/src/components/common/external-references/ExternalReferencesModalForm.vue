@@ -4,7 +4,7 @@
       <h5 class="modal-title">{{ $t('component.skos.link-external') }}</h5>
     </template>
 
-    <opensilex-ExternalReferencesForm
+    <ExternalReferencesForm
       v-model:references="skosReferences"
       :includeAgroportalSearch="includeAgroportalSearch"
       :displayInsertButton="false"

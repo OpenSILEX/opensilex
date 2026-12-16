@@ -176,7 +176,7 @@ const props = withDefaults(
     defineProps<{
       displayInsertButton: boolean;
       includeAgroportalSearch: boolean;
-      ontologiesToSelect: string[];
+      ontologiesToSelect?: string[];
     }>(),
     {
       displayInsertButton: true,

@@ -41,14 +41,16 @@ import { useI18n } from 'vue-i18n';
 
 const { t, n } = useI18n();
 
-const props = defineProps<{
-  isSelectable: { type: Boolean, default: true }
+const props = withDefaults(defineProps<{
+  isSelectable?: boolean;
   noActions?: boolean;
   maximumSelectedRows?: number;
   iconNumberOfSelectedRow?: string;
-}>();
+}>(), {
+  isSelectable: true
+});
 
-const isSelectable = computed(() => props.isSelectable ?? true);
+const isSelectable = computed(() => props.isSelectable);
 const noActions = computed(() => props.noActions ?? true);
 
 const nameFilter = ref('');

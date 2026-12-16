@@ -1,6 +1,6 @@
 <template>
   <Modal ref="modalRef" modalSize="xl" :hideHeader="true">
-    <opensilex-GroupVariablesList
+    <GroupVariablesList
       v-if="loadList"
       ref="groupVariableSelection"
       :maximumSelectedRows="maximumSelectedRows"
@@ -21,6 +21,7 @@
 <script setup lang="ts">
 import { ref, useTemplateRef } from 'vue';
 import Modal from '@/components/common/views/Modal.vue';
+import GroupVariablesList from './GroupVariablesList.vue';
 
 defineProps<{
   maximumSelectedRows?: number;

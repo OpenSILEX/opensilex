@@ -35,7 +35,7 @@ variables:
   MAVEN_SKIP_TESTS: "false"
   SONAR_OPTIONS: "-Dsonar.projectKey=$SONARQUBE_OPENSILEX_PROJECT_KEY -Dsonar.projectName=$SONARQUBE_OPENSILEX_PROJECT_NAME -Dsonar.host.url=$SONARQUBE_URL -Dsonar.token=$SONARQUBE_TOKEN -Dhttp.keepAlive=true -Dhttp.connection.timeout=6000000 -Dhttp.socket.timeout=6000000 -Dsonar.newCode.days=21"
   # DEFAULT SERVER MAVEN VERSION
-  MVN_VERSION: 3.9.9
+  MVN_VERSION: 3.10.2
   # DEFAULT SERVER JAVA VERSION
   JAVA_VERSION: 21
   ## DEPLOY CONFIGS ##
@@ -171,7 +171,7 @@ sonar-analysis:
     -   echo "$MVN_PROFILE will be used"
     - fi
   stage: build
-  image: maven:$MVN_VERSION-eclipse-temurin-$JAVA_VERSION-focal
+  image: maven:$MVN_VERSION-eclipse-temurin-$JAVA_VERSION-noble
   script:
     - mvn clean install $MVN_PROFILE $MAVEN_CLI_OPTS -Drevision=$OPENSILEX_APP_REVISION -DskipTests=$MAVEN_SKIP_TESTS
     - ls $OPENSILEX_BUILD_PATH/opensilex-release-$OPENSILEX_APP_REVISION

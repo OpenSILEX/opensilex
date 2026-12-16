@@ -330,10 +330,10 @@ public class ScientificObjectDAO {
         if (! CollectionUtils.isEmpty(germplasmMulti)) {
             Var germplasmVar = makeVar("__germplasm");
             if (searchFilter.getExperiment() != null) {
-                builder.addGraph(contextNode, uriVar, Oeso.hasGermplasm, germplasmVar);
+                builder.addGraph(contextNode, uriVar, Oeso.hasGeneticResource, germplasmVar);
             } else {
                 // in case of no XP
-                builder.addWhere(uriVar, Oeso.hasGermplasm, germplasmVar);
+                builder.addWhere(uriVar, Oeso.hasGeneticResource, germplasmVar);
             }
             builder.addFilter(SPARQLQueryHelper.inURIFilter(germplasmVar, germplasmMulti));
 
@@ -406,20 +406,20 @@ public class ScientificObjectDAO {
 
         WhereBuilder groupPart = null;
         if(germplasmGroupUri!=null){
-            groupPart = new WhereBuilder().addWhere(target, Oeso.hasGermplasm, germplasm);
+            groupPart = new WhereBuilder().addWhere(target, Oeso.hasGeneticResource, germplasm);
         }
         WhereBuilder passedGermsPart = null;
         if(!CollectionUtils.isEmpty(passedGermplasms)){
-            passedGermsPart = new WhereBuilder().addWhere(target, Oeso.hasGermplasm, passedGermplasmsVar);
+            passedGermsPart = new WhereBuilder().addWhere(target, Oeso.hasGeneticResource, passedGermplasmsVar);
         }
-        WhereBuilder hasGermplasmWhereBuilder = null;
+        WhereBuilder hasGeneticResourceWhereBuilder = null;
         if(groupPart != null && passedGermsPart!=null){
-            hasGermplasmWhereBuilder = new WhereBuilder().addWhere(groupPart).addUnion(passedGermsPart);
+            hasGeneticResourceWhereBuilder = new WhereBuilder().addWhere(groupPart).addUnion(passedGermsPart);
         }else{
             if(groupPart != null){
-                hasGermplasmWhereBuilder = groupPart;
+                hasGeneticResourceWhereBuilder = groupPart;
             }else{
-                hasGermplasmWhereBuilder = passedGermsPart;
+                hasGeneticResourceWhereBuilder = passedGermsPart;
             }
         }
 
@@ -428,7 +428,7 @@ public class ScientificObjectDAO {
                 .addVar(target)
                 .addGraph(permittedExperimentsNodeVar, new WhereBuilder()
                         .addWhere(target, RDF.type, targetType)
-                        .addWhere(hasGermplasmWhereBuilder)
+                        .addWhere(hasGeneticResourceWhereBuilder)
                 )
                 .addWhere(targetType, Ontology.subClassAny, Oeso.ScientificObject);
 

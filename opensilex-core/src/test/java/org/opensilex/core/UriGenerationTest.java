@@ -17,7 +17,9 @@ import org.opensilex.core.event.dal.EventModel;
 import org.opensilex.core.experiment.dal.ExperimentModel;
 import org.opensilex.core.experiment.factor.dal.FactorLevelModel;
 import org.opensilex.core.experiment.factor.dal.FactorModel;
+import org.opensilex.core.geneticresource.dal.GeneticResourceModel;
 import org.opensilex.core.germplasm.dal.GermplasmModel;
+import org.opensilex.core.taxon.dal.TaxonModel;
 import org.opensilex.core.logs.dal.LogModel;
 import org.opensilex.core.logs.dal.LogsDAO;
 import org.opensilex.core.ontology.Oeso;
@@ -86,8 +88,10 @@ public class UriGenerationTest extends AbstractMongoIntegrationTest {
         Assert.assertEquals(graphPrefix+"variable",sparql.getDefaultGraph(UnitModel.class).toString());
         Assert.assertEquals(graphPrefix+"variablesGroup",sparql.getDefaultGraph(VariablesGroupModel.class).toString());
 
-        Assert.assertEquals(graphPrefix+"germplasm",sparql.getDefaultGraph(SpeciesModel.class).toString());
-        Assert.assertEquals(graphPrefix+"germplasm",sparql.getDefaultGraph(GermplasmModel.class).toString());
+        Assert.assertEquals(graphPrefix+"taxon",sparql.getDefaultGraph(SpeciesModel.class).toString());
+        Assert.assertEquals(graphPrefix+"taxon",sparql.getDefaultGraph(TaxonModel.class).toString());
+        Assert.assertEquals(graphPrefix+"genetic-resource",sparql.getDefaultGraph(GermplasmModel.class).toString());
+        Assert.assertEquals(graphPrefix+"genetic-resource",sparql.getDefaultGraph(GeneticResourceModel.class).toString());
         Assert.assertEquals(graphPrefix+"factor",sparql.getDefaultGraph(FactorModel.class).toString());
         Assert.assertEquals(graphPrefix+"factor",sparql.getDefaultGraph(FactorLevelModel.class).toString());
 
@@ -290,19 +294,22 @@ public class UriGenerationTest extends AbstractMongoIntegrationTest {
         model.setName("name");
 
         getSparqlService().create(model);
-        String expectedUri = getOpensilexBaseURI()+"id/germplasm/variety.name";
+        // the path of a generated URI follows the graph name ("genetic-resource")
+        String expectedUri = getOpensilexBaseURI()+"id/genetic-resource/variety.name";
         Assert.assertEquals(model.getUri().toString(),expectedUri);
     }
 
     @Test
     public void testSpecies() throws Exception {
 
-        GermplasmModel model = new GermplasmModel();
+        // a species is a taxon, stored in the "taxon" graph
+        TaxonModel model = new TaxonModel();
         model.setLabel(new SPARQLLabel("name","en"));
         model.setType(new URI(Oeso.Species.getURI()));
+        model.setKingdom(new URI(Oeso.Plantae.getURI()));
 
         getSparqlService().create(model);
-        String expectedUri = getOpensilexBaseURI()+"id/germplasm/species.name";
+        String expectedUri = getOpensilexBaseURI()+"id/taxon/species.name";
         Assert.assertEquals(model.getUri().toString(),expectedUri);
     }
 

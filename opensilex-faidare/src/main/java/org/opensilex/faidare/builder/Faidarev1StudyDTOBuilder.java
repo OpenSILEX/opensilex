@@ -140,7 +140,7 @@ public class Faidarev1StudyDTOBuilder {
         // select {
         //     graph <experimentUri> {
         //         ?scientificObject a ?rdfType ;
-        //         vocabulary:hasGermplasm ?germplasm;
+        //         vocabulary:hasGeneticResource ?germplasm;
         //     }
         //     ?rdfType rdfs:subClassOf* vocabulary:ScientificObject .
         //     ?germplasm a/rdfs:subClassOf* vocabulary:Accession .
@@ -156,7 +156,7 @@ public class Faidarev1StudyDTOBuilder {
 
         WhereBuilder whereInExperiment = new WhereBuilder();
         whereInExperiment.addWhere(scientificObjectVar, RDF.type.asNode(), rdfTypeVar);
-        whereInExperiment.addWhere(scientificObjectVar, Oeso.hasGermplasm.asNode(), germplasmVar);
+        whereInExperiment.addWhere(scientificObjectVar, Oeso.hasGeneticResource.asNode(), germplasmVar);
         SelectBuilder accessionSelect = new SelectBuilder()
                 .addGraph(experimentUriNode, whereInExperiment)
                 .addWhere(rdfTypeVar, Ontology.subClassAny, Oeso.ScientificObject.asNode())

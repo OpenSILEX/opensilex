@@ -46,10 +46,14 @@ public class GermplasmGroupApiTest extends AbstractMongoIntegrationTest {
     public static GermplasmModel testSpecies2CreatedModel;
 
     public static GermplasmGroupModel preCreatedGroup;
-    public static GermplasmCreationDTO getCreationSpeciesDTO(String suffix) throws URISyntaxException {
+    /**
+     * A species is a taxon, not a germplasm: the germplasms of a group are varieties.
+     * They are created with the DAO, without the checks of the service, so no species is needed.
+     */
+    public static GermplasmCreationDTO getCreationVarietyDTO(String suffix) throws URISyntaxException {
         GermplasmCreationDTO germplasmDTO = new GermplasmCreationDTO();
-        germplasmDTO.setName("testSpecies" + suffix);
-        germplasmDTO.setRdfType(new URI(Oeso.Species.toString()));
+        germplasmDTO.setName("testVariety" + suffix);
+        germplasmDTO.setRdfType(new URI(Oeso.Variety.toString()));
         return germplasmDTO;
     }
     public static GermplasmGroupCreationDTO getCreationGroupDTO(String suffix) throws URISyntaxException {
@@ -65,8 +69,8 @@ public class GermplasmGroupApiTest extends AbstractMongoIntegrationTest {
         SPARQLService sparqlService = getOpensilex().getServiceInstance(SPARQLService.DEFAULT_SPARQL_SERVICE, SPARQLServiceFactory.class).provide();
         MongoDBService mongoDBService = getOpensilex().getServiceInstance(MongoDBService.DEFAULT_SERVICE, MongoDBService.class);
         germplasmDAO = new GermplasmDAO(sparqlService, mongoDBService);
-        GermplasmCreationDTO testSpecies1Dto = getCreationSpeciesDTO("1");
-        GermplasmCreationDTO testSpecies2Dto = getCreationSpeciesDTO("2");
+        GermplasmCreationDTO testSpecies1Dto = getCreationVarietyDTO("1");
+        GermplasmCreationDTO testSpecies2Dto = getCreationVarietyDTO("2");
         GermplasmModel testSpecies1model = testSpecies1Dto.newModel(null, null, null);
         testSpecies1CreatedModel = germplasmDAO.create(testSpecies1model);
         GermplasmModel testSpecies2model = testSpecies2Dto.newModel(null, null, null);

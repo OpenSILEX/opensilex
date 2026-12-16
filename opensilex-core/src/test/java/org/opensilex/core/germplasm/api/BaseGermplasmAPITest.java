@@ -1,14 +1,21 @@
 package org.opensilex.core.germplasm.api;
 
 import org.opensilex.core.AbstractMongoIntegrationTest;
+import org.opensilex.core.germplasm.bll.GermplasmLogic;
 import org.opensilex.core.germplasm.dal.GermplasmDAO;
+import org.opensilex.core.germplasm.dal.GermplasmModel;
 import org.opensilex.core.ontology.Oeso;
+import org.opensilex.core.taxon.api.TaxonAPI;
+import org.opensilex.core.taxon.api.TaxonCreationDTO;
+import org.opensilex.core.taxon.dal.TaxonModel;
+import org.opensilex.sparql.model.SPARQLResourceModel;
 import org.opensilex.integration.test.ServiceDescription;
 
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class BaseGermplasmAPITest extends AbstractMongoIntegrationTest {
 
@@ -80,25 +87,46 @@ public class BaseGermplasmAPITest extends AbstractMongoIntegrationTest {
         }
     }
 
-    public static GermplasmCreationDTO getCreationSpeciesDTO() throws URISyntaxException {
-        return getCreationSpeciesDTO(null);
+    public static final String TAXA_PATH = TaxonAPI.PATH;
+
+    /** Taxon names must be unique (the URI is built from the name). */
+    private static final AtomicInteger TAXON_COUNTER = new AtomicInteger();
+
+    /**
+     * A species is a taxon: it is created with POST /core/taxa, never with the germplasm service.
+     *
+     * @return a plant species (kingdom Plantae) with a unique name
+     */
+    public static TaxonCreationDTO getCreationTaxonSpeciesDTO() {
+        TaxonCreationDTO dto = new TaxonCreationDTO();
+        dto.setType(URI.create(Oeso.Species.getURI()));
+        dto.setName("Testus species" + TAXON_COUNTER.incrementAndGet());
+        dto.setKingdom(URI.create(Oeso.Plantae.getURI()));
+        return dto;
     }
 
-    protected static GermplasmCreationDTO getCreationSpeciesDTO(Map<String, String> metadatas) throws URISyntaxException {
+    /**
+     * @return a germplasm DTO with the species type, which the germplasm service must refuse
+     */
+    public static GermplasmCreationDTO getCreationSpeciesDTO() throws URISyntaxException {
         GermplasmCreationDTO germplasmDTO = new GermplasmCreationDTO();
         germplasmDTO.setName("testSpecies");
         germplasmDTO.setIsPublic(true);
         germplasmDTO.setRdfType(new URI(Oeso.Species.toString()));
-        germplasmDTO.setMetadata(metadatas);
         return germplasmDTO;
     }
 
-    protected GermplasmCreationDTO getCreationVarietyDTO(URI speciesURI) throws URISyntaxException {
+    public static GermplasmCreationDTO getCreationVarietyDTO(URI speciesURI) throws URISyntaxException {
+        return getCreationVarietyDTO(speciesURI, null);
+    }
+
+    public static GermplasmCreationDTO getCreationVarietyDTO(URI speciesURI, Map<String, String> metadatas) throws URISyntaxException {
         GermplasmCreationDTO germplasmDTO = new GermplasmCreationDTO();
         germplasmDTO.setName("testVariety");
         germplasmDTO.setIsPublic(true);
         germplasmDTO.setRdfType(new URI(Oeso.Variety.toString()));
         germplasmDTO.setSpecies(speciesURI);
+        germplasmDTO.setMetadata(metadatas);
         return germplasmDTO;
     }
 
@@ -119,14 +147,34 @@ public class BaseGermplasmAPITest extends AbstractMongoIntegrationTest {
     }
 
 
+    /**
+     * @return the URI of a new plant species, created as a taxon
+     */
     protected URI createSpecies() throws Exception {
-        return new UserCallBuilder(create).setBody(getCreationSpeciesDTO()).buildAdmin().executeCallAndReturnURI();
+        return extractUriFromResponse(getJsonPostResponseAsAdmin(target(TAXA_PATH), getCreationTaxonSpeciesDTO()));
     }
     protected URI createVariety(URI speciesUri) throws Exception {
         return new UserCallBuilder(create).setBody(getCreationVarietyDTO(speciesUri)).buildAdmin().executeCallAndReturnURI();
     }
     protected URI createAccession(URI varietyUri) throws Exception {
         return new UserCallBuilder(create).setBody(getCreationAccessionDTO(varietyUri)).buildAdmin().executeCallAndReturnURI();
+    }
+
+    /**
+     * Taxa and germplasms share the germplasm graph: it is emptied after each test.
+     */
+    @Override
+    protected List<Class<? extends SPARQLResourceModel>> getModelsToClean() {
+        return List.of(GermplasmModel.class, TaxonModel.class);
+    }
+
+    /**
+     * The germplasm checks are cached: the cache must not keep resources deleted with the graph.
+     */
+    @Override
+    public void afterEach() throws Exception {
+        super.afterEach();
+        GermplasmLogic.clearCaches();
     }
 
     @Override

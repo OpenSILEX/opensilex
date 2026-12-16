@@ -15,6 +15,7 @@ import org.opensilex.core.germplasm.dal.GermplasmModel;
 import org.opensilex.core.ontology.Oeso;
 import org.opensilex.core.ontology.api.RDFObjectDTO;
 import org.opensilex.core.ontology.api.RDFObjectRelationDTO;
+import org.opensilex.core.taxon.dal.TaxonModel;
 import org.opensilex.security.group.dal.GroupModel;
 import org.opensilex.server.exceptions.InvalidValueException;
 import org.opensilex.server.rest.validation.ValidURI;
@@ -282,9 +283,7 @@ public class GermplasmCreationDTO {
         }
 
         if (species != null) {
-            GermplasmModel speciesModel = new GermplasmModel();
-            speciesModel.setUri(this.species);
-            model.setSpecies(speciesModel);
+            model.setSpecies(new TaxonModel(this.species));
         }
         if (variety != null) {
             GermplasmModel varietyModel = new GermplasmModel();

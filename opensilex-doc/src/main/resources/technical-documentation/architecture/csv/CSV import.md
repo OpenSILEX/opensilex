@@ -185,7 +185,7 @@ We can suppose that the number of instance of concept like variable, germplasm, 
 is largely smaller than the number of scientific object, event or measure/data.
 
 So we could check if a property has as range, a concept which is cached.
-Ex: If the property is `vocabulary:hasGermplasm` has `vocabulary:Germplasm` as range.
+Ex: If the property is `vocabulary:hasGeneticResource` has `vocabulary:GeneticResource` as range.
 So if Germplasms are cached (small number of germplasm and low frequency of update or insertion), we can 
 retrieve them from RAM in order to accelerate validation.
 

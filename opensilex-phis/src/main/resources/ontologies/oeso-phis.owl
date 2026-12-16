@@ -127,12 +127,12 @@
     
 
 
-    <!-- http://www.opensilex.org/vocabulary/oeso#hasGermplasm -->
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasGeneticResource -->
 
-    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGermplasm">
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGeneticResource">
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
         <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#ScientificObject"/>
-        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
     </owl:ObjectProperty>
     
 
@@ -1458,9 +1458,9 @@
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#ScientificObject">
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasGermplasm"/>
+                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasGeneticResource"/>
                 <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-                <owl:onClass rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+                <owl:onClass rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -1884,9 +1884,9 @@
     <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeev#Staking"/>
     
 
-    <!-- http://www.opensilex.org/vocabulary/oeso#hasGermplasm -->
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasGeneticResource -->
 
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGermplasm"/>
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGeneticResource"/>
 
     <!-- http://www.opensilex.org/vocabulary/oeev#Thinning -->
 
@@ -1942,9 +1942,9 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
-    <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGermplasm">
-        <rdfs:label xml:lang="fr">Matériel génétique</rdfs:label>
-        <rdfs:label xml:lang="en">Germplasm</rdfs:label>
+    <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGeneticResource">
+        <rdfs:label xml:lang="fr">Ressource génétique</rdfs:label>
+        <rdfs:label xml:lang="en">Genetic resource</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeev#Staking">
         <rdfs:label xml:lang="fr">Tuteurage</rdfs:label>

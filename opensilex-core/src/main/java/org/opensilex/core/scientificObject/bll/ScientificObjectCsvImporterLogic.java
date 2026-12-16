@@ -24,7 +24,7 @@ import org.opensilex.core.experiment.dal.ExperimentModel;
 import org.opensilex.core.experiment.factor.dal.FactorLevelDAO;
 import org.opensilex.core.experiment.factor.dal.FactorLevelModel;
 import org.opensilex.core.geospatial.dal.GeospatialDAO;
-import org.opensilex.core.germplasm.dal.GermplasmDAO;
+import org.opensilex.core.geneticresource.dal.GeneticResourceDAO;
 import org.opensilex.core.location.bll.LocationLogic;
 import org.opensilex.core.location.bll.LocationObservationCollectionLogic;
 import org.opensilex.core.location.bll.LocationObservationLogic;
@@ -112,7 +112,7 @@ public class ScientificObjectCsvImporterLogic extends AbstractCsvImporter<Scient
     private final MoveLogic moveLogic;
     private final ScientificObjectDAO scientificObjectDAO;
     private final ExperimentDAO experimentDAO;
-    private final GermplasmDAO germplasmDAO;
+    private final GeneticResourceDAO geneticResourceDAO;
     private ExperimentModel experimentModel;
     private final AccountModel currentUser;
     private final ScientificObjectLogic scientificObjectLogic;
@@ -171,7 +171,7 @@ public class ScientificObjectCsvImporterLogic extends AbstractCsvImporter<Scient
         this.currentUser = user;
         this.experiment = experiment;
         experimentDAO = new ExperimentDAO(sparql, mongoDB, fs);
-        germplasmDAO = new GermplasmDAO(sparql, mongoDB);
+        geneticResourceDAO = new GeneticResourceDAO(sparql, mongoDB.getServiceV2());
 
         moveLogic = new MoveLogic(sparql, mongoDB, user, session, fs);
         this.locationObservationCollectionLogic = new LocationObservationCollectionLogic(sparql);
@@ -757,16 +757,28 @@ public class ScientificObjectCsvImporterLogic extends AbstractCsvImporter<Scient
         }
 
         var germplasmSet = modelChunk.stream()
-                .flatMap(so -> so.getRelations(Oeso.hasGermplasm))
+                .flatMap(so -> so.getRelations(Oeso.hasGeneticResource))
                 .map(SPARQLModelRelation::getValue)
                 .map(URI::create)
                 .map(SPARQLDeserializers::formatURI)
                 .collect(Collectors.toUnmodifiableSet());
-        var forbiddenGermplasms = germplasmDAO.getUnauthorizedGermplasms(germplasmSet, currentUser);
+        var forbiddenGermplasms = geneticResourceDAO.getUnauthorizedResources(germplasmSet, currentUser);
         if (!forbiddenGermplasms.isEmpty()) {
             var error = new CsvCellValidationContext();
             error.setMessage("Unauthorized access to private resources : " + forbiddenGermplasms.stream().map(uri -> "<" + uri + ">").collect(Collectors.joining(", ")));
             restrictionValidator.addInvalidURIError(error);
+        }
+
+        // the taxon of each object must be the taxon of its genetic resources
+        Map<ScientificObjectModel, String> taxonErrors = new ScientificObjectTaxonCheck(geneticResourceDAO).check(modelChunk);
+        for (int i = 0; i < modelChunk.size(); i++) {
+            String taxonError = taxonErrors.get(modelChunk.get(i));
+            if (taxonError != null) {
+                CsvCellValidationContext cell = new CsvCellValidationContext(offset + i + CSV_HEADER_HUMAN_READABLE_ROW_OFFSET,
+                        AbstractCsvImporter.CSV_NAME_INDEX, modelChunk.get(i).getName(), URIDeserializer.getShortURI(Oeso.hasTaxon.getURI()));
+                cell.setMessage(taxonError);
+                restrictionValidator.addInvalidValueError(cell);
+            }
         }
 
         //Validations to perform if batch concerns an update

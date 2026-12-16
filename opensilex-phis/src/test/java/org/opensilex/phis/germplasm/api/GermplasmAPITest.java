@@ -81,11 +81,8 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
 
     @Test
     public void SpeciesShouldBeAutomaticallyRetrievedWhenVarietyIsGiven() throws Exception {
-        GermplasmCreationDTO baseSpecies = getCreationSpeciesDTO();
-        final URI baseSpeciesURI = new UserCallBuilder(create)
-                .setBody(baseSpecies)
-                .buildAdmin()
-                .executeCallAndReturnURI();
+        // a species is a taxon
+        final URI baseSpeciesURI = createSpecies();
 
         GermplasmCreationDTO variety = getCreationVarietyDTO(baseSpeciesURI);
         final URI varietyURI = new UserCallBuilder(create)
@@ -93,8 +90,7 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
                 .buildAdmin()
                 .executeCallAndReturnURI();
 
-        GermplasmCreationDTO germplasmWithVariety = getCreationSpeciesDTO();
-        germplasmWithVariety.setVariety(varietyURI);
+        GermplasmCreationDTO germplasmWithVariety = getCreationAccessionDTO(varietyURI);
         final URI createdURI = new UserCallBuilder(create)
                 .setBody(germplasmWithVariety)
                 .buildAdmin()
@@ -139,8 +135,8 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
 
         Map<String, Object> params = new HashMap<>() {
             {
-                put("name", getCreationSpeciesDTO().getName());
-                put("rdf_type", getCreationSpeciesDTO().getRdfType());
+                put("name", getCreationVarietyDTO(species).getName());
+                put("rdf_type", getCreationVarietyDTO(species).getRdfType());
             }
         };
 
@@ -189,14 +185,10 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
 
     @Test
     public void UpdatedGermplasmShouldHaveASpecies() throws Exception {
-        GermplasmCreationDTO speciesDTO = getCreationSpeciesDTO();
-        final URI speciesURI = new UserCallBuilder(create)
-                .setBody(speciesDTO)
-                .buildAdmin()
-                .executeCallAndReturnURI();
+        // a species is a taxon
+        final URI speciesURI = createSpecies();
 
-        GermplasmCreationDTO germplasmToUpdateDTO = getCreationSpeciesDTO();
-        germplasmToUpdateDTO.setRdfType(URI.create(Oeso.Accession.toString()));
+        GermplasmCreationDTO germplasmToUpdateDTO = getCreationAccessionDTO(null);
         germplasmToUpdateDTO.setSpecies(speciesURI);
         final URI createdURI = new UserCallBuilder(create)
                 .setBody(germplasmToUpdateDTO)
@@ -214,16 +206,15 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
     @Test
     public void testDelete() throws Exception {
 
-        // create the species that can't be deleted because it is linked to a variety
-        GermplasmCreationDTO speciesNotToDelete = getCreationSpeciesDTO();
-        Response postResponse2 = getJsonPostResponseAsAdmin(target(createPath), speciesNotToDelete);
+        // create the variety that can't be deleted because it is linked to an accession
+        Response postResponse2 = getJsonPostResponseAsAdmin(target(createPath), getCreationVarietyDTO(createSpecies()));
         URI uriNotToDelete = extractUriFromResponse(postResponse2);
 
-        // create Variety linked to this species
-        Response postResultVariety = getJsonPostResponseAsAdmin(target(createPath), getCreationVarietyDTO(uriNotToDelete));
-        assertEquals(Response.Status.CREATED.getStatusCode(), postResultVariety.getStatus());
+        // create an accession linked to this variety
+        Response postResultAccession = getJsonPostResponseAsAdmin(target(createPath), getCreationAccessionDTO(uriNotToDelete));
+        assertEquals(Response.Status.CREATED.getStatusCode(), postResultAccession.getStatus());
 
-        // try to delete the species that can't be deleted and get a bad request status
+        // try to delete the variety that can't be deleted and get a bad request status
         Response delResult2 = getDeleteByUriResponse(target(deletePath), uriNotToDelete.toString());
         assertEquals(Status.BAD_REQUEST.getStatusCode(), delResult2.getStatus());
 
@@ -234,13 +225,9 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
 
     @Test
     public void updateSpeciesShouldNotAlterAssociatedGermplasms() throws Exception {
-        var speciesDto = new GermplasmCreationDTO();
-        speciesDto.setRdfType(URI.create(Oeso.Species.getURI()));
-        speciesDto.setName("species");
-        var speciesUri = new UserCallBuilder(create)
-                .setBody(speciesDto)
-                .buildAdmin()
-                .executeCallAndReturnURI();
+        // a species is a taxon
+        var speciesDto = getCreationTaxonSpeciesDTO();
+        var speciesUri = extractUriFromResponse(getJsonPostResponseAsAdmin(target(TAXA_PATH), speciesDto));
 
         var varietyDto = new GermplasmCreationDTO();
         varietyDto.setRdfType(URI.create(Oeso.Variety.getURI()));
@@ -251,14 +238,10 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
                 .buildAdmin()
                 .executeCallAndReturnURI();
 
-        var updateSpeciesDto = new GermplasmUpdateDTO();
-        updateSpeciesDto.setUri(speciesUri.toString());
-        updateSpeciesDto.setName("updated species");
-        updateSpeciesDto.setRdfType(speciesDto.getRdfType());
-        try (var response = new UserCallBuilder(update)
-                .setBody(updateSpeciesDto)
-                .buildAdmin()
-                .executeCall()) {
+        // the species is updated with the taxon service
+        speciesDto.setUri(speciesUri);
+        speciesDto.setName("Testus updatus");
+        try (var response = getJsonPutResponse(target(TAXA_PATH), speciesDto)) {
             assertEquals(Status.OK.getStatusCode(), response.getStatus());
 
             var variety = new UserCallBuilder(get)
@@ -274,13 +257,8 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
 
     @Test
     public void updateVarietyShouldNotAlterAssociatedGermplasms() throws Exception {
-        var speciesDto = new GermplasmCreationDTO();
-        speciesDto.setRdfType(URI.create(Oeso.Species.getURI()));
-        speciesDto.setName("species");
-        var speciesUri = new UserCallBuilder(create)
-                .setBody(speciesDto)
-                .buildAdmin()
-                .executeCallAndReturnURI();
+        // a species is a taxon
+        var speciesUri = createSpecies();
 
         var varietyDto = new GermplasmCreationDTO();
         varietyDto.setRdfType(URI.create(Oeso.Variety.getURI()));
@@ -325,13 +303,8 @@ public class GermplasmAPITest extends BaseGermplasmAPITest {
 
     @Test
     public void updateAccessionShouldNotAlterAssociatedGermplasms() throws Exception {
-        var speciesDto = new GermplasmCreationDTO();
-        speciesDto.setRdfType(URI.create(Oeso.Species.getURI()));
-        speciesDto.setName("species");
-        var speciesUri = new UserCallBuilder(create)
-                .setBody(speciesDto)
-                .buildAdmin()
-                .executeCallAndReturnURI();
+        // a species is a taxon
+        var speciesUri = createSpecies();
 
         var varietyDto = new GermplasmCreationDTO();
         varietyDto.setRdfType(URI.create(Oeso.Variety.getURI()));

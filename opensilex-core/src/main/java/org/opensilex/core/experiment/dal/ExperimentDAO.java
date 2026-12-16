@@ -693,7 +693,8 @@ public class ExperimentDAO {
     }
 
     /**
-     * Update the experiment species from the germplasms of their scientific objects. Three requests are performed :
+     * Update the experiment species from its scientific objects: their own taxon, or the taxon of their genetic
+     * resources (a genus is ignored). Four requests are performed :
      *
      * First query (delete) :
      *
@@ -715,14 +716,14 @@ public class ExperimentDAO {
      * } where {
      *     graph <experimentUri> {
      *         ?scientificObject a ?rdfType ;
-     *             vocabulary:hasGermplasm ?germplasm;
+     *             vocabulary:hasGeneticResource ?germplasm;
      *     }
      *     ?rdfType rdfs:subClassOf* vocabulary:ScientificObject .
      *     ?germplasm a/rdfs:subClassOf* vocabulary:Species .
      * }
      * </pre>
      *
-     * Third query (insert species the germplasms derive from) :
+     * Third query (insert the species of the germplasms, given by hasTaxon; a genus is ignored) :
      *
      * <pre>
      * insert {
@@ -732,10 +733,28 @@ public class ExperimentDAO {
      * } where {
      *     graph <experimentUri> {
      *         ?scientificObject a ?rdfType ;
-     *             vocabulary:hasGermplasm ?germplasm;
+     *             vocabulary:hasGeneticResource ?germplasm;
      *     }
      *     ?rdfType rdfs:subClassOf* vocabulary:ScientificObject .
-     *     ?germplasm vocabulary:fromSpecies ?newSpecies .
+     *     ?germplasm vocabulary:hasTaxon ?newSpecies .
+     *     ?newSpecies a/rdfs:subClassOf* vocabulary:Species .
+     * }
+     * </pre>
+     *
+     * Fourth query (insert the taxon given on the scientific object itself, if it is a species) :
+     *
+     * <pre>
+     * insert {
+     *     graph <../set/experiment> {
+     *         <experimentUri> vocabulary:hasSpecies ?newSpecies .
+     *     }
+     * } where {
+     *     graph <experimentUri> {
+     *         ?scientificObject a ?rdfType ;
+     *             vocabulary:hasTaxon ?newSpecies;
+     *     }
+     *     ?rdfType rdfs:subClassOf* vocabulary:ScientificObject .
+     *     ?newSpecies a/rdfs:subClassOf* vocabulary:Species .
      * }
      * </pre>
      *
@@ -758,9 +777,11 @@ public class ExperimentDAO {
         UpdateBuilder updateDelete = new UpdateBuilder();
         UpdateBuilder updateInsert1 = new UpdateBuilder();
         UpdateBuilder updateInsert2 = new UpdateBuilder();
+        UpdateBuilder updateInsert3 = new UpdateBuilder();
         updateDelete.addDelete(experimentGraph, experimentUriNode, Oeso.hasSpecies.asNode(), oldSpeciesVar);
         updateInsert1.addInsert(experimentGraph, experimentUriNode, Oeso.hasSpecies.asNode(), germplasmVar);
         updateInsert2.addInsert(experimentGraph, experimentUriNode, Oeso.hasSpecies.asNode(), newSpeciesVar);
+        updateInsert3.addInsert(experimentGraph, experimentUriNode, Oeso.hasSpecies.asNode(), newSpeciesVar);
 
         // Delete - where
         WhereBuilder deleteWhere = new WhereBuilder();
@@ -774,7 +795,7 @@ public class ExperimentDAO {
         // Selection of the scientific object and its germplasm
         WhereBuilder whereInExperiment = new WhereBuilder();
         whereInExperiment.addWhere(scientificObjectVar, RDF.type.asNode(), rdfTypeVar);
-        whereInExperiment.addWhere(scientificObjectVar, Oeso.hasGermplasm.asNode(), germplasmVar);
+        whereInExperiment.addWhere(scientificObjectVar, Oeso.hasGeneticResource.asNode(), germplasmVar);
         insertWhere1.addGraph(experimentUriNode, whereInExperiment);
         insertWhere1.addWhere(rdfTypeVar, Ontology.subClassAny, Oeso.ScientificObject.asNode());
         insertWhere2.addGraph(experimentUriNode, whereInExperiment);
@@ -782,17 +803,29 @@ public class ExperimentDAO {
 
         // The two cases for the species
         insertWhere1.addWhere(germplasmVar, Ontology.typeSubClassAny, Oeso.Species.asNode());
-        insertWhere2.addWhere(germplasmVar, Oeso.fromSpecies.asNode(), newSpeciesVar);
+        insertWhere2.addWhere(germplasmVar, Oeso.hasTaxon.asNode(), newSpeciesVar);
+        insertWhere2.addWhere(newSpeciesVar, Ontology.typeSubClassAny, Oeso.Species.asNode());
+
+        // The taxon given on the scientific object itself
+        WhereBuilder insertWhere3 = new WhereBuilder();
+        WhereBuilder objectTaxonInExperiment = new WhereBuilder();
+        objectTaxonInExperiment.addWhere(scientificObjectVar, RDF.type.asNode(), rdfTypeVar);
+        objectTaxonInExperiment.addWhere(scientificObjectVar, Oeso.hasTaxon.asNode(), newSpeciesVar);
+        insertWhere3.addGraph(experimentUriNode, objectTaxonInExperiment);
+        insertWhere3.addWhere(rdfTypeVar, Ontology.subClassAny, Oeso.ScientificObject.asNode());
+        insertWhere3.addWhere(newSpeciesVar, Ontology.typeSubClassAny, Oeso.Species.asNode());
 
         // Add the where clauses to the queries
         updateInsert1.addWhere(insertWhere1);
         updateInsert2.addWhere(insertWhere2);
+        updateInsert3.addWhere(insertWhere3);
 
         sparql.startTransaction();
         try {
             sparql.executeUpdateQuery(updateDelete);
             sparql.executeUpdateQuery(updateInsert1);
             sparql.executeUpdateQuery(updateInsert2);
+            sparql.executeUpdateQuery(updateInsert3);
             sparql.commitTransaction();
         } catch (SPARQLException e) {
             LOGGER.error("Error while updating species of experiment " + experimentUri, e);

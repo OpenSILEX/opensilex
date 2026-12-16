@@ -151,7 +151,7 @@ OESO</rdfs:label>
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/security#hasGroup">
         <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Experiment"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
         <rdfs:range rdf:resource="http://www.opensilex.org/security#Group"/>
         <rdfs:comment xml:lang="en">Represent a group of account in OpenSILEX with some rights of use.</rdfs:comment>
         <rdfs:label xml:lang="en">Group</rdfs:label>
@@ -250,12 +250,65 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#belongsTo -->
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#belongsTo">
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Species"/>
         <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
-        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Genus"/>
         <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
     </owl:ObjectProperty>
     
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#fromAccession -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#fromAccession">
+        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#fromGeneticResource"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Accession"/>
+        <rdfs:comment xml:lang="en">Links a genetic resource (e.g. a plant material lot) to the accession it comes from.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie une ressource génétique (par exemple un lot de matériel végétal) à l&apos;accession dont elle provient.</rdfs:comment>
+        <rdfs:label xml:lang="en">from accession</rdfs:label>
+        <rdfs:label xml:lang="fr">issu de l&apos;accession</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#fromGeneticResource -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#fromGeneticResource">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:comment xml:lang="en">Links a genetic resource to a genetic resource it is derived from (e.g. a genome assembly to the strain it was sequenced from). Its sub-properties give more specific derivations (variety, accession, parents).</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie une ressource génétique à une ressource génétique dont elle dérive (par exemple un assemblage de génome à la souche séquencée). Ses sous-propriétés précisent la dérivation (variété, accession, parents).</rdfs:comment>
+        <rdfs:label xml:lang="en">derived from</rdfs:label>
+        <rdfs:label xml:lang="fr">dérivé de</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#fromSpecies -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#fromSpecies">
+        <terms:isReplacedBy rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasTaxon"/>
+        <rdfs:comment xml:lang="en">Deprecated: a species is a taxon, not a germplasm. Use hasTaxon.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Obsolète : une espèce est un taxon, pas un germplasm. Utiliser hasTaxon.</rdfs:comment>
+        <rdfs:label xml:lang="en">obsolete from species</rdfs:label>
+        <rdfs:label xml:lang="fr">obsolète issu de l&apos;espèce</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#fromVariety -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#fromVariety">
+        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#fromGeneticResource"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Variety"/>
+        <rdfs:comment xml:lang="en">Links a genetic resource (e.g. an accession) to the variety it comes from.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie une ressource génétique (par exemple une accession) à la variété dont elle provient.</rdfs:comment>
+        <rdfs:label xml:lang="en">from variety</rdfs:label>
+        <rdfs:label xml:lang="fr">issu de la variété</rdfs:label>
+    </owl:ObjectProperty>
+
 
 
     <!-- http://www.opensilex.org/vocabulary/oeso#hasAdministrativeContact -->
@@ -356,15 +409,45 @@ OESO</rdfs:label>
         <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#ScientificObject"/>
         <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
     </owl:ObjectProperty>
-    
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasGenus -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGenus">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Species"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Genus"/>
+        <rdfs:comment xml:lang="en">Links a species to its genus.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie une espèce à son genre.</rdfs:comment>
+        <rdfs:label xml:lang="en">has genus</rdfs:label>
+        <rdfs:label xml:lang="fr">a pour genre</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasGeneticResource -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGeneticResource">
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#ScientificObject"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:comment xml:lang="en">Links a scientific object to the genetic resource it comes from (plant material, strain, genome assembly...).</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie un objet scientifique à la ressource génétique dont il est issu (matériel végétal, souche, assemblage...).</rdfs:comment>
+        <rdfs:label xml:lang="en">genetic resource</rdfs:label>
+        <rdfs:label xml:lang="fr">ressource génétique</rdfs:label>
+    </owl:ObjectProperty>
+
 
 
     <!-- http://www.opensilex.org/vocabulary/oeso#hasGermplasm -->
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasGermplasm">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#ScientificObject"/>
-        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <terms:isReplacedBy rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasGeneticResource"/>
+        <rdfs:comment xml:lang="en">Deprecated: a scientific object can come from any genetic resource. Use hasGeneticResource.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Obsolète : un objet scientifique peut être issu de toute ressource génétique. Utiliser hasGeneticResource.</rdfs:comment>
+        <rdfs:label xml:lang="en">obsolete has germplasm</rdfs:label>
+        <rdfs:label xml:lang="fr">obsolète a pour germplasm</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:ObjectProperty>
     
 
@@ -378,32 +461,50 @@ OESO</rdfs:label>
     
 
 
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource -->
+
+    <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource">
+        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#fromGeneticResource"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <terms:replaces rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm"/>
+        <rdfs:comment xml:lang="en">Links a genetic resource to one of its parents (cross, selection). The sub-properties hasParentGermplasmM and hasParentGermplasmF give the male and female parents.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie une ressource génétique à l&apos;un de ses parents (croisement, sélection). Les sous-propriétés hasParentGermplasmM et hasParentGermplasmF désignent les parents mâle et femelle.</rdfs:comment>
+        <rdfs:label xml:lang="en">Parent</rdfs:label>
+        <rdfs:label xml:lang="fr">Parent</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
     <!-- http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm -->
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
-        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <terms:isReplacedBy rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource"/>
+        <rdfs:comment xml:lang="en">Deprecated: use hasParentGeneticResource.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Obsolète : utiliser hasParentGeneticResource.</rdfs:comment>
+        <rdfs:label xml:lang="en">obsolete parent germplasm</rdfs:label>
+        <rdfs:label xml:lang="fr">obsolète germplasm parent</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:ObjectProperty>
-    
+
 
 
     <!-- http://www.opensilex.org/vocabulary/oeso#hasParentGermplasmF -->
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasmF">
-        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
-        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
     </owl:ObjectProperty>
-    
+
 
 
     <!-- http://www.opensilex.org/vocabulary/oeso#hasParentGermplasmM -->
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasmM">
-        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
-        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
     </owl:ObjectProperty>
     
 
@@ -457,9 +558,20 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#hasTaxon -->
 
     <owl:ObjectProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasTaxon">
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#ScientificObject"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+                    <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#ScientificObject"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
+        <terms:replaces rdf:resource="http://www.opensilex.org/vocabulary/oeso#fromSpecies"/>
+        <rdfs:comment xml:lang="en">Links a genetic resource or a scientific object to its taxon (species or genus).</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Relie une ressource génétique ou un objet scientifique à son taxon (espèce ou genre).</rdfs:comment>
+        <rdfs:label xml:lang="en">taxon</rdfs:label>
+        <rdfs:label xml:lang="fr">taxon</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -954,7 +1066,7 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#fromInstitute -->
 
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#fromInstitute">
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
         <rdfs:range rdf:resource="xsd:string"/>
         <rdfs:label xml:lang="fr">de l&apos;institut</rdfs:label>
         <rdfs:label xml:lang="en">from institut</rdfs:label>
@@ -1004,6 +1116,20 @@ OESO</rdfs:label>
     
 
 
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasCode">
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <terms:replaces rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasId"/>
+        <rdfs:comment xml:lang="en">Identifier of a genetic resource in its source collection (accession number, strain number...).</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Identifiant d&apos;une ressource génétique dans sa collection d&apos;origine (numéro d&apos;accession, de souche...).</rdfs:comment>
+        <rdfs:label xml:lang="en">code</rdfs:label>
+        <rdfs:label xml:lang="fr">code</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- http://www.opensilex.org/vocabulary/oeso#hasCreationDate -->
 
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasCreationDate">
@@ -1043,10 +1169,14 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#hasId -->
 
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasId">
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
-        <rdfs:range rdf:resource="xsd:string"/>
+        <terms:isReplacedBy rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasCode"/>
+        <rdfs:comment xml:lang="en">Deprecated: use hasCode.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Obsolète : utiliser hasCode.</rdfs:comment>
+        <rdfs:label xml:lang="en">obsolete id</rdfs:label>
+        <rdfs:label xml:lang="fr">obsolète identifiant</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:DatatypeProperty>
-    
+
 
 
     <!-- http://www.opensilex.org/vocabulary/oeso#hasKeyword -->
@@ -1064,6 +1194,19 @@ OESO</rdfs:label>
     
 
 
+    <!-- http://www.opensilex.org/vocabulary/oeso#hasNCBIRefSeqAssemblyID -->
+
+    <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasNCBIRefSeqAssemblyID">
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GenomeAssembly"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">NCBI assembly accession of a genome assembly, e.g. GCA_000005845.2 (GenBank) or GCF_000005845.2 (RefSeq).</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Numéro d&apos;assemblage NCBI d&apos;un assemblage de génome, par exemple GCA_000005845.2 (GenBank) ou GCF_000005845.2 (RefSeq).</rdfs:comment>
+        <rdfs:label xml:lang="en">NCBI assembly accession</rdfs:label>
+        <rdfs:label xml:lang="fr">numéro d&apos;assemblage NCBI</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- http://www.opensilex.org/vocabulary/oeso#hasObjective -->
 
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasObjective"/>
@@ -1073,7 +1216,7 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#hasProductionYear -->
 
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasProductionYear">
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
     </owl:DatatypeProperty>
     
@@ -1119,7 +1262,11 @@ OESO</rdfs:label>
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#hasTaxonId">
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
         <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">External identifier of a taxon, prefixed by its source, e.g. &quot;NCBITaxon:562&quot; or &quot;TAXREF:129968&quot;.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Identifiant externe d&apos;un taxon, préfixé par sa source, par exemple « NCBITaxon:562 » ou « TAXREF:129968 ».</rdfs:comment>
+        <rdfs:label xml:lang="en">taxon identifier</rdfs:label>
+        <rdfs:label xml:lang="fr">identifiant de taxon</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -1174,7 +1321,7 @@ OESO</rdfs:label>
     <owl:DatatypeProperty rdf:about="http://www.opensilex.org/vocabulary/oeso#isPublic">
         <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
         <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Experiment"/>
-        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:domain rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
     </owl:DatatypeProperty>
     
@@ -1910,7 +2057,9 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#Accession -->
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#Accession">
-        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:label xml:lang="en">Accession</rdfs:label>
+        <rdfs:label xml:lang="fr">Accession</rdfs:label>
     </owl:Class>
     
 
@@ -1927,6 +2076,18 @@ OESO</rdfs:label>
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#AdministrativeDocument">
         <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Document"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#AnimalBreed -->
+
+    <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#AnimalBreed">
+        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:comment xml:lang="en">A population of domestic animals of the same species sharing inherited characteristics (breed).</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Une population d&apos;animaux domestiques d&apos;une même espèce partageant des caractères héréditaires (race).</rdfs:comment>
+        <rdfs:label xml:lang="en">Animal Breed</rdfs:label>
+        <rdfs:label xml:lang="fr">Race animale</rdfs:label>
     </owl:Class>
     
 
@@ -1977,16 +2138,6 @@ OESO</rdfs:label>
                 <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-    </owl:Class>
-    
-
-
-    <!-- http://www.opensilex.org/vocabulary/oeso#Breed -->
-
-    <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#Breed">
-        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
-        <rdfs:label xml:lang="en">Breed</rdfs:label>
-        <rdfs:label xml:lang="fr">Race</rdfs:label>
     </owl:Class>
     
 
@@ -2562,7 +2713,7 @@ OESO</rdfs:label>
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#GeneticResource">
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm"/>
+                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource"/>
                 <owl:someValuesFrom rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -2582,6 +2733,13 @@ OESO</rdfs:label>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.org/dc/terms/issued"/>
                 <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
                 <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
@@ -2591,7 +2749,7 @@ OESO</rdfs:label>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.w3.org/2004/02/skos/core#altLabel"/>
                 <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
-                <owl:onDataRange rdf:resource="xsd:string"/>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -2605,7 +2763,7 @@ OESO</rdfs:label>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#label"/>
                 <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
-                <owl:onDataRange rdf:resource="xsd:string"/>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -2626,14 +2784,14 @@ OESO</rdfs:label>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#fromInstitute"/>
                 <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-                <owl:onDataRange rdf:resource="xsd:string"/>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasId"/>
+                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasCode"/>
                 <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-                <owl:onDataRange rdf:resource="xsd:string"/>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
@@ -2650,13 +2808,12 @@ OESO</rdfs:label>
                 <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#comment"/>
-                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
-                <owl:onDataRange rdf:resource="xsd:string"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
+        <terms:replaces rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:comment xml:lang="en">A genetic resource is a specific biological entity that carries genetic information and is associated with a taxonomic rank that determines its classification, without being confused with that rank.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Une ressource génétique est une entité biologique concrète porteuse d&apos;information génétique, rattachée à un rang taxonomique qui en détermine la classification, sans se confondre avec lui.</rdfs:comment>
+        <rdfs:label xml:lang="en">Genetic resource</rdfs:label>
+        <rdfs:label xml:lang="fr">Ressource génétique</rdfs:label>
     </owl:Class>
     
 
@@ -2665,8 +2822,8 @@ OESO</rdfs:label>
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#GenomeAssembly">
         <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:label xml:lang="fr">Assemblage génomique</rdfs:label>
         <rdfs:label xml:lang="en">Genome assembly</rdfs:label>
-        <rdfs:label xml:lang="fr">Genome assemblé</rdfs:label>
     </owl:Class>
     
 
@@ -2684,9 +2841,11 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#Germplasm -->
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#Germplasm">
+        <terms:isReplacedBy rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm"/>
+                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasParentGeneticResource"/>
                 <owl:someValuesFrom rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
             </owl:Restriction>
         </rdfs:subClassOf>
@@ -2760,7 +2919,7 @@ OESO</rdfs:label>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasId"/>
+                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasCode"/>
                 <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
                 <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
@@ -2927,7 +3086,6 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#Kingdom -->
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#Kingdom">
-        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
         <rdfs:label xml:lang="en">Kingdom</rdfs:label>
         <rdfs:label xml:lang="fr">Règne</rdfs:label>
     </owl:Class>
@@ -2990,6 +3148,18 @@ OESO</rdfs:label>
         <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
     </owl:Class>
     
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#PlantMaterialLot -->
+
+    <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#PlantMaterialLot">
+        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+        <rdfs:comment xml:lang="en">A lot of plant material (seeds, plants, cuttings...) coming from an accession.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Un lot de matériel végétal (semences, plants, boutures...) issu d&apos;une accession.</rdfs:comment>
+        <rdfs:label xml:lang="en">Plant material lot</rdfs:label>
+        <rdfs:label xml:lang="fr">Lot de matériel végétal</rdfs:label>
+    </owl:Class>
+
 
 
     <!-- http://www.opensilex.org/vocabulary/oeso#Population -->
@@ -3160,6 +3330,13 @@ OESO</rdfs:label>
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#ScientificObject">
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasTaxon"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasFactorLevel"/>
                 <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
                 <owl:onClass rdf:resource="http://www.opensilex.org/vocabulary/oeso#FactorLevel"/>
@@ -3256,10 +3433,21 @@ OESO</rdfs:label>
     
 
 
+    <!-- http://www.opensilex.org/vocabulary/oeso#SeedLot -->
+
+    <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#SeedLot">
+        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#PlantMaterialLot"/>
+        <rdfs:comment xml:lang="en">A plant material lot made of seeds.</rdfs:comment>
+        <rdfs:comment xml:lang="fr">Un lot de matériel végétal composé de semences.</rdfs:comment>
+        <rdfs:label xml:lang="en">Seed Lot</rdfs:label>
+        <rdfs:label xml:lang="fr">Lot de semence</rdfs:label>
+    </owl:Class>
+
+
+
     <!-- http://www.opensilex.org/vocabulary/oeso#Species -->
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#Species">
-        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
         <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Taxon"/>
     </owl:Class>
     
@@ -3321,8 +3509,8 @@ OESO</rdfs:label>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.opensilex.org/vocabulary/oeso#hasTaxonId"/>
-                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:maxQualifiedCardinality>
-                <owl:onDataRange rdf:resource="xsd:string"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">0</owl:minQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">A named group of organisms in a biological classification. The taxonomic rank is given by the subclass (Species, Genus).</rdfs:comment>
@@ -3601,7 +3789,7 @@ OESO</rdfs:label>
     <!-- http://www.opensilex.org/vocabulary/oeso#Variety -->
 
     <owl:Class rdf:about="http://www.opensilex.org/vocabulary/oeso#Variety">
-        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#GeneticResource"/>
+        <rdfs:subClassOf rdf:resource="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
         <rdfs:label xml:lang="en">Variety</rdfs:label>
         <rdfs:label xml:lang="fr">Variété</rdfs:label>
     </owl:Class>
@@ -4179,6 +4367,74 @@ If values are not provided for the following Observation properties, they may be
     
 
 
+    <!-- Kingdoms: closed list of the individuals of oeso:Kingdom, each mapped to its NCBI Taxonomy node. -->
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#Animalia -->
+
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Animalia">
+        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_33208"/>
+        <rdfs:label xml:lang="en">Animalia</rdfs:label>
+        <rdfs:label xml:lang="fr">Animaux</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#Archaea -->
+
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Archaea">
+        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_2157"/>
+        <rdfs:label xml:lang="en">Archaea</rdfs:label>
+        <rdfs:label xml:lang="fr">Archées</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#Bacteria -->
+
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Bacteria">
+        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_2"/>
+        <rdfs:label xml:lang="en">Bacteria</rdfs:label>
+        <rdfs:label xml:lang="fr">Bactéries</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#Fungi -->
+
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Fungi">
+        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_4751"/>
+        <rdfs:label xml:lang="en">Fungi</rdfs:label>
+        <rdfs:label xml:lang="fr">Champignons</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#Plantae -->
+
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Plantae">
+        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_33090"/>
+        <rdfs:label xml:lang="en">Plantae</rdfs:label>
+        <rdfs:label xml:lang="fr">Plantes</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
+    <!-- http://www.opensilex.org/vocabulary/oeso#Viruses -->
+
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Viruses">
+        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_10239"/>
+        <rdfs:label xml:lang="en">Viruses</rdfs:label>
+        <rdfs:label xml:lang="fr">Virus</rdfs:label>
+    </owl:NamedIndividual>
+
+
+
     <!-- http://purl.org/dc/elements/1.1/description -->
 
     <owl:NamedIndividual rdf:about="http://purl.org/dc/elements/1.1/description"/>
@@ -4309,24 +4565,6 @@ If values are not provided for the following Observation properties, they may be
     
 
 
-    <!-- http://www.opensilex.org/vocabulary/oeso#Animalia -->
-
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Animalia">
-        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
-        <rdfs:label xml:lang="en">Animalia</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- http://www.opensilex.org/vocabulary/oeso#Archaea -->
-
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Archaea">
-        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
-        <rdfs:label xml:lang="en">Archaea</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- http://www.opensilex.org/vocabulary/oeso#Archive -->
 
     <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Archive"/>
@@ -4336,15 +4574,6 @@ If values are not provided for the following Observation properties, they may be
     <!-- http://www.opensilex.org/vocabulary/oeso#Area -->
 
     <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Area"/>
-    
-
-
-    <!-- http://www.opensilex.org/vocabulary/oeso#Bacteria -->
-
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Bacteria">
-        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
-        <rdfs:label xml:lang="en">Bacteria</rdfs:label>
-    </owl:NamedIndividual>
     
 
 
@@ -4495,15 +4724,6 @@ If values are not provided for the following Observation properties, they may be
     
 
 
-    <!-- http://www.opensilex.org/vocabulary/oeso#Fungi -->
-
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Fungi">
-        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
-        <rdfs:label xml:lang="en">Fungi</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- http://www.opensilex.org/vocabulary/oeso#GasSensor -->
 
     <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#GasSensor"/>
@@ -4512,7 +4732,9 @@ If values are not provided for the following Observation properties, they may be
 
     <!-- http://www.opensilex.org/vocabulary/oeso#Germplasm -->
 
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Germplasm"/>
+    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Germplasm">
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    </owl:NamedIndividual>
     
 
 
@@ -4603,15 +4825,6 @@ If values are not provided for the following Observation properties, they may be
     <!-- http://www.opensilex.org/vocabulary/oeso#Operator -->
 
     <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Operator"/>
-    
-
-
-    <!-- http://www.opensilex.org/vocabulary/oeso#Plantae -->
-
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Plantae">
-        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
-        <rdfs:label xml:lang="en">Plantae</rdfs:label>
-    </owl:NamedIndividual>
     
 
 
@@ -4786,15 +4999,6 @@ If values are not provided for the following Observation properties, they may be
     <!-- http://www.opensilex.org/vocabulary/oeso#Vector -->
 
     <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Vector"/>
-    
-
-
-    <!-- http://www.opensilex.org/vocabulary/oeso#Viruses -->
-
-    <owl:NamedIndividual rdf:about="http://www.opensilex.org/vocabulary/oeso#Viruses">
-        <rdf:type rdf:resource="http://www.opensilex.org/vocabulary/oeso#Kingdom"/>
-        <rdfs:label xml:lang="en">Viruses</rdfs:label>
-    </owl:NamedIndividual>
     
 
 
@@ -5332,6 +5536,9 @@ If values are not provided for the following Observation properties, they may be
     <!-- http://xmlns.com/foaf/0.1/Organization -->
 
     <owl:NamedIndividual rdf:about="http://xmlns.com/foaf/0.1/Organization"/>
+    
+
+
     <rdf:Description>
         <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
     </rdf:Description>
@@ -5699,7 +5906,7 @@ Can define a zone in the physical or theoretical sense</rdfs:comment>
         <rdfs:label xml:lang="fr">Zone de sol</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#Species">
-        <rdfs:label xml:lang="fr">Espèces</rdfs:label>
+        <rdfs:label xml:lang="fr">Espèce</rdfs:label>
         <rdfs:label xml:lang="en">Species</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#Station">
@@ -5816,10 +6023,6 @@ Can define a zone in the physical or theoretical sense</rdfs:comment>
         <rdfs:comment xml:lang="fr">Modèle constructeur de l&apos;appareil</rdfs:comment>
         <rdfs:label xml:lang="en">Model</rdfs:label>
         <rdfs:label xml:lang="fr">Modèle</rdfs:label>
-    </rdf:Description>
-    <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasm">
-        <rdfs:label xml:lang="en">Parent</rdfs:label>
-        <rdfs:label xml:lang="fr">Parent</rdfs:label>
     </rdf:Description>
     <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#hasParentGermplasmF">
         <rdfs:label xml:lang="en">Parent F</rdfs:label>
@@ -6022,7 +6225,7 @@ Used in OpenSILEX for group things</rdfs:comment>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
         <owl:members rdf:parseType="Collection">
             <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#Accession"/>
-            <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#Breed"/>
+            <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#AnimalBreed"/>
             <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#GenomeAssembly"/>
             <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#Strain"/>
             <rdf:Description rdf:about="http://www.opensilex.org/vocabulary/oeso#Variety"/>

@@ -28,10 +28,10 @@ import java.util.List;
 )
 public class TaxonModel extends SPARQLResourceModel implements ClassURIGenerator<TaxonModel> {
     /**
-     * Named graph of the taxa. "germplasm" is the graph of the existing species: keeping it means no data
-     * to move. To use a dedicated graph, the migration must move the existing species into it.
+     * Named graph of the taxa, separate from the genetic resources: a taxon is not a genetic resource.
+     * The existing species are moved here from the former "germplasm" graph by the GeneticResourceGraphMigration.
      */
-    public static final String GRAPH = "germplasm";
+    public static final String GRAPH = "taxon";
 
     @SPARQLProperty(ontology = RDFS.class, property = "label", required = true)
     private SPARQLLabel label;

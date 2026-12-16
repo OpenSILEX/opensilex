@@ -67,6 +67,12 @@
             <artifactId>opensilex-sparql</artifactId>
             <version>${revision}</version>
         </dependency>
+        <!-- SHACL validation of genetic resources -->
+        <dependency>
+            <groupId>org.eclipse.rdf4j</groupId>
+            <artifactId>rdf4j-shacl</artifactId>
+            <version>${rdf4j.version}</version>
+        </dependency>
         <!-- OpenSilex SPARQL test -->
         <dependency>
             <groupId>org.opensilex</groupId>

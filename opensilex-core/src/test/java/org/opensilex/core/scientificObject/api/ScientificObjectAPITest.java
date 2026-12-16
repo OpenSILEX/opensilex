@@ -51,6 +51,8 @@ import org.opensilex.core.location.api.LocationObservationDTO;
 import org.opensilex.core.location.bll.LocationLogic;
 import org.opensilex.core.location.dal.LocationObservationCollectionModel;
 import org.opensilex.core.location.dal.LocationObservationDAO;
+import org.opensilex.core.taxon.api.TaxonCreationDTO;
+import org.opensilex.core.taxon.dal.TaxonDAO;
 import org.opensilex.core.ontology.Oeso;
 import org.opensilex.core.ontology.api.RDFObjectRelationDTO;
 import org.opensilex.core.position.api.PositionAPI;
@@ -159,7 +161,10 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
 
     private int soCount = 1;
     private URI experiment;
+    /** Species (a taxon) of the germplasm below; it becomes the species of the experiment. */
     private URI speciesUri;
+    /** Germplasm (a variety) linked to the scientific objects. */
+    private URI germplasmUri;
 
     private final DataAPITest dataApi = new DataAPITest();
     private final VariableApiTest variableApi = new VariableApiTest();
@@ -174,12 +179,16 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
     public void beforeTest() throws Exception {
         final Response postResultXP = getJsonPostResponseAsAdmin(target(ExperimentAPITest.createPath), ExperimentAPITest.getCreationDTO());
         assertEquals(Status.CREATED.getStatusCode(), postResultXP.getStatus());
-        final Response postResultGermplasm = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), GermplasmAPITest.getCreationSpeciesDTO());
+        // a species is a taxon: it is created with the taxon service
+        final Response postResultSpecies = getJsonPostResponseAsAdmin(target(GermplasmAPITest.TAXA_PATH), GermplasmAPITest.getCreationTaxonSpeciesDTO());
+        assertEquals(Status.CREATED.getStatusCode(), postResultSpecies.getStatus());
+        speciesUri = extractUriFromResponse(postResultSpecies);
+        final Response postResultGermplasm = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), GermplasmAPITest.getCreationVarietyDTO(speciesUri));
         assertEquals(Status.CREATED.getStatusCode(), postResultGermplasm.getStatus());
 
         // ensure that the result is a well-formed URI, else throw exception
         experiment = extractUriFromResponse(postResultXP);
-        speciesUri = extractUriFromResponse(postResultGermplasm);
+        germplasmUri = extractUriFromResponse(postResultGermplasm);
         final Response getResultXP = getJsonGetByUriResponseAsAdmin(target(ExperimentAPITest.uriPath), experiment.toString());
         assertEquals(Status.OK.getStatusCode(), getResultXP.getStatus());
     }
@@ -193,8 +202,10 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
             sparql.clearGraph(experiment);
         }
 
-        final Response delResultGermplasm = getDeleteByUriResponse(target(GermplasmAPITest.deletePath), speciesUri.toString());
+        final Response delResultGermplasm = getDeleteByUriResponse(target(GermplasmAPITest.deletePath), germplasmUri.toString());
         assertEquals(Response.Status.OK.getStatusCode(), delResultGermplasm.getStatus());
+        // the experiment still cites the species: the DAO deletes it without the "is used" check of the service
+        new TaxonDAO(getSparqlService()).delete(speciesUri);
 
         experiment = null;
     }
@@ -254,8 +265,8 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
 
         if (withGermplasm) {
             RDFObjectRelationDTO germplasmRelation = new RDFObjectRelationDTO();
-            germplasmRelation.setProperty(new URI(Oeso.hasGermplasm.getURI()));
-            germplasmRelation.setValue(speciesUri.toString());
+            germplasmRelation.setProperty(new URI(Oeso.hasGeneticResource.getURI()));
+            germplasmRelation.setValue(germplasmUri.toString());
             List<RDFObjectRelationDTO> relationList = new ArrayList<>();
             relationList.add(germplasmRelation);
             dto.setRelations(relationList);
@@ -292,7 +303,7 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
 
     /**
      * Tests the automatic update of the species in an experiment based on their scientific objects.
-     * This test needs the "hasGermplasm" restriction on scientific objects to work, thus the ontology
+     * This test needs the "hasGeneticResource" restriction on scientific objects to work, thus the ontology
      * "germplasmRestriction" is added.
      *
      */
@@ -328,7 +339,7 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
     }
 
     /**
-     * Tests that creating a scientific object with a germplasm fails when the "hasGermplasm" restriction is not present
+     * Tests that creating a scientific object with a germplasm fails when the "hasGeneticResource" restriction is not present
      * in the ontology
      *
      */
@@ -337,6 +348,55 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
         ScientificObjectCreationDTO scientificObjectDTO = getCreationDTO(false, false, true);
         final Response postResult = getJsonPostResponseAsAdmin(target(createPath), scientificObjectDTO);
         assertEquals(Status.BAD_REQUEST.getStatusCode(), postResult.getStatus());
+    }
+
+    private static RDFObjectRelationDTO taxonRelation(URI taxon) throws Exception {
+        return new RDFObjectRelationDTO(new URI(Oeso.hasTaxon.getURI()), taxon.toString(), false);
+    }
+
+    /**
+     * A taxon given directly on a scientific object becomes a species of its experiment.
+     */
+    @Test
+    public void testTaxonOfScientificObjectIsASpeciesOfTheExperiment() throws Exception {
+        ScientificObjectCreationDTO scientificObjectDTO = getCreationDTO(false, false, false);
+        scientificObjectDTO.setRelations(List.of(taxonRelation(speciesUri)));
+        final Response postResult = getJsonPostResponseAsAdmin(target(createPath), scientificObjectDTO);
+        assertEquals(Status.CREATED.getStatusCode(), postResult.getStatus());
+
+        ExperimentGetDTO experimentGetDTO = retrieveExperiment(experiment);
+        assertEquals(1, experimentGetDTO.getSpecies().size());
+        assertTrue(SPARQLDeserializers.compareURIs(experimentGetDTO.getSpecies().get(0), speciesUri));
+    }
+
+    /**
+     * When a scientific object gives a taxon and a genetic resource, they must agree.
+     */
+    @Test
+    public void testTaxonOfScientificObjectMustBeTheTaxonOfItsGeneticResource() throws Exception {
+        URI germplasmRestrictionOntologyGraphUri = new URI(GERMPLASM_RESTRICTION_ONTOLOGY_GRAPH);
+        getSparqlService().loadOntology(germplasmRestrictionOntologyGraphUri,
+                OpenSilex.getResourceAsStream(GERMPLASM_RESTRICTION_ONTOLOGY_PATH.toString()), Lang.RDFXML);
+        TaxonCreationDTO otherSpeciesDTO = GermplasmAPITest.getCreationTaxonSpeciesDTO();
+        otherSpeciesDTO.setName("Otherus speciesus");
+        URI otherSpecies = extractUriFromResponse(getJsonPostResponseAsAdmin(target(GermplasmAPITest.TAXA_PATH), otherSpeciesDTO));
+        try {
+            ScientificObjectCreationDTO wrongDTO = getCreationDTO(false, false, true);
+            wrongDTO.setRelations(new ArrayList<>(wrongDTO.getRelations()));
+            wrongDTO.getRelations().add(taxonRelation(otherSpecies));
+            final Response wrongResult = getJsonPostResponseAsAdmin(target(createPath), wrongDTO);
+            assertEquals(Status.BAD_REQUEST.getStatusCode(), wrongResult.getStatus());
+            assertTrue(wrongResult.readEntity(String.class).contains("is not the taxon of its genetic resource"));
+
+            ScientificObjectCreationDTO rightDTO = getCreationDTO(false, false, true);
+            rightDTO.setRelations(new ArrayList<>(rightDTO.getRelations()));
+            rightDTO.getRelations().add(taxonRelation(speciesUri));
+            final Response rightResult = getJsonPostResponseAsAdmin(target(createPath), rightDTO);
+            assertEquals(Status.CREATED.getStatusCode(), rightResult.getStatus());
+        } finally {
+            new TaxonDAO(getSparqlService()).delete(otherSpecies);
+            getSparqlService().clearGraph(germplasmRestrictionOntologyGraphUri);
+        }
     }
 
     private ExperimentGetDTO retrieveExperiment(URI experimentUri) throws Exception {
@@ -1273,8 +1333,8 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
         osModel.setTypeLabel(new SPARQLLabel("ScientificObject","en"));
 
         SPARQLModelRelation germplasmRelation = new SPARQLModelRelation();
-        germplasmRelation.setProperty(Oeso.hasGermplasm);
-        germplasmRelation.setValue(speciesUri.toString());
+        germplasmRelation.setProperty(Oeso.hasGeneticResource);
+        germplasmRelation.setValue(germplasmUri.toString());
 
         SPARQLModelRelation replicationRelation = new SPARQLModelRelation();
         replicationRelation.setProperty(Oeso.hasReplication);
@@ -1308,7 +1368,7 @@ public class ScientificObjectAPITest extends AbstractMongoIntegrationTest {
         //build params
         ArrayList<URI> propsList= new ArrayList<>();
         propsList.add(new URI("vocabulary:hasFactorLevel"));
-        propsList.add(new URI("vocabulary:hasGermplasm"));
+        propsList.add(new URI("vocabulary:hasGeneticResource"));
         propsList.add(new URI("vocabulary:hasReplication"));
 
         Map<String, Object> paramsShp = new HashMap<>() {{

@@ -8,10 +8,12 @@ import org.junit.Before;
 import org.junit.Test;
 import org.opensilex.OpenSilex;
 import org.opensilex.core.AbstractMongoIntegrationTest;
+import org.opensilex.core.germplasm.bll.GermplasmLogic;
 import org.opensilex.core.germplasm.dal.GermplasmDAO;
 import org.opensilex.core.germplasm.dal.GermplasmModel;
 import org.opensilex.core.group.GroupAPITest;
 import org.opensilex.core.ontology.Oeso;
+import org.opensilex.core.taxon.dal.TaxonModel;
 import org.opensilex.integration.test.ServiceDescription;
 import org.opensilex.security.account.api.AccountAPITest;
 import org.opensilex.security.account.api.AccountCreationDTO;
@@ -46,6 +48,8 @@ public class GermplasmAccessApiTest extends AbstractMongoIntegrationTest {
     private URI user1Uri = null;
     private URI user2Uri = null;
     private URI groupUri = null;
+    /** Species (a taxon) of every germplasm of these tests: the germplasms are varieties. */
+    private URI speciesUri = null;
     private final AccountDAO accountDAO = new AccountDAO(getSparqlService());
 
     private static final String GERMPLASM_ADMIN_PUBLIC_ATTRIBUTE = "Germplasm Admin Public Attribute";
@@ -96,10 +100,11 @@ public class GermplasmAccessApiTest extends AbstractMongoIntegrationTest {
         return dto;
     }
 
-    private static GermplasmCreationDTO makeGermplasmCreationDTO(String name, Map<String, String> attributes, List<URI> groups, boolean isPublic) {
+    private GermplasmCreationDTO makeGermplasmCreationDTO(String name, Map<String, String> attributes, List<URI> groups, boolean isPublic) {
         var dto = new GermplasmCreationDTO();
         dto.setName(name);
-        dto.setRdfType(URI.create(Oeso.Species.getURI()));
+        dto.setRdfType(URI.create(Oeso.Variety.getURI()));
+        dto.setSpecies(speciesUri);
         dto.setIsPublic(isPublic);
         dto.setGroups(groups);
         dto.setMetadata(attributes);
@@ -110,6 +115,7 @@ public class GermplasmAccessApiTest extends AbstractMongoIntegrationTest {
         var dto = new GermplasmUpdateDTO();
         dto.setUri(base.getUri().toString());
         dto.setRdfType(base.getRdfType());
+        dto.setSpecies(base.getSpecies());
         dto.setName(newName);
         dto.setDescription(base.getDescription());
         dto.setIsPublic(base.getIsPublic());
@@ -145,6 +151,8 @@ public class GermplasmAccessApiTest extends AbstractMongoIntegrationTest {
         user2Uri = post(AccountAPITest.create, makeAccountCreationDTO(USER_2), null);
         var profileUri = post(ProfileAPITest.create, makeProfileCreationDTO(List.of(GermplasmAPI.CREDENTIAL_GERMPLASM_MODIFICATION_ID)), null);
         groupUri = post(GroupAPITest.create, makeGroupCreationDTO(Map.of(user1Uri, profileUri, user2Uri, profileUri)), null);
+        speciesUri = extractUriFromResponse(getJsonPostResponseAsAdmin(
+                target(BaseGermplasmAPITest.TAXA_PATH), BaseGermplasmAPITest.getCreationTaxonSpeciesDTO()));
 
         createGermplasms();
     }
@@ -178,6 +186,7 @@ public class GermplasmAccessApiTest extends AbstractMongoIntegrationTest {
         // Must manually delete users to keep the admin account between tests
         accountDAO.delete(user1Uri, getOpensilex());
         accountDAO.delete(user2Uri, getOpensilex());
+        GermplasmLogic.clearCaches();
     }
 
     @Override
@@ -186,7 +195,8 @@ public class GermplasmAccessApiTest extends AbstractMongoIntegrationTest {
                 GroupUserProfileModel.class,
                 GroupModel.class,
                 ProfileModel.class,
-                GermplasmModel.class
+                GermplasmModel.class,
+                TaxonModel.class
         );
     }
 

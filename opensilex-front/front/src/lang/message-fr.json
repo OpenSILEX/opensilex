@@ -804,6 +804,8 @@
         }
     },
     "credential-groups": {
+        "genetic-resources": "Ressources génétiques",
+        "taxon": "Taxons",
         "experiments": "Expérimentations",
         "groups": "Groupes",
         "profiles": "Profiles",

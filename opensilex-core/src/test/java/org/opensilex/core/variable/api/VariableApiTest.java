@@ -14,6 +14,7 @@ import org.opensilex.core.data.dal.DataDaoV2;
 import org.opensilex.core.germplasm.api.GermplasmAPITest;
 import org.opensilex.core.germplasm.api.GermplasmCreationDTO;
 import org.opensilex.core.germplasm.dal.GermplasmModel;
+import org.opensilex.core.taxon.api.TaxonCreationDTO;
 import org.opensilex.core.ontology.Oeso;
 import org.opensilex.core.provenance.dal.ProvenanceDAO;
 import org.opensilex.core.species.dal.SpeciesModel;
@@ -87,8 +88,10 @@ public class VariableApiTest extends AbstractMongoIntegrationTest {
         assertEquals(Response.Status.CREATED.getStatusCode(), postEntityResult.getStatus());
         entity.setUri(extractUriFromResponse(postEntityResult));
 
-        // create a germplasm to use as InterestEntity
-        germplasm = GermplasmAPITest.getCreationSpeciesDTO();
+        // create a germplasm to use as InterestEntity: a variety of a species (the species is a taxon)
+        final Response postSpeciesResult = getJsonPostResponseAsAdmin(target(GermplasmAPITest.TAXA_PATH), GermplasmAPITest.getCreationTaxonSpeciesDTO());
+        assertEquals(Response.Status.CREATED.getStatusCode(), postSpeciesResult.getStatus());
+        germplasm = GermplasmAPITest.getCreationVarietyDTO(extractUriFromResponse(postSpeciesResult));
         final Response postGermplasmResult = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), germplasm);
         assertEquals(Response.Status.CREATED.getStatusCode(), postGermplasmResult.getStatus());
         germplasm.setUri(extractUriFromResponse(postGermplasmResult).toString());
@@ -366,25 +369,23 @@ public class VariableApiTest extends AbstractMongoIntegrationTest {
      */
     public void testCreateWithSpeciesOK() throws Exception {
 
-        // create species and ensure that creation was OK
-        GermplasmCreationDTO species1 = GermplasmAPITest.getCreationSpeciesDTO();
-        species1.setName("species_testCreateWithSpeciesOK_1");
-        species1.setUri(GERMPLASM_URI_1);
-        Response postGermplasmResult = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), species1);
+        // create species (taxa) and ensure that creation was OK
+        TaxonCreationDTO species1 = GermplasmAPITest.getCreationTaxonSpeciesDTO();
+        species1.setUri(URI.create(GERMPLASM_URI_1));
+        Response postGermplasmResult = getJsonPostResponseAsAdmin(target(GermplasmAPITest.TAXA_PATH), species1);
         assertEquals(Response.Status.CREATED.getStatusCode(), postGermplasmResult.getStatus());
 
-        GermplasmCreationDTO species2 = GermplasmAPITest.getCreationSpeciesDTO();
-        species2.setName("species_testCreateWithSpeciesOK_2");
-        species2.setUri(GERMPLASM_URI_2);
-        postGermplasmResult = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), species2);
+        TaxonCreationDTO species2 = GermplasmAPITest.getCreationTaxonSpeciesDTO();
+        species2.setUri(URI.create(GERMPLASM_URI_2));
+        postGermplasmResult = getJsonPostResponseAsAdmin(target(GermplasmAPITest.TAXA_PATH), species2);
         assertEquals(Response.Status.CREATED.getStatusCode(), postGermplasmResult.getStatus());
 
         // create variable with species -> should be CREATED
         VariableCreationDTO dto = getCreationDto();
         dto.setUri(URI.create("test:variable_testCreateWithSpeciesOK"));
         dto.setSpecies(Arrays.asList(
-                URI.create(species1.getUri()),
-                URI.create(species2.getUri()))
+                species1.getUri(),
+                species2.getUri())
         );
 
         Response postResult = getJsonPostResponseAsAdmin(target(createPath), dto);
@@ -427,20 +428,18 @@ public class VariableApiTest extends AbstractMongoIntegrationTest {
     public void testFailWithGermplasmWithoutSpeciesType() throws Exception {
 
         // create variety and associated germplasm
-        GermplasmCreationDTO speciesOfVariety = new GermplasmCreationDTO();
-        speciesOfVariety.setName("speciesOfVariety");
-        speciesOfVariety.setRdfType(URI.create(Oeso.Species.getURI()));
-        speciesOfVariety.setUri("test:speciesOfVariety");
+        TaxonCreationDTO speciesOfVariety = GermplasmAPITest.getCreationTaxonSpeciesDTO();
+        speciesOfVariety.setUri(URI.create("test:speciesOfVariety"));
 
-        // ensure species was created
-        Response postSpeciesResponse = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), speciesOfVariety);
+        // ensure species (a taxon) was created
+        Response postSpeciesResponse = getJsonPostResponseAsAdmin(target(GermplasmAPITest.TAXA_PATH), speciesOfVariety);
         assertEquals(Response.Status.CREATED.getStatusCode(), postSpeciesResponse.getStatus());
 
         GermplasmCreationDTO variety = new GermplasmCreationDTO();
         variety.setName("variety");
         variety.setRdfType(URI.create(Oeso.Germplasm.toString()));
         variety.setUri("test:test_variety");
-        variety.setSpecies(URI.create(speciesOfVariety.getUri()));
+        variety.setSpecies(speciesOfVariety.getUri());
 
         // ensure variety was created
         Response postVarietyResponse = getJsonPostResponseAsAdmin(target(GermplasmAPITest.createPath), variety);

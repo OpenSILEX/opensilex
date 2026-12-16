@@ -218,7 +218,7 @@ public class BrAPIv1ObservationDTO {
                 uriLabels.get(0).getType(), new URI(Oeso.ScientificObject.getURI())
         )){
             ScientificObjectModel objectModel = scientificObjectLogic.getObjectByURI(dataModel.getTarget(), expeModel.getUri(), currentUser);
-            List<SPARQLModelRelation> germplasms = objectModel.getRelations(Oeso.hasGermplasm).distinct().toList();
+            List<SPARQLModelRelation> germplasms = objectModel.getRelations(Oeso.hasGeneticResource).distinct().toList();
             if (!germplasms.isEmpty()){
                 GermplasmModel germplasmModel = germplasmDAO.get(new URI(germplasms.get(0).getValue()), currentUser, false);
                 if (SPARQLDeserializers.compareURIs(germplasmModel.getType(), BrAPIv1AccessionWarning.ACCESSION_URI)) {

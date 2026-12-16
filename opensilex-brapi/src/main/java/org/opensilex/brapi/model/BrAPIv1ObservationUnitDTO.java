@@ -332,7 +332,7 @@ public class BrAPIv1ObservationUnitDTO {
             }
         }
 
-        Set<SPARQLModelRelation> germplasms = model.getRelations(Oeso.hasGermplasm).collect(Collectors.toSet());
+        Set<SPARQLModelRelation> germplasms = model.getRelations(Oeso.hasGeneticResource).collect(Collectors.toSet());
         if (germplasms.size() == 1){
             for (SPARQLModelRelation germplasm:germplasms) {
                 GermplasmModel germplasmModel = germplasmDAO.get(new URI(germplasm.getValue()), currentUser, false);

@@ -47,6 +47,11 @@ import java.util.stream.Collectors;
 
 public class GermplasmLogic {
 
+    /**
+     * Error returned when a species is sent to the germplasm service: a species is now a taxon.
+     */
+    public static final String SPECIES_IS_A_TAXON_MESSAGE = "A species is a taxon, not a germplasm: use POST /core/taxa";
+
     private final GermplasmDAO dao;
     private final GroupDAO groupDao;
     private final SPARQLService sparql;
@@ -63,6 +68,16 @@ public class GermplasmLogic {
     private static final Cache<GermplasmLogic.KeyGermplasm, GermplasmModel> cacheGermplasm = Caffeine.newBuilder()
             .expireAfterWrite(10, TimeUnit.MINUTES)
             .build();
+
+    /**
+     * Empty the static caches (coherency, types, germplasm). They are shared by every instance of the JVM:
+     * the tests call this method so that an answer computed in one test does not leak into the next one.
+     */
+    public static void clearCaches() {
+        cache.invalidateAll();
+        cacheType.invalidateAll();
+        cacheGermplasm.invalidateAll();
+    }
 
     public GermplasmLogic(SPARQLService sparql, MongoDBServiceV2 nosql, AccountModel currentUser) {
         this.dao = new GermplasmDAO(sparql, nosql);
@@ -208,6 +223,7 @@ public class GermplasmLogic {
         }
 
         checkUserAccess(germplasmModels, errors);
+        rejectSpecies(germplasmModels, errors);
         globalFormatValidation(germplasmModels, errors);
         validateTypes(germplasmModels, errors);
         validateGermplasmDependenciesExists(germplasmModels, errors);
@@ -260,6 +276,22 @@ public class GermplasmLogic {
     }
 
     /**
+     * A species is a taxon, not a germplasm: it is refused here (one error per germplasm, so per line for an import)
+     * and must be created with the taxon service.
+     */
+    private void rejectSpecies(List<GermplasmModel> germplasmModels, MultipleErrorObjectList<MultipleCreateUpdateErrorObject, GermplasmModel> errors) {
+        germplasmModels.forEach(germplasmModel -> {
+            if (isSpeciesType(germplasmModel.getType())) {
+                errors.addError(germplasmModel, SPECIES_IS_A_TAXON_MESSAGE);
+            }
+        });
+    }
+
+    private static boolean isSpeciesType(URI type) {
+        return type != null && SPARQLDeserializers.compareURIs(type.toString(), Oeso.Species.getURI());
+    }
+
+    /**
      * @param germplasmModels to check if they are not already in the database
      * @param errors map in which to put the errors
      */
@@ -288,8 +320,10 @@ public class GermplasmLogic {
      * @param errors map in which to put the errors. Error format : key = germplasm URI, value = error message (explaining which type doesn't exist)
      */
     private void validateTypes(List<GermplasmModel> germplasmModels, MultipleErrorObjectList<MultipleCreateUpdateErrorObject, GermplasmModel> errors) {
+        // Species are already reported by rejectSpecies
         Set<URI> uniqueTypes = germplasmModels.stream()
                 .map(GermplasmModel::getType)
+                .filter(type -> !isSpeciesType(type))
                 .collect(Collectors.toSet());
 
         Set<URI> nonExistingTypes = new HashSet<>();
@@ -421,7 +455,10 @@ public class GermplasmLogic {
 
         for (GermplasmModel germplasmModel : germplasmModels) {
 
-            if (SPARQLDeserializers.compareURIs(germplasmModel.getType().toString(), Oeso.Species.getURI())) { break; }
+            if (germplasmModel.getType() == null || isSpeciesType(germplasmModel.getType())) {
+                // already reported by globalFormatValidation or rejectSpecies
+                continue;
+            }
             else {
                 if (germplasmModel.getSpecies() == null && germplasmModel.getVariety() == null && germplasmModel.getAccession() == null) {
                     String typeOfGermplasmMissing = messages.getOrDefault(SPARQLDeserializers.getExpandedURI(germplasmModel.getType().toString()),
@@ -433,9 +470,9 @@ public class GermplasmLogic {
     }
 
     /**
-     * Transition (step 1 of the genetic resources generalization, removed in step 2 by the SHACL rules):
-     * species are still germplasm, and the taxon API can create non plant species.
-     * A germplasm can only reference a plant species. Legacy species without kingdom (before the migration) are accepted.
+     * The germplasm service only describes plant material, while the taxon service can create species of any kingdom:
+     * a germplasm can only reference a plant species. Legacy species without kingdom (before the migration) are accepted.
+     * The new genetic resource service checks the kingdom with its SHACL rules instead.
      */
     private void checkSpeciesIsPlant(List<GermplasmModel> germplasmModels, MultipleErrorObjectList<MultipleCreateUpdateErrorObject, GermplasmModel> errors) throws Exception {
         Map<String, Boolean> isPlantBySpecies = new HashMap<>();
@@ -465,7 +502,7 @@ public class GermplasmLogic {
             boolean isRelated;
             if (germplasmModel.getSpecies() != null && germplasmModel.getVariety() != null) {
                 //check coherence between variety and species
-                isRelated = cache.get(new GermplasmCoherencyCacheKey(germplasmModel), this::checkVarietyHasSameSpecies);
+                isRelated = cache.get(new GermplasmCoherencyCacheKey(germplasmModel, "varietySpecies"), this::checkVarietyHasSameSpecies);
                 if (!isRelated) {
                     String species = germplasmModel.getSpecies().getUri() != null ? germplasmModel.getSpecies().getUri().toString() : "null";
                     errors.addError(germplasmModel, "The given species doesn't match with the given variety. Wrong species : "+species);
@@ -474,7 +511,7 @@ public class GermplasmLogic {
 
             if (germplasmModel.getSpecies() != null && germplasmModel.getAccession() != null) {
                 //check coherence between accession and species
-                isRelated = cache.get(new GermplasmCoherencyCacheKey(germplasmModel), this::checkAccessionHasSameSpecies);
+                isRelated = cache.get(new GermplasmCoherencyCacheKey(germplasmModel, "accessionSpecies"), this::checkAccessionHasSameSpecies);
                 if (!isRelated) {
                     String species = germplasmModel.getSpecies().getUri() != null ? germplasmModel.getSpecies().getUri().toString() : "null";
                     errors.addError(germplasmModel, "The given species doesn't match with the given accession. Wrong species : "+species);
@@ -483,7 +520,7 @@ public class GermplasmLogic {
 
             if (germplasmModel.getVariety() != null && germplasmModel.getAccession() != null) {
                 //check coherence between variety and accession
-                isRelated = cache.get(new GermplasmCoherencyCacheKey(germplasmModel), this::checkAccessionHasSameVariety);
+                isRelated = cache.get(new GermplasmCoherencyCacheKey(germplasmModel, "accessionVariety"), this::checkAccessionHasSameVariety);
                 if (!isRelated) {
                     String variety = germplasmModel.getVariety().getUri() != null ? germplasmModel.getVariety().getUri().toString() : "null";
                     errors.addError(germplasmModel, "The given variety doesn't match with the given accession. Wrong variety : "+variety);
@@ -671,13 +708,19 @@ public class GermplasmLogic {
     /**
      * Key for the CAFFEINE cache used to check the coherency between species, variety and accession of a germplasm
      */
+    /**
+     * Key of the coherency cache. The three coherency checks share the same cache, so the key also holds
+     * the name of the check: otherwise a check could reuse the answer of another one.
+     */
     private static final class GermplasmCoherencyCacheKey {
 
+        final String check;
         final URI speciesUri;
         final URI varietyUri;
         final URI accessionUri;
 
-        private GermplasmCoherencyCacheKey(GermplasmModel germplasmModel) {
+        private GermplasmCoherencyCacheKey(GermplasmModel germplasmModel, String check) {
+            this.check = check;
             speciesUri = germplasmModel.getSpecies() == null ? null : germplasmModel.getSpecies().getUri();
             varietyUri = germplasmModel.getVariety() == null ? null : germplasmModel.getVariety().getUri();
             accessionUri = germplasmModel.getAccession() == null ? null : germplasmModel.getAccession().getUri();
@@ -686,6 +729,7 @@ public class GermplasmLogic {
         @Override
         public int hashCode() {
             int hash = 5;
+            hash = 97 * hash + Objects.hashCode(check);
             hash = speciesUri == null ? hash : 97 * hash + Objects.hashCode(SPARQLDeserializers.formatURI(speciesUri));
             hash = varietyUri == null ? hash : 97 * hash + Objects.hashCode(SPARQLDeserializers.formatURI(varietyUri));
             hash = accessionUri == null ? hash : 97 * hash + Objects.hashCode(SPARQLDeserializers.formatURI(accessionUri));
@@ -704,14 +748,10 @@ public class GermplasmLogic {
                 return false;
             }
             final GermplasmCoherencyCacheKey other = (GermplasmCoherencyCacheKey) obj;
-            if ( compareURIs(speciesUri, other.speciesUri) ) {
-                return false;
-            }
-            if ( compareURIs(varietyUri, other.varietyUri) ) {
-                return false;
-            }
-
-            return compareURIs(accessionUri, other.accessionUri);
+            return Objects.equals(check, other.check)
+                    && compareURIs(speciesUri, other.speciesUri)
+                    && compareURIs(varietyUri, other.varietyUri)
+                    && compareURIs(accessionUri, other.accessionUri);
         }
 
         private boolean compareURIs(URI thisUri, URI otherUri) {

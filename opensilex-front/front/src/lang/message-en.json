@@ -752,6 +752,8 @@
         }
     },
     "credential-groups": {
+        "genetic-resources": "Genetic resources",
+        "taxon": "Taxa",
         "experiments": "Experiments",
         "groups": "Groups",
         "profiles": "Profiles",

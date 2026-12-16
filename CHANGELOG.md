@@ -145,6 +145,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0]
+
+> Warning: upgrading to this new version requires manual operations.
+> Please follow the [versioning notes](opensilex-doc/src/main/resources/release/1.6.0.md).
+
+### Changes and new features
+
+- (!1623) [Genetic resources]
+> New service `/core/genetic_resources` for every kind of genetic resource (plant material, strains, genome assemblies...): creation, update, CSV import (`check_only` mode), search, export, attributes, types, rights (public / groups) and credentials "Genetic resources".  
+The biological rules (taxon, sources, varieties, accessions) are checked with SHACL; every error is returned on its own line.  
+Extra properties declared on a genetic resource type can be sent in `relations`.
+- [Taxon] New service `/core/taxa` (species and genera, kingdoms). A species is now a taxon, not a germplasm.
+- [Germplasm]
+> `POST /core/germplasm` with a species type is refused: "A species is a taxon, not a germplasm: use POST /core/taxa".  
+The germplasm service is deprecated: use `/core/genetic_resources`. Germplasm and genetic resources share the same data.  
+The `germplasm` graph is split into `genetic-resource` (genetic resources) and `taxon` (species, genera).
+- [ScientificObject]
+> A scientific object can now have a taxon (`hasTaxon`, new "taxon" column in the CSV import and export).  
+`hasGermplasm` is replaced by `hasGeneticResource`, which accepts any genetic resource (breaking change: `hasGermplasm` is refused, CSV column renamed). When a taxon and a genetic resource are both given, they must agree.  
+The species of an experiment also come from the taxon of its scientific objects.
+- [Ontology] `fromSpecies` → `hasTaxon`, `hasId` → `hasCode`, `hasParentGermplasm` → `hasParentGeneticResource`, `hasGermplasm` → `hasGeneticResource`, `Germplasm` is now a sub-class of `GeneticResource` (old terms deprecated).
+
+
+
 ## [1.5.8]
 
 > Warning: upgrading to this new version may require manual operations.

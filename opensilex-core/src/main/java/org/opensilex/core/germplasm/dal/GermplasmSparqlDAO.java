@@ -95,7 +95,7 @@ public class GermplasmSparqlDAO {
                 List<GermplasmModel> singletonList = Collections.singletonList(germplasm);
                 fetchGermplasmsOfRelation(singletonList, user.getLanguage(), Oeso.hasParentGermplasmM, (model) -> model.setParentMGermplasms(new LinkedList<>()));
                 fetchGermplasmsOfRelation(singletonList, user.getLanguage(), Oeso.hasParentGermplasmF, (model) -> model.setParentFGermplasms(new LinkedList<>()));
-                fetchGermplasmsOfRelation(singletonList, user.getLanguage(), Oeso.hasParentGermplasm, (model) -> model.setParentGermplasms(new LinkedList<>()));
+                fetchGermplasmsOfRelation(singletonList, user.getLanguage(), Oeso.hasParentGeneticResource, (model) -> model.setParentGermplasms(new LinkedList<>()));
             }
         }
         return germplasm;
@@ -168,7 +168,7 @@ public class GermplasmSparqlDAO {
         if (fetchNestedObjects) {
             fetchGermplasmsOfRelation(models.getList(), searchFilter.getLang(), Oeso.hasParentGermplasmM, (model) -> model.setParentMGermplasms(new LinkedList<>()));
             fetchGermplasmsOfRelation(models.getList(), searchFilter.getLang(), Oeso.hasParentGermplasmF, (model) -> model.setParentFGermplasms(new LinkedList<>()));
-            fetchGermplasmsOfRelation(models.getList(), searchFilter.getLang(), Oeso.hasParentGermplasm, (model) -> model.setParentGermplasms(new LinkedList<>()));
+            fetchGermplasmsOfRelation(models.getList(), searchFilter.getLang(), Oeso.hasParentGeneticResource, (model) -> model.setParentGermplasms(new LinkedList<>()));
         }
 
         SPARQLListFetcher<GermplasmModel> listFetcher = new SPARQLListFetcher<>(
@@ -206,24 +206,28 @@ public class GermplasmSparqlDAO {
         sparql.delete(GermplasmModel.class, uri);
     }
 
+    /**
+     * @return true if another resource derives from this germplasm (fromGeneticResource, fromVariety, fromAccession)
+     * or if it has or is a parent: such a germplasm cannot be deleted.
+     */
     public boolean isLinkedToSth(GermplasmModel germplasm) throws SPARQLException {
         Var subject = makeVar("s");
         Var object = makeVar("o");
         Var parentGermplasmSubclass = makeVar("parentGermplasmSubclass");
         return sparql.executeAskQuery(
                 new AskBuilder()
-                        .addWhere(subject, Oeso.fromSpecies, SPARQLDeserializers.nodeURI(germplasm.getUri()))
+                        .addWhere(subject, Oeso.fromGeneticResource, SPARQLDeserializers.nodeURI(germplasm.getUri()))
                         .addUnion(new WhereBuilder()
                                 .addWhere(subject, Oeso.fromVariety, SPARQLDeserializers.nodeURI(germplasm.getUri())))
                         .addUnion(new WhereBuilder()
                                 .addWhere(subject, Oeso.fromAccession, SPARQLDeserializers.nodeURI(germplasm.getUri())))
                         .addUnion(new WhereBuilder()
                                 .addWhere(subject, parentGermplasmSubclass, SPARQLDeserializers.nodeURI(germplasm.getUri()))
-                                .addWhere(parentGermplasmSubclass, Ontology.subPropertyAny, Oeso.hasParentGermplasm)
+                                .addWhere(parentGermplasmSubclass, Ontology.subPropertyAny, Oeso.hasParentGeneticResource)
                         )
                         .addUnion(new WhereBuilder()
                                 .addWhere(SPARQLDeserializers.nodeURI(germplasm.getUri()), parentGermplasmSubclass, object)
-                                .addWhere(parentGermplasmSubclass, Ontology.subPropertyAny, Oeso.hasParentGermplasm)
+                                .addWhere(parentGermplasmSubclass, Ontology.subPropertyAny, Oeso.hasParentGeneticResource)
 
                         )
         );
@@ -290,7 +294,7 @@ public class GermplasmSparqlDAO {
 
     //#region private SPARQL Query Helper Methods
     private static void addToANestedPropertyList(GermplasmModel containerGermplasm, GermplasmModel nestedModel, Property predicate) {
-        if (predicate.getURI().equals(Oeso.hasParentGermplasm.getURI())) {
+        if (predicate.getURI().equals(Oeso.hasParentGeneticResource.getURI())) {
             containerGermplasm.getParentGermplasms().add(nestedModel);
         } else if (predicate.getURI().equals(Oeso.hasParentGermplasmM.getURI())) {
             containerGermplasm.getParentMGermplasms().add(nestedModel);
@@ -420,7 +424,7 @@ public class GermplasmSparqlDAO {
         if (!CollectionUtils.isEmpty(parentUris)) {
             Var predicateVar = makeVar("hasParent");
             select.addWhere(makeVar(GermplasmModel.URI_FIELD), predicateVar, makeVar(GermplasmModel.PARENT_VAR));
-            select.addWhere(predicateVar, Ontology.subPropertyAny, Oeso.hasParentGermplasm);
+            select.addWhere(predicateVar, Ontology.subPropertyAny, Oeso.hasParentGeneticResource);
             select.addFilter(SPARQLQueryHelper.inURIFilter(GermplasmModel.PARENT_VAR, parentUris));
         }
     }
@@ -558,13 +562,13 @@ public class GermplasmSparqlDAO {
     private void appendGermplasmFilter(SelectBuilder select, URI uri) {
         if (uri != null) {
             WhereBuilder builder = new WhereBuilder();
-            builder.addGraph(makeVar(SPARQLResourceModel.URI_FIELD), Triple.create(makeVar("so"), NodeFactory.createURI(Oeso.hasGermplasm.toString()), NodeFactory.createURI(SPARQLDeserializers.nodeURI(uri).toString())));
+            builder.addGraph(makeVar(SPARQLResourceModel.URI_FIELD), Triple.create(makeVar("so"), NodeFactory.createURI(Oeso.hasGeneticResource.toString()), NodeFactory.createURI(SPARQLDeserializers.nodeURI(uri).toString())));
 
             WhereBuilder builder2 = new WhereBuilder();
             builder2.addWhere(makeVar("gpl"), makeVar("p"), NodeFactory.createURI(SPARQLDeserializers.nodeURI(uri).toString()));
             builder2.addWhere(makeVar("gpl"), RDF.type, makeVar("gplType"));
             builder2.addWhere(makeVar("gplType"), Ontology.subClassAny, Oeso.Germplasm);
-            builder2.addGraph(makeVar(SPARQLResourceModel.URI_FIELD), Triple.create(makeVar("so"), NodeFactory.createURI(Oeso.hasGermplasm.toString()), makeVar("gpl")));
+            builder2.addGraph(makeVar(SPARQLResourceModel.URI_FIELD), Triple.create(makeVar("so"), NodeFactory.createURI(Oeso.hasGeneticResource.toString()), makeVar("gpl")));
 
             builder.addUnion(builder2);
             select.addWhere(builder);
@@ -585,7 +589,7 @@ public class GermplasmSparqlDAO {
 
             WhereBuilder whereInExperiment = new WhereBuilder();
             whereInExperiment.addWhere(scientificObjectVar, RDF.type.asNode(), rdfTypeVar);
-            whereInExperiment.addWhere(scientificObjectVar, Oeso.hasGermplasm.asNode(), germplasmVar);
+            whereInExperiment.addWhere(scientificObjectVar, Oeso.hasGeneticResource.asNode(), germplasmVar);
             select.addGraph(SPARQLDeserializers.nodeURI(xpUri), whereInExperiment);
             select.addWhere(rdfTypeVar, Ontology.subClassAny, Oeso.ScientificObject.asNode());
         }

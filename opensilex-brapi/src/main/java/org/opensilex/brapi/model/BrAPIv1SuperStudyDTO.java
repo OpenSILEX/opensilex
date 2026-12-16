@@ -9,11 +9,13 @@ package org.opensilex.brapi.model;
 import org.opensilex.core.experiment.dal.ExperimentModel;
 import org.opensilex.core.germplasm.dal.GermplasmDAO;
 import org.opensilex.core.germplasm.dal.GermplasmModel;
+import org.opensilex.core.taxon.dal.TaxonModel;
 import org.opensilex.security.account.dal.AccountModel;
 import org.opensilex.utils.ListWithPagination;
 
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -202,7 +204,10 @@ public class BrAPIv1SuperStudyDTO {
                 0
         );
         if (!germplasms.getList().isEmpty()){
-            Set<GermplasmModel> species = germplasms.getList().stream().map(GermplasmModel::getSpecies).collect(Collectors.toSet());
+            Set<TaxonModel> species = germplasms.getList().stream()
+                    .map(GermplasmModel::getSpecies)
+                    .filter(Objects::nonNull)
+                    .collect(Collectors.toSet());
             if (species.size() == 1){
                 this.setCommonCropName(species.iterator().next().getName());
             }

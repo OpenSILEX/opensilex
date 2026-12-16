@@ -60,7 +60,8 @@ let ontologies = {
     PERSON_IN_CHARGE: OESO_URI+"#personInCharge",
     START_UP: OESO_URI+"#startUp",
     REMOVAL: OESO_URI+"#removal",
-    HAS_PARENT_GERMPLASM: OESO_URI+"#hasParentGermplasm",
+    // Generic parent property (super-property of hasParentGermplasmM and hasParentGermplasmF)
+    HAS_PARENT_GERMPLASM: OESO_URI+"#hasParentGeneticResource",
     HAS_PARENT_GERMPLASM_M: OESO_URI+"#hasParentGermplasmM",
     HAS_PARENT_GERMPLASM_F: OESO_URI+"#hasParentGermplasmF",
     GERMPLASM_GROUP_TYPE_URI: OESO_URI+"#GermplasmGroup",

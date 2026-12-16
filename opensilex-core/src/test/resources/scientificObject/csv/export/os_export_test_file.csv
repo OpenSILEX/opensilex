@@ -1,4 +1,4 @@
-uri,type,rdfs:label,rdfs:comment,vocabulary:hasGermplasm,vocabulary:hasGermplasm,vocabulary:hasFactorLevel,vocabulary:customDataPropExport,vocabulary:customObjectPropExport 
+uri,type,rdfs:label,rdfs:comment,vocabulary:hasGeneticResource,vocabulary:hasGeneticResource,vocabulary:hasFactorLevel,vocabulary:customDataPropExport,vocabulary:customObjectPropExport 
 ,,,,,,,,
 ,vocabulary:os_type_export_test,os_export_test-1,os_export_comment-1,test:id/germplasm/germplasm.test_os_csv_export,test:id/germplasm/germplasm.test_os_csv_export-2,test:id/factor/test_os_csv_import.factor.level1,dataProp-1,test:id/device/device_test1
 ,vocabulary:os_type_export_test,os_export_test-2,os_export_comment-2,test:id/germplasm/germplasm.test_os_csv_export,test:id/germplasm/germplasm.test_os_csv_export-2,test:id/factor/test_os_csv_import.factor.level1,dataProp-1,test:id/device/device_test1

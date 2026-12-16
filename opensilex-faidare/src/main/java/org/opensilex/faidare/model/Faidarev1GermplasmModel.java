@@ -1,6 +1,7 @@
 package org.opensilex.faidare.model;
 
 import org.opensilex.core.germplasm.dal.GermplasmModel;
+import org.opensilex.core.geneticresource.dal.GeneticResourceModel;
 import org.opensilex.core.ontology.Oeso;
 import org.opensilex.sparql.annotations.SPARQLResource;
 import org.opensilex.sparql.model.SPARQLLabel;
@@ -12,7 +13,7 @@ import java.util.List;
 
 public class Faidarev1GermplasmModel extends SPARQLNamedResourceModel<Faidarev1GermplasmModel> implements ClassURIGenerator<Faidarev1GermplasmModel> {
 
-    public static final String GRAPH = "germplasm";
+    public static final String GRAPH = GeneticResourceModel.GRAPH;
 
     protected String name;
 

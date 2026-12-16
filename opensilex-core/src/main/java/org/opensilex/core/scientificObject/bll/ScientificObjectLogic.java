@@ -27,7 +27,7 @@ import org.opensilex.core.experiment.dal.ExperimentDAO;
 import org.opensilex.core.experiment.dal.ExperimentModel;
 import org.opensilex.core.experiment.factor.dal.FactorLevelModel;
 import org.opensilex.core.geospatial.api.GeometryDTO;
-import org.opensilex.core.germplasm.dal.GermplasmDAO;
+import org.opensilex.core.geneticresource.dal.GeneticResourceDAO;
 import org.opensilex.core.location.bll.LocationObservationLogic;
 import org.opensilex.core.location.dal.LocationObservationCollectionModel;
 import org.opensilex.core.location.dal.LocationObservationModel;
@@ -150,6 +150,7 @@ public class ScientificObjectLogic {
 
         // Set the model
         ScientificObjectModel object = initObject(context, model, relations, currentUser);
+        checkTaxonCoherence(object);
         object.setPublisher(currentUser.getUri());
         object.setPublicationDate(OffsetDateTime.now());
 
@@ -541,7 +542,8 @@ public class ScientificObjectLogic {
         Node graphNode = SPARQLDeserializers.nodeURI(context);
 
         // Set the model
-        SPARQLResourceModel object = initObject(context, model, relations, currentUser);
+        ScientificObjectModel object = initObject(context, model, relations, currentUser);
+        checkTaxonCoherence(object);
         if (Objects.nonNull(publisher) && Objects.nonNull(publisher.getUri())) {
             object.setPublisher(publisher.getUri());
         }
@@ -849,16 +851,26 @@ public class ScientificObjectLogic {
             return;
         }
         var uris = relations.stream()
-                .filter(rel -> SPARQLDeserializers.compareURIs(rel.getProperty(), Oeso.hasGermplasm.getURI()))
+                .filter(rel -> SPARQLDeserializers.compareURIs(rel.getProperty(), Oeso.hasGeneticResource.getURI()))
                 .map(rel -> URI.create(rel.getValue()))
                 .toList();
         if (uris.isEmpty()) {
             return;
         }
-        var germplasmDao = new GermplasmDAO(sparql, nosql);
-        var forbiddenUris = germplasmDao.getUnauthorizedGermplasms(uris, account);
+        var forbiddenUris = new GeneticResourceDAO(sparql, nosql.getServiceV2()).getUnauthorizedResources(uris, account);
         if (!forbiddenUris.isEmpty()) {
             throw new ForbiddenURIAccessException(forbiddenUris, "Forbidden access to private resources.");
+        }
+    }
+
+    /**
+     * @throws InvalidValueException if the taxon of the object is not the taxon of one of its genetic resources
+     */
+    private void checkTaxonCoherence(ScientificObjectModel object) throws Exception {
+        Map<ScientificObjectModel, String> errors = new ScientificObjectTaxonCheck(new GeneticResourceDAO(sparql, nosql.getServiceV2()))
+                .check(List.of(object));
+        if (!errors.isEmpty()) {
+            throw new InvalidValueException(errors.get(object));
         }
     }
 

@@ -73,7 +73,12 @@ import java.util.stream.Collectors;
 /**
  *
  * @author Alice Boizet
+ * @deprecated since the generalization of genetic resources: use
+ * {@link org.opensilex.core.geneticresource.api.GeneticResourceAPI} (/core/genetic_resources) for varieties,
+ * accessions and plant material lots, and {@link org.opensilex.core.taxon.api.TaxonAPI} (/core/taxa) for species.
+ * Kept unchanged for existing clients. GET /core/germplasm/{uri}/experiments has no successor yet.
  */
+@Deprecated
 @Api(GermplasmAPI.CREDENTIAL_GERMPLASM_GROUP_ID)
 @Path("/core/germplasm")
 @ApiCredentialGroup(
@@ -119,7 +124,8 @@ public class GermplasmAPI {
      * @throws Exception
      */
     @POST
-    @ApiOperation("Add a germplasm")
+    @Deprecated
+    @ApiOperation(value = "Add a germplasm", notes = "Deprecated: use POST /core/genetic_resources (species: POST /core/taxa)")
     @ApiProtected
     @ApiCredential(
             credentialId = CREDENTIAL_GERMPLASM_MODIFICATION_ID,
@@ -169,7 +175,8 @@ public class GermplasmAPI {
      */
     @POST
     @Path("import")
-    @ApiOperation("Add or update many germplasms")
+    @Deprecated
+    @ApiOperation(value = "Add or update many germplasms", notes = "Deprecated: use POST /core/genetic_resources/import")
     @ApiProtected
     @ApiCredential(
             credentialId = CREDENTIAL_GERMPLASM_MODIFICATION_ID,
@@ -316,7 +323,8 @@ public class GermplasmAPI {
      */
     @GET
     @Path("{uri}")
-    @ApiOperation("Get a germplasm")
+    @Deprecated
+    @ApiOperation(value = "Get a germplasm", notes = "Deprecated: use GET /core/genetic_resources/{uri} (species: GET /core/taxa/{uri})")
     @ApiProtected
     @Produces(MediaType.APPLICATION_JSON)
     @ApiResponses(value = {
@@ -348,7 +356,8 @@ public class GermplasmAPI {
      */
     @POST
     @Path("by_uris")
-    @ApiOperation("Get a list of germplasms by their URIs")
+    @Deprecated
+    @ApiOperation(value = "Get a list of germplasms by their URIs", notes = "Deprecated: use POST /core/genetic_resources/by_uris")
     @ApiProtected
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -410,7 +419,7 @@ public class GermplasmAPI {
         @ApiResponse(code = 404, message = "Germplasm not found", response = ErrorDTO.class)
     })
     public Response getGermplasmExperiments(
-            @ApiParam(value = "germplasm URI", example = "dev-germplasm:g01", required = true) @PathParam("uri") @NotNull URI uri,
+            @ApiParam(value = "germplasm URI", example = "dev-genetic-resource:g01", required = true) @PathParam("uri") @NotNull URI uri,
             @ApiParam(value = "Regex pattern for filtering experiments by name", example = ".*") @DefaultValue(".*") @QueryParam("attribute_value") String name,
             @ApiParam(value = "List of fields to sort as an array of fieldName=asc|desc", example = "name=asc") @QueryParam("order_by") List<OrderBy> orderByList,
             @ApiParam(value = "Page number", example = "0") @QueryParam("page") @DefaultValue("0") @Min(0) int page,
@@ -436,7 +445,8 @@ public class GermplasmAPI {
      */
     @GET
     @Path("attributes")
-    @ApiOperation("Get attributes of all germplasm")
+    @Deprecated
+    @ApiOperation(value = "Get attributes of all germplasm", notes = "Deprecated: use GET /core/genetic_resources/attributes")
     @ApiProtected
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -452,7 +462,8 @@ public class GermplasmAPI {
 
     @GET
     @Path("attributes/{attribute}")
-    @ApiOperation("Get attribute values of all germplasm for a given attribute")
+    @Deprecated
+    @ApiOperation(value = "Get attribute values of all germplasm for a given attribute", notes = "Deprecated: use GET /core/genetic_resources/attributes/{attribute}")
     @ApiProtected
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -506,7 +517,8 @@ public class GermplasmAPI {
      */
 
     @GET
-    @ApiOperation("Search germplasm")
+    @Deprecated
+    @ApiOperation(value = "Search germplasm", notes = "Deprecated: use GET /core/genetic_resources (species: GET /core/taxa)")
     @ApiProtected
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -574,7 +586,8 @@ public class GermplasmAPI {
 
     @POST
     @Path("export")
-    @ApiOperation("export germplasm")
+    @Deprecated
+    @ApiOperation(value = "export germplasm", notes = "Deprecated: use POST /core/genetic_resources/export")
     @ApiProtected
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces({MediaType.TEXT_PLAIN})
@@ -676,7 +689,7 @@ public class GermplasmAPI {
                 giganticResultString,
                 maximumParentAmount,
                 GermplasmGetExportDTO.hasParentGermplasmFieldName,
-                Oeso.hasParentGermplasm.getURI(),
+                Oeso.hasParentGeneticResource.getURI(),
                 ontologyDao
         );
         giganticResultString = replaceTemporaryDuplicateColumnName(
@@ -752,7 +765,8 @@ public class GermplasmAPI {
      * @return a {@link Response} with a {@link ObjectUriResponse} containing the updated germplasm {@link URI}
      */
     @PUT
-    @ApiOperation("Update a germplasm")
+    @Deprecated
+    @ApiOperation(value = "Update a germplasm", notes = "Deprecated: use PUT /core/genetic_resources (species: PUT /core/taxa)")
     @ApiProtected
     @ApiCredential(
             credentialId = CREDENTIAL_GERMPLASM_MODIFICATION_ID,
@@ -782,7 +796,8 @@ public class GermplasmAPI {
 
     @DELETE
     @Path("{uri}")
-    @ApiOperation("Delete a germplasm")
+    @Deprecated
+    @ApiOperation(value = "Delete a germplasm", notes = "Deprecated: use DELETE /core/genetic_resources/{uri} (species: DELETE /core/taxa/{uri})")
     @ApiProtected
     @ApiCredential(
             credentialId = CREDENTIAL_GERMPLASM_DELETE_ID,
@@ -802,7 +817,8 @@ public class GermplasmAPI {
      */
     @POST
     @Path("check")
-    @ApiOperation("check germplasms exist")
+    @Deprecated
+    @ApiOperation(value = "check germplasms exist", notes = "Deprecated: use POST /core/genetic_resources/check")
     @ApiProtected
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)

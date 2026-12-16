@@ -154,7 +154,8 @@ public class ScientificObjectCsvExportTest extends AbstractMongoIntegrationTest 
         var germplasmDto = new GermplasmCreationDTO();
         germplasmDto.setName(name);
         germplasmDto.setUri(uri);
-        germplasmDto.setRdfType(URI.create(Oeso.Species.getURI()));
+        // a species is a taxon, not a germplasm: use a variety (created without the service checks)
+        germplasmDto.setRdfType(URI.create(Oeso.Variety.getURI()));
         var model = germplasmDto.newModelWithoutRelations();
         model.setPublisher(publisher.getUri());
         return model;
@@ -279,14 +280,15 @@ public class ScientificObjectCsvExportTest extends AbstractMongoIntegrationTest 
                 Oeso.hasCreationDate.getURI(),
                 Oeso.hasDestructionDate.getURI(),
                 Oeso.isPartOf.getURI(),
-                Oeso.hasGermplasm.getURI(),
+                Oeso.hasGeneticResource.getURI(),
                 Oeso.hasFactorLevel.getURI(),
                 Oeso.isHosted.getURI(),
                 Oeso.hasGeometry.getURI(),
                 "vocabulary:customDataPropExport",
                 "vocabulary:customObjectPropExport"
         );
-        Consumer<String[]> rowAssertion = (row -> Assert.assertEquals(22, row.length));
+        // 23 columns: the ScientificObject restrictions include hasTaxon (one "taxon" column)
+        Consumer<String[]> rowAssertion = (row -> Assert.assertEquals(23, row.length));
 
         Map<String, Consumer<String>> assertByProperty = getDefaultAssertByProperty(models);
 
@@ -301,7 +303,7 @@ public class ScientificObjectCsvExportTest extends AbstractMongoIntegrationTest 
         );
 
         // check multivalued properties
-        assertByProperty.put(Oeso.hasGermplasm.getURI(), germplasm -> {
+        assertByProperty.put(Oeso.hasGeneticResource.getURI(), germplasm -> {
             Set<String> germplasms = Arrays.stream(germplasm.split(" ")).map(
                     SPARQLDeserializers::formatURI
             ).collect(Collectors.toSet());

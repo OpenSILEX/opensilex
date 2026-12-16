@@ -1,0 +1,133 @@
+# ------------------------------------------------------------------------------------------------
+# Biological rules of genetic resources (SHACL Core only, no sh:sparql).
+# Run by org.opensilex.core.geneticresource.bll.validation.GeneticResourceShaclValidator before any
+# creation or update. The validator adds to the data: the class hierarchy under GeneticResource and
+# Taxon, the type and taxon of the stored sources, the rank and kingdom (belongsTo) of the taxa.
+#
+# Every message is given in French and English: the validator returns the one of the user language.
+# ------------------------------------------------------------------------------------------------
+@prefix vocabulary: <http://www.opensilex.org/vocabulary/oeso#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp:  <http://www.opensilex.org/shapes/genetic-resource#> .
+
+# ------------------------------------------------------------------ all genetic resources
+
+shp:GeneticResourceShape a sh:NodeShape ;
+    sh:targetClass vocabulary:GeneticResource ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ;
+                  sh:message "Le nom est obligatoire."@fr, "The name is mandatory."@en ] ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Une ressource génétique doit être rattachée à exactement un taxon (espèce ou genre)."@fr,
+                             "A genetic resource must be attached to exactly one taxon (species or genus)."@en ] ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:class vocabulary:Taxon ;
+                  sh:message "Le taxon doit être une espèce ou un genre existant."@fr,
+                             "The taxon must be an existing species or genus."@en ] ;
+    # fromGeneticResource and its sub-properties (the parents included)
+    sh:property [ sh:path [ sh:alternativePath ( vocabulary:fromGeneticResource vocabulary:fromVariety vocabulary:fromAccession
+                                                 vocabulary:hasParentGeneticResource vocabulary:hasParentGermplasmM vocabulary:hasParentGermplasmF ) ] ;
+                  sh:class vocabulary:GeneticResource ;
+                  sh:message "Une ressource ne peut dériver que d'une autre ressource génétique (pas d'un taxon)."@fr,
+                             "A genetic resource can only derive from another genetic resource (not from a taxon)."@en ] .
+
+# ------------------------------------------------------------------ plants
+
+# fromVariety and fromAccession describe the lineage of plant material only (Germplasm and its sub-classes,
+# custom germplasm types included): a strain, an isolate, a breed or an assembly uses fromGeneticResource.
+shp:FromVarietyIsForPlantMaterialShape a sh:NodeShape ;
+    sh:targetSubjectsOf vocabulary:fromVariety ;
+    sh:class vocabulary:Germplasm ;
+    sh:message "Seul le matériel végétal (germplasm) peut dériver d'une variété : utiliser sources (fromGeneticResource)."@fr,
+               "Only plant material (germplasm) can derive from a variety: use sources (fromGeneticResource)."@en .
+
+shp:FromAccessionIsForPlantMaterialShape a sh:NodeShape ;
+    sh:targetSubjectsOf vocabulary:fromAccession ;
+    sh:class vocabulary:Germplasm ;
+    sh:message "Seul le matériel végétal (germplasm) peut dériver d'une accession : utiliser sources (fromGeneticResource)."@fr,
+               "Only plant material (germplasm) can derive from an accession: use sources (fromGeneticResource)."@en .
+# The kingdom path has sh:minCount 1: a species without kingdom is refused, as sh:in alone accepts it.
+
+shp:VarietyShape a sh:NodeShape ;
+    sh:targetClass vocabulary:Variety ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:class vocabulary:Species ;
+                  sh:message "Une variété doit être rattachée à une espèce (pas à un genre)."@fr,
+                             "A variety must be attached to a species (not to a genus)."@en ] ;
+    sh:property [ sh:path ( vocabulary:hasTaxon vocabulary:belongsTo ) ; sh:minCount 1 ; sh:in ( vocabulary:Plantae ) ;
+                  sh:message "Une variété doit être rattachée à une espèce végétale."@fr,
+                             "A variety must be attached to a plant species."@en ] .
+
+shp:AccessionShape a sh:NodeShape ;
+    sh:targetClass vocabulary:Accession ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:class vocabulary:Species ;
+                  sh:message "Une accession doit être rattachée à une espèce."@fr, "An accession must be attached to a species."@en ] ;
+    sh:property [ sh:path ( vocabulary:hasTaxon vocabulary:belongsTo ) ; sh:minCount 1 ; sh:in ( vocabulary:Plantae ) ;
+                  sh:message "Une accession doit être rattachée à une espèce végétale."@fr, "An accession must be attached to a plant species."@en ] ;
+    sh:property [ sh:path vocabulary:fromVariety ; sh:maxCount 1 ; sh:class vocabulary:Variety ;
+                  sh:message "fromVariety doit pointer vers une seule variété."@fr, "fromVariety must point to a variety, only one."@en ] ;
+    sh:or ( [ sh:path vocabulary:fromVariety ; sh:maxCount 0 ]
+            [ sh:path ( vocabulary:fromVariety vocabulary:hasTaxon ) ; sh:equals vocabulary:hasTaxon ] ) ;
+    sh:message "L'accession doit avoir le même taxon que sa variété."@fr, "The accession must have the same taxon as its variety."@en .
+
+# applies to SeedLot too (sub-class)
+shp:PlantMaterialLotShape a sh:NodeShape ;
+    sh:targetClass vocabulary:PlantMaterialLot ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:class vocabulary:Species ;
+                  sh:message "Un lot doit être rattaché à une espèce."@fr, "A lot must be attached to a species."@en ] ;
+    sh:property [ sh:path ( vocabulary:hasTaxon vocabulary:belongsTo ) ; sh:minCount 1 ; sh:in ( vocabulary:Plantae ) ;
+                  sh:message "Un lot doit être rattaché à une espèce végétale."@fr, "A lot must be attached to a plant species."@en ] ;
+    sh:property [ sh:path vocabulary:fromAccession ; sh:maxCount 1 ; sh:class vocabulary:Accession ;
+                  sh:message "fromAccession doit pointer vers une seule accession."@fr, "fromAccession must point to an accession, only one."@en ] ;
+    sh:or ( [ sh:path vocabulary:fromAccession ; sh:maxCount 0 ]
+            [ sh:path ( vocabulary:fromAccession vocabulary:hasTaxon ) ; sh:equals vocabulary:hasTaxon ] ) ;
+    sh:message "Le lot doit avoir le même taxon que son accession."@fr, "The lot must have the same taxon as its accession."@en .
+
+# ------------------------------------------------------------------ micro-organisms
+
+shp:StrainShape a sh:NodeShape ;
+    sh:targetClass vocabulary:Strain ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:class vocabulary:Species ;
+                  sh:message "Une souche doit être rattachée à une espèce."@fr, "A strain must be attached to a species."@en ] ;
+    sh:property [ sh:path ( vocabulary:hasTaxon vocabulary:belongsTo ) ; sh:minCount 1 ;
+                  sh:in ( vocabulary:Bacteria vocabulary:Archaea vocabulary:Fungi vocabulary:Viruses vocabulary:Animalia ) ;
+                  sh:message "Une souche ne peut pas être rattachée à une espèce végétale."@fr,
+                             "A strain cannot be attached to a plant species."@en ] .
+
+# an isolate can be attached to a genus
+shp:IsolateShape a sh:NodeShape ;
+    sh:targetClass vocabulary:Isolate ;
+    sh:property [ sh:path ( vocabulary:hasTaxon vocabulary:belongsTo ) ; sh:minCount 1 ;
+                  sh:in ( vocabulary:Bacteria vocabulary:Archaea vocabulary:Fungi vocabulary:Viruses vocabulary:Animalia ) ;
+                  sh:message "Un isolat ne peut pas être rattaché à un taxon végétal."@fr,
+                             "An isolate cannot be attached to a plant taxon."@en ] .
+
+# ------------------------------------------------------------------ animals
+
+shp:AnimalBreedShape a sh:NodeShape ;
+    sh:targetClass vocabulary:AnimalBreed ;
+    sh:property [ sh:path vocabulary:hasTaxon ; sh:class vocabulary:Species ;
+                  sh:message "Une race animale doit être rattachée à une espèce."@fr, "An animal breed must be attached to a species."@en ] ;
+    sh:property [ sh:path ( vocabulary:hasTaxon vocabulary:belongsTo ) ; sh:minCount 1 ; sh:in ( vocabulary:Animalia ) ;
+                  sh:message "Une race animale doit être rattachée à une espèce animale."@fr,
+                             "An animal breed must be attached to an animal species."@en ] .
+
+# ------------------------------------------------------------------ genome assemblies (all kingdoms)
+
+shp:GenomeAssemblyShape a sh:NodeShape ;
+    sh:targetClass vocabulary:GenomeAssembly ;
+    sh:property [ sh:path [ sh:alternativePath ( vocabulary:fromGeneticResource vocabulary:fromVariety vocabulary:fromAccession
+                                                 vocabulary:hasParentGeneticResource vocabulary:hasParentGermplasmM vocabulary:hasParentGermplasmF ) ] ;
+                  sh:minCount 1 ;
+                  sh:message "Un assemblage doit dériver d'une ressource source."@fr, "A genome assembly must derive from a source resource."@en ] ;
+    sh:property [ sh:path vocabulary:hasNCBIRefSeqAssemblyID ; sh:maxCount 1 ; sh:pattern "^GC[AF]_[0-9]{9}\\.[0-9]+$" ;
+                  sh:message "Numéro d'assemblage attendu au format GCA_000000000.1 ou GCF_000000000.1."@fr,
+                             "Assembly accession expected as GCA_000000000.1 or GCF_000000000.1."@en ] ;
+    # same taxon as the source, checked only when there is a source (its absence has its own message above)
+    sh:or ( [ sh:path [ sh:alternativePath ( vocabulary:fromGeneticResource vocabulary:fromVariety vocabulary:fromAccession
+                                             vocabulary:hasParentGeneticResource vocabulary:hasParentGermplasmM vocabulary:hasParentGermplasmF ) ] ;
+              sh:maxCount 0 ]
+            [ sh:path ( [ sh:alternativePath ( vocabulary:fromGeneticResource vocabulary:fromVariety vocabulary:fromAccession
+                                               vocabulary:hasParentGeneticResource vocabulary:hasParentGermplasmM vocabulary:hasParentGermplasmF ) ]
+                        vocabulary:hasTaxon ) ;
+              sh:equals vocabulary:hasTaxon ] ) ;
+    sh:message "Un assemblage doit avoir le même taxon que sa source."@fr, "A genome assembly must have the same taxon as its source."@en .

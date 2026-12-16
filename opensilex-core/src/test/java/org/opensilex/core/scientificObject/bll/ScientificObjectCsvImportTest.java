@@ -153,7 +153,10 @@ public class ScientificObjectCsvImportTest extends AbstractMongoIntegrationTest 
     private void createGermplasm(String name) throws Exception {
         var germplasmDto = new GermplasmCreationDTO();
         germplasmDto.setName(name);
-        germplasmDto.setRdfType(URI.create(Oeso.Species.getURI()));
+        // a species is a taxon, not a germplasm: the germplasm is a variety of a new species
+        germplasmDto.setRdfType(URI.create(Oeso.Variety.getURI()));
+        germplasmDto.setSpecies(extractUriFromResponse(getJsonPostResponseAsAdmin(
+                target(BaseGermplasmAPITest.TAXA_PATH), BaseGermplasmAPITest.getCreationTaxonSpeciesDTO())));
 
         new UserCallBuilder(BaseGermplasmAPITest.create)
                 .setBody(germplasmDto)

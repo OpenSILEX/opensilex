@@ -98,25 +98,25 @@ public class Faidarev1GermplasmDAO extends GermplasmDAO {
 
         SELECT  ?uri ?label ?website ?code ?institute ?species ?variety ?variety_name (GROUP_CONCAT(DISTINCT ?experiment_uri ; separator=',') AS ?experiment_uri__opensilex__concat)
         WHERE
-          { GRAPH <{base_uri}/set/germplasm>
+          { GRAPH <{base_uri}/set/genetic-resource>
               { ?uri  rdf:type             ?type ;
                       vocabulary:isPublic  true
                 FILTER ( ?type IN (vocabulary:Accession, vocabulary:Variety) )
                 GRAPH ?experiment_uri
-                  { ?so  vocabulary:hasGermplasm  ?uri}
+                  { ?so  vocabulary:hasGeneticResource  ?uri}
                 OPTIONAL
                   { ?uri  foaf:homepage  ?website}
                 OPTIONAL
-                  { ?uri  vocabulary:hasId  ?code}
+                  { ?uri  vocabulary:hasCode  ?code}
                 OPTIONAL
                   { ?uri  vocabulary:fromInstitute  ?institute}
                 OPTIONAL
-                  { ?uri  vocabulary:fromSpecies  ?species}
+                  { ?uri  vocabulary:hasTaxon  ?species}
                 OPTIONAL
                   { ?uri      vocabulary:fromVariety  ?variety .
                     ?variety  rdfs:label            ?variety_name}
                 OPTIONAL
-                  { GRAPH <http://opensilex.dev/set/germplasm>
+                  { GRAPH <http://opensilex.dev/set/genetic-resource>
                       { ?uri  rdfs:label  ?label}}
               }}
         GROUP BY ?uri ?label ?website ?code ?institute ?species ?variety ?variety_name
@@ -145,7 +145,7 @@ public class Faidarev1GermplasmDAO extends GermplasmDAO {
         Var experimentUriVar = makeVar("experiment_uri");
         Var soVar = makeVar("so");
 
-        WhereBuilder experimentsWhere = new WhereBuilder().addGraph(experimentUriVar, soVar, Oeso.hasGermplasm.asNode(), uriVar);
+        WhereBuilder experimentsWhere = new WhereBuilder().addGraph(experimentUriVar, soVar, Oeso.hasGeneticResource.asNode(), uriVar);
 
         Expr filterExpr = SPARQLQueryHelper.inURIFilter(
                 typeVar,
@@ -158,9 +158,9 @@ public class Faidarev1GermplasmDAO extends GermplasmDAO {
                 .addFilter(filterExpr)
                 .addWhere(experimentsWhere)
                 .addOptional(uriVar, FOAF.homepage.asNode(), websiteVar)
-                .addOptional(uriVar, Oeso.hasId.asNode(), codeVar)
+                .addOptional(uriVar, Oeso.hasCode.asNode(), codeVar)
                 .addOptional(uriVar, Oeso.fromInstitute.asNode(), instituteVar)
-                .addOptional(uriVar, Oeso.fromSpecies.asNode(), speciesVar)
+                .addOptional(uriVar, Oeso.hasTaxon.asNode(), speciesVar)
                 .addOptional(
                         new WhereBuilder()
                                 .addWhere(uriVar, Oeso.fromVariety.asNode(), varietyVar)

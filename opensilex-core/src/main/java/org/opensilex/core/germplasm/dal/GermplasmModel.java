@@ -9,7 +9,9 @@ package org.opensilex.core.germplasm.dal;
 import org.apache.jena.sparql.vocabulary.FOAF;
 import org.apache.jena.vocabulary.RDFS;
 import org.apache.jena.vocabulary.SKOS;
+import org.opensilex.core.geneticresource.dal.GeneticResourceModel;
 import org.opensilex.core.ontology.Oeso;
+import org.opensilex.core.taxon.dal.TaxonModel;
 import org.opensilex.nosql.mongodb.metadata.MetaDataModel;
 import org.opensilex.sparql.annotations.SPARQLIgnore;
 import org.opensilex.sparql.annotations.SPARQLProperty;
@@ -32,7 +34,7 @@ import java.util.List;
         ontology = Oeso.class,
         resource = "Germplasm",
         graph = GermplasmModel.GRAPH,
-        prefix = "germplasm"
+        prefix = "genetic-resource"
 )
 public class GermplasmModel extends SPARQLNamedResourceModel<GermplasmModel> implements ClassURIGenerator<GermplasmModel>{
 
@@ -53,7 +55,7 @@ public class GermplasmModel extends SPARQLNamedResourceModel<GermplasmModel> imp
         return germplasmModel;
     }
 
-    public static final String GRAPH = "germplasm";
+    public static final String GRAPH = GeneticResourceModel.GRAPH;
 
     @SPARQLIgnore
     protected String name;
@@ -68,9 +70,8 @@ public class GermplasmModel extends SPARQLNamedResourceModel<GermplasmModel> imp
 
     @SPARQLProperty(
             ontology = Oeso.class,
-            property = "hasId"
+            property = "hasCode"
     )
-
     String code;
     public static final String CODE_VAR = "code";
 
@@ -82,24 +83,16 @@ public class GermplasmModel extends SPARQLNamedResourceModel<GermplasmModel> imp
         this.code = code;
     }
 
-    @SPARQLProperty(
-            ontology = Oeso.class,
-            property = "fromSpecies"
-    )
-    GermplasmModel species;
-    public static final String SPECIES_URI_SPARQL_VAR = "species";
-
     /**
-     * Inverse property defined for ensuring proper update with "ignoreUpdateIfNull".
+     * Species of the germplasm. A species is a taxon (see {@link TaxonModel}), read and written with
+     * {@link Oeso#hasTaxon}: the Java name "species" is kept for the existing callers of the germplasm service.
      */
     @SPARQLProperty(
             ontology = Oeso.class,
-            property = "fromSpecies",
-            inverse = true,
-            ignoreUpdateIfNull = true
+            property = "hasTaxon"
     )
-    private List<GermplasmModel> speciesChildren;
-    public static final String SPECIES_CHILDREN_SPARQL_VAR = "speciesChildren";
+    TaxonModel species;
+    public static final String SPECIES_URI_SPARQL_VAR = "species";
 
     @SPARQLProperty(
             ontology = Oeso.class,
@@ -169,7 +162,7 @@ public class GermplasmModel extends SPARQLNamedResourceModel<GermplasmModel> imp
 
     @SPARQLProperty(
             ontology = Oeso.class,
-            property = "hasParentGermplasm"
+            property = "hasParentGeneticResource"
     )
     protected List<GermplasmModel> parentGermplasms;
 
@@ -243,20 +236,12 @@ public class GermplasmModel extends SPARQLNamedResourceModel<GermplasmModel> imp
 
     }
 
-    public GermplasmModel getSpecies() {
+    public TaxonModel getSpecies() {
         return species;
     }
 
-    public void setSpecies(GermplasmModel species) {
+    public void setSpecies(TaxonModel species) {
         this.species = species;
-    }
-
-    public List<GermplasmModel> getSpeciesChildren() {
-        return speciesChildren;
-    }
-
-    public void setSpeciesChildren(List<GermplasmModel> speciesChildren) {
-        this.speciesChildren = speciesChildren;
     }
 
     public GermplasmModel getVariety() {

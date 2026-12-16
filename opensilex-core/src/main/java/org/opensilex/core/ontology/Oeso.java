@@ -120,8 +120,6 @@ public class Oeso {
     public static final Property hasDevice = Ontology.property(NS, "hasDevice");
 
 
-    // ---- SPECIES ----
-    // public static final Resource Species = Ontology.resource(NS, "Species");
     // ---- FACTORS ----
     public static final Resource Factor = Ontology.resource(NS, "Factor");
     public static final Resource FactorCategory = Ontology.resource(NS, "FactorCategory"); 
@@ -139,24 +137,47 @@ public class Oeso {
     public static final Resource Operator = Ontology.resource(NS, "Operator");
 
     // ---- GERMPLASM ----
+    /**
+     * @deprecated replaced by {@link #GeneticResource}, kept during the transition of the germplasm service.
+     */
+    @Deprecated
     public static final Resource Germplasm = Ontology.resource(NS, "Germplasm");
-    // public static final Resource Species = Ontology.resource(NS, "Species");
     public static final Resource Variety = Ontology.resource(NS, "Variety");
     public static final Resource Accession = Ontology.resource(NS, "Accession");
     public static final Resource PlantMaterialLot = Ontology.resource(NS, "PlantMaterialLot");
+    public static final Resource SeedLot = Ontology.resource(NS, "SeedLot");
+    /**
+     * @deprecated replaced by {@link #hasTaxon}, kept for the data migration.
+     */
+    @Deprecated
     public static final Property fromSpecies = Ontology.property(NS, "fromSpecies");
     public static final Property fromVariety = Ontology.property(NS, "fromVariety");
     public static final Property fromAccession = Ontology.property(NS, "fromAccession");
     public static final Property fromInstitute = Ontology.property(NS, "fromInstitute");
     public static final Property hasProductionYear = Ontology.property(NS, "hasProductionYear");
+    public static final Property hasGeneticResource = Ontology.property(NS, "hasGeneticResource");
+    /**
+     * @deprecated replaced by {@link #hasGeneticResource}, kept for the data migration.
+     */
+    @Deprecated
     public static final Property hasGermplasm = Ontology.property(NS, "hasGermplasm");
     public static final Property hasReplication = Ontology.property(NS, "hasReplication");
+    public static final Property hasCode = Ontology.property(NS, "hasCode");
+    /**
+     * @deprecated replaced by {@link #hasCode}, kept for the data migration.
+     */
+    @Deprecated
     public static final Property hasId = Ontology.property(NS, "hasId");
 
     public static final String PARENTM_PROPERTY_NAME = "hasParentGermplasmM";
     public static final String PARENTF_PROPERTY_NAME = "hasParentGermplasmF";
-    public static final String PARENT_PROPERTY_NAME = "hasParentGermplasm";
-    public static final Property hasParentGermplasm = Ontology.property(NS, PARENT_PROPERTY_NAME);
+    public static final String PARENT_PROPERTY_NAME = "hasParentGeneticResource";
+    public static final Property hasParentGeneticResource = Ontology.property(NS, PARENT_PROPERTY_NAME);
+    /**
+     * @deprecated replaced by {@link #hasParentGeneticResource}, kept for the data migration.
+     */
+    @Deprecated
+    public static final Property hasParentGermplasm = Ontology.property(NS, "hasParentGermplasm");
     public static final Property hasParentGermplasmM = Ontology.property(NS, PARENTM_PROPERTY_NAME);
     public static final Property hasParentGermplasmF = Ontology.property(NS, PARENTF_PROPERTY_NAME);
 
@@ -190,7 +211,7 @@ public class Oeso {
     public static final Property removal = Ontology.property(NS,"removal");
     public static final Property measures = Ontology.property(NS, "measures");
 
-    // ---- Genetic Resource ----
+    // ---- TAXA ----
     public static final Resource Taxon = Ontology.resource(NS, "Taxon");
     public static final Resource Species = Ontology.resource(NS, "Species");
     public static final Resource Genus = Ontology.resource(NS, "Genus");
@@ -199,6 +220,15 @@ public class Oeso {
     public static final Property hasTaxonId = Ontology.property(NS, "hasTaxonId");
     public static final Property hasTaxon = Ontology.property(NS, "hasTaxon");
     public static final Property hasGenus = Ontology.property(NS, "hasGenus");
+
+    // ---- GENETIC RESOURCES ----
+    public static final Resource GeneticResource = Ontology.resource(NS, "GeneticResource");
+    public static final Property fromGeneticResource = Ontology.property(NS, "fromGeneticResource");
+    public static final Resource Strain = Ontology.resource(NS, "Strain");
+    public static final Resource Isolate = Ontology.resource(NS, "Isolate");
+    public static final Resource AnimalBreed = Ontology.resource(NS, "AnimalBreed");
+    public static final Resource GenomeAssembly = Ontology.resource(NS, "GenomeAssembly");
+    public static final Property hasNCBIRefSeqAssemblyID = Ontology.property(NS, "hasNCBIRefSeqAssemblyID");
 
 
     // ---- KINGDOMS (individuals of Kingdom) ----

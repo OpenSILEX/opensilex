@@ -83,7 +83,7 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 #   - "Musa" and "Populus" are genera typed as Species;
 #   - "Oriza sativa" is misspelled (Oryza sativa);
 #   - "Malus × domestica Borkh." contains the author name;
-#   - "Zea mexicana" is now Zea mays subsp. mexicana: kept as a local taxon.
+#   - "Zea mexicana" is now Zea mays subsp. mexicana: no NCBI identifier given.
 # ---------------------------------------------------------------------------
 <http://aims.fao.org/aos/agrovoc/c_1066>  vocabulary:belongsTo  vocabulary:Plantae    .
 <http://aims.fao.org/aos/agrovoc/c_1066>  vocabulary:hasTaxonId  "NCBITaxon:3708"    .
@@ -101,7 +101,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://aims.fao.org/aos/agrovoc/c_7951>  vocabulary:hasTaxonId  "NCBITaxon:4565"    .
 <http://aims.fao.org/aos/agrovoc/c_7951>  skos:exactMatch  <http://purl.obolibrary.org/obo/NCBITaxon_4565>    .
 <http://aims.fao.org/aos/agrovoc/c_15476>  vocabulary:belongsTo  vocabulary:Plantae    .
-<http://aims.fao.org/aos/agrovoc/c_15476>  vocabulary:isLocalTaxon  "true"^^xsd:boolean    .
 <http://aims.fao.org/aos/agrovoc/c_29128>  vocabulary:belongsTo  vocabulary:Plantae    .
 <http://aims.fao.org/aos/agrovoc/c_29128>  vocabulary:hasTaxonId  "NCBITaxon:4640"    .
 <http://aims.fao.org/aos/agrovoc/c_29128>  skos:exactMatch  <http://purl.obolibrary.org/obo/NCBITaxon_4640>    .

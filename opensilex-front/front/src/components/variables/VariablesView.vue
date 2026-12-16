@@ -1,7 +1,7 @@
 <template>
   <div class="container-fluid py-3">
     <!-- Header -->
-    <opensilex-PageHeader
+    <PageHeader
       icon="fa#vials"
       :hasIcon="true"
       :title="t('VariableView.title')"
@@ -10,7 +10,7 @@
     />
 
     <!-- Actions principales -->
-    <opensilex-PageActions :actions="actions" />
+    <PageActions :actions="actions" />
 
     <!-- Onglets -->
     <nav class="tabs mb-3">
@@ -25,21 +25,21 @@
     </nav>
 
     <!-- Actions secondaires -->
-    <opensilex-PageActions>
-      <opensilex-HelpButton
+    <PageActions>
+      <HelpButton
         @click="openHelpModal"
         label="component.common.help-button"
         :small="true"
         class="helpButton"
       />
 
-      <opensilex-CreateButton
+      <CreateButton
         v-show="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
         @click="showCreateForm"
         :label="buttonTitle"
         class="createButton"
       />
-    </opensilex-PageActions>
+    </PageActions>
 
     <!-- Composant dynamique selon l'onglet -->
     <component
@@ -60,7 +60,7 @@
       @onUpdate="afterVariableSaved"
     />
 
-    <opensilex-ExternalReferencesModalForm
+    <ExternalReferencesModalForm
       ref="skosReferences"
       v-model:references="selected"
       :includeAgroportalSearch="true"
@@ -68,7 +68,7 @@
     />
 
     <!-- Modale de création/édition d’une entité -->
-    <opensilex-AgroportalEntityForm
+    <AgroportalEntityForm
       ref="entityForm"
       v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
       @onCreate="form => onExternalResourceCreatedOrUpdated('entities', form)"
@@ -76,7 +76,7 @@
     />
 
     <!-- Modale d'édition d’une entité d'intérêt -->
-    <opensilex-AgroportalEntityOfInterestForm
+    <AgroportalEntityOfInterestForm
       ref="interestEntityForm"
       v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
       @onCreate="form => onExternalResourceCreatedOrUpdated('interestEntity', form)"
@@ -84,7 +84,7 @@
     />
 
     <!-- Modale d'édition d’une caractéristique -->
-    <opensilex-AgroportalCharacteristicForm
+    <AgroportalCharacteristicForm
       ref="characteristicForm"
       v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
       @onCreate="form => onExternalResourceCreatedOrUpdated('characteristics', form)"
@@ -92,7 +92,7 @@
     />
 
     <!-- Modale d'édition d’une méthode -->
-    <opensilex-AgroportalMethodForm
+    <AgroportalMethodForm
       ref="methodForm"
       v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
       @onCreate="form => onExternalResourceCreatedOrUpdated('methods', form)"
@@ -100,7 +100,7 @@
     />
 
     <!-- Modale d'édition d’une unité -->
-    <opensilex-AgroportalUnitForm
+    <AgroportalUnitForm
       ref="unitForm"
       v-if="user.hasCredential(credentials.CREDENTIAL_VARIABLE_MODIFICATION_ID)"
       @onCreate="form => onExternalResourceCreatedOrUpdated('units', form)"
@@ -144,6 +144,16 @@ import {useStore} from 'vuex'
 import VariableForm from './form/VariableForm.vue'
 import DTOConverter from '../../models/DTOConverter'
 import GroupVariablesForm from '../groupVariable/GroupVariablesForm.vue'
+import PageHeader from "@/components/layout/PageHeader.vue";
+import PageActions from "@/components/layout/PageActions.vue";
+import HelpButton from "@/components/common/buttons/HelpButton.vue";
+import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import ExternalReferencesModalForm from "@/components/common/external-references/ExternalReferencesModalForm.vue";
+import AgroportalEntityForm from "@/components/variables/agroportal/AgroportalEntityForm.vue";
+import AgroportalEntityOfInterestForm from "@/components/variables/agroportal/AgroportalEntityOfInterestForm.vue";
+import AgroportalCharacteristicForm from "@/components/variables/agroportal/AgroportalCharacteristicForm.vue";
+import AgroportalMethodForm from "@/components/variables/agroportal/AgroportalMethodForm.vue";
+import AgroportalUnitForm from "@/components/variables/agroportal/AgroportalUnitForm.vue";
 
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!
 const variablesService = opensilex.getService<VariablesService>('opensilex.VariablesService')

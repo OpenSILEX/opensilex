@@ -38,7 +38,7 @@
         <!-- Pass a suite of n-form-items here -->
         <slot>Nothing to show here</slot>
 
-        <n-space justify="end" class="mt-2">
+        <n-space justify="end" class="mt-2" :wrap="false">
           <OButton
             class="resetButton"
             :label="t('component.common.search.clear-button')"

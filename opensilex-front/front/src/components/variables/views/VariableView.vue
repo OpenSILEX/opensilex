@@ -10,44 +10,36 @@
     />
 
     <!-- Onglets -->
-    <PageActions :tabs="true" :returnButton="true" class="navigationTabs">
+    <PageActions
+        :tabs="true"
+        :returnButton="true"
+    >
       <template v-slot>
-        <nav class="tabs mb-3">
-          <button
-            :class="['tab', { active: isDetailsTab }]"
-            @click="go('details')"
-          >
-            {{ t('component.common.details-label') }}
-          </button>
-
-          <button
-            :class="['tab', { active: isAnnotationTab }]"
-            @click="go('annotations')"
-          >
-            {{ t('Annotations') }}
-            <span v-if="!annotationsCountIsLoading && annotations > 0" class="tabBadge">
-              {{ opensilex?.$numberFormatter?.formateResponse(annotations) ?? annotations }}
-            </span>
-          </button>
-
-          <button
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isVariableTab(VariableTab.DETAILS) }"
+            :to="variableTabPath(VariableTab.DETAILS)"> {{ t('component.common.details-label') }}
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isVariableTab(VariableTab.ANNOTATIONS) }"
+            :to="variableTabPath(VariableTab.ANNOTATIONS)"> {{ t('Annotations') }}
+          <span v-if="!annotationsCountIsLoading && annotations > 0"
+                class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(annotations) }} </span>
+        </router-link>
+        <router-link
             v-if="onLocalInstance"
-            :class="['tab', { active: isVisualizationTab }]"
-            @click="go('visualization')"
-          >
-            {{ t('component.variable.visualization') }}
-          </button>
-
-          <button
-            :class="['tab', { active: isDocumentTab }]"
-            @click="go('documents')"
-          >
-            {{ t('component.project.documents') }}
-            <span v-if="!documentsCountIsLoading && documents > 0" class="tabBadge">
-              {{ opensilex?.$numberFormatter?.formateResponse(documents) ?? documents }}
-            </span>
-          </button>
-        </nav>
+            class="nav-link ml-3 tab"
+            :class="{ active: isVariableTab(VariableTab.VISUALIZATION) }"
+            :to="variableTabPath(VariableTab.VISUALIZATION)"> {{ t('component.variable.visualization') }}
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isVariableTab(VariableTab.DOCUMENTS) }"
+            :to="variableTabPath(VariableTab.DOCUMENTS)"> {{ t('component.project.documents') }}
+          <span v-if="!documentsCountIsLoading && documents > 0"
+                class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(documents) }} </span>
+        </router-link>
       </template>
     </PageActions>
 
@@ -55,14 +47,14 @@
     <PageContent>
       <template #default>
         <VariableDetails
-          v-if="isDetailsTab"
+          v-if="isVariableTab(VariableTab.DETAILS)"
           :variable="variable"
           :displayLocalActions="onLocalInstance"
           @onUpdate="updateVariable"
         />
 
         <AnnotationList
-          v-else-if="isAnnotationTab"
+          v-else-if="isVariableTab(VariableTab.ANNOTATIONS)"
           class="projectAnnotations"
           ref="annotationList"
           :target="uri"
@@ -73,14 +65,14 @@
         />
 
         <VariableVisualizationTab
-          v-else-if="isVisualizationTab"
+          v-else-if="isVariableTab(VariableTab.VISUALIZATION)"
           :variable="uri"
           :elementName="variable?.name"
           :modificationCredentialId="credentials.CREDENTIAL_DEVICE_MODIFICATION_ID"
         />
 
         <DocumentTabList
-          v-else-if="isDocumentTab"
+          v-else-if="isVariableTab(VariableTab.DOCUMENTS)"
           :uri="uri"
           :modificationCredentialId="credentials.CREDENTIAL_DOCUMENT_MODIFICATION_ID"
         />
@@ -93,7 +85,7 @@
 import { computed, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useStore } from 'vuex';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 
 import type { OpenSilexVuePlugin } from '@/models/OpenSilexVuePlugin';
 import  HttpResponse, { OpenSilexResponse } from 'opensilex-core/HttpResponse';
@@ -109,7 +101,6 @@ import VariableVisualizationTab from "@/components/variables/views/VariableVisua
 const { t } = useI18n();
 const store = useStore();
 const route = useRoute();
-const router = useRouter();
 
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!;
 const variablesService = opensilex.getService<VariablesService>('opensilex.VariablesService');
@@ -129,11 +120,16 @@ const documents = ref<number>(0);
 const annotationsCountIsLoading = ref(true);
 const documentsCountIsLoading = ref(true);
 
-// Onglet actif (via route)
-const isDetailsTab = computed(() => route.path.startsWith('/variable/details/'));
-const isAnnotationTab = computed(() => route.path.startsWith('/variable/annotations/'));
-const isVisualizationTab = computed(() => route.path.startsWith('/variable/visualization/'));
-const isDocumentTab = computed(() => route.path.startsWith('/variable/documents/'));
+enum VariableTab {
+  DETAILS = 'details',
+  ANNOTATIONS = 'annotations',
+  VISUALIZATION = 'visualization',
+  DOCUMENTS = 'documents',
+}
+
+function isVariableTab(tab: VariableTab): boolean {
+  return route.path.startsWith(`/variable/${tab}/`);
+}
 
 // DTO vide
 function emptyDetails(): VariableDetailsDTO {
@@ -163,14 +159,12 @@ function emptyDetails(): VariableDetailsDTO {
   };
 }
 
-// Navigation par bouton
-function getPath(tab: 'details'|'annotations'|'visualization'|'documents'): string {
-  const base = `/variable/${tab}/${encodeURIComponent(uri.value)}`;
-  const sri = route.query.sharedResourceInstance as string | undefined;
-  return sri ? `${base}?sharedResourceInstance=${sri}` : base;
-}
-function go(tab: 'details'|'annotations'|'visualization'|'documents') {
-  router.replace({ path: getPath(tab) });
+function variableTabPath(tab: VariableTab) {
+  const sharedResourceInstance = route.query.sharedResourceInstance as string | undefined;
+  return {
+    path: `/variable/${tab}/${encodeURIComponent(uri.value)}`,
+    query: sharedResourceInstance ? {sharedResourceInstance} : {}
+  };
 }
 
 // Chargements
@@ -253,8 +247,5 @@ watch(
 <style scoped>
 .projectAnnotations{
   margin-top: 18px;
-}
-.navigationTabs {
-  margin-bottom: -9px;
 }
 </style>

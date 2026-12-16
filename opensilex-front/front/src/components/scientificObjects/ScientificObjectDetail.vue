@@ -1,42 +1,56 @@
 <template>
   <div v-if="selected && selected.uri" :class="{'ok embed-tabs': !globalView}">
-    <PageActions :returnButton="withReturnButton">
-      <nav class="tabs mb-3">
+    <PageActions
+        :tabs="true"
+        :returnButton="withReturnButton"
+    >
+      <template v-slot>
         <router-link
-          v-for="tab in tabs"
-          :key="tab.key"
-          :to="tab.to"
-          :replace="true"
-          class="tab"
-          exact-active-class="active"
-        >
-          <!-- label -->
-          {{ tab.label }}
-
-          <!-- Count for the tabs that have that information -->
-          <span v-if="tab.key === 'datafiles' && !datafilesCountIsLoading && datafileQuantity > 0" class="tabWithElements">
-            {{ $opensilex.$numberFormatter.formateResponse(datafileQuantity) }}
-          </span>
-
-          <span v-if="tab.key === 'events' && !eventsCountIsLoading && eventQuantity > 0" class="tabWithElements">
-            {{ $opensilex.$numberFormatter.formateResponse(eventQuantity) }}
-          </span>
-
-          <span v-if="tab.key === 'positions' && !positionsCountIsLoading && positionQuantity > 0" class="tabWithElements">
-            {{ $opensilex.$numberFormatter.formateResponse(positionQuantity) }}
-          </span>
-
-          <span v-if="tab.key === 'annotations' && !annotationsCountIsLoading && annotationQuantity > 0" class="tabWithElements">
-            {{ $opensilex.$numberFormatter.formateResponse(annotationQuantity) }}
-          </span>
-
-          <span v-if="tab.key === 'documents' && !documentsCountIsLoading && documentQuantity > 0" class="tabWithElements">
-            {{ $opensilex.$numberFormatter.formateResponse(documentQuantity) }}
-          </span>
-
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.DETAILS) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.DETAILS)"> {{ t('component.common.details-label') }}
         </router-link>
-      </nav>
-
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.VISUALIZATION) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.VISUALIZATION)"> {{ t('component.menu.data.visualization') }}
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.DATAFILES) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.DATAFILES)"> {{ t('component.datafile.list-title') }}
+          <span v-if="!datafilesCountIsLoading && datafileQuantity > 0"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(datafileQuantity) }} </span>
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.EVENTS) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.EVENTS)"> {{ t('component.menu.events') }}
+          <span v-if="!eventsCountIsLoading && eventQuantity > 0"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(eventQuantity) }} </span>
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.POSITIONS) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.POSITIONS)"> {{ t('component.common.geometry.positions') }}
+          <span v-if="!positionsCountIsLoading && positionQuantity > 0"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(positionQuantity) }} </span>
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.ANNOTATIONS) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.ANNOTATIONS)"> {{ t('component.annotation.list-title') }}
+          <span v-if="!annotationsCountIsLoading && annotationQuantity > 0"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(annotationQuantity) }} </span>
+        </router-link>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isScientificObjectTab(ScientificObjectTab.DOCUMENTS) }"
+            :to="scientificObjectTabPath(ScientificObjectTab.DOCUMENTS)"> {{ t('component.common.details.document') }}
+          <span v-if="!documentsCountIsLoading && documentQuantity > 0"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(documentQuantity) }} </span>
+        </router-link>
+      </template>
     </PageActions>
 
     <!--This is the content produced by each tab, display handled by router-view,
@@ -88,20 +102,13 @@ import {useI18n} from "vue-i18n";
 import {SCIENTIFIC_OBJECT_DATAFILES_PATHNAME} from "@/components/scientificObjects/ScientificObjectUtils";
 import PageActions from "@/components/layout/PageActions.vue";
 
-export interface Tab {
-  key: string;
-  label: string;
-  to: RouteLocationRaw;
-}
-
 //#region Props
 interface Props{
   selected: ScientificObjectDetailByExperimentsDTO,
   objectByContext: ScientificObjectDetailByExperimentsDTO[],
   withReturnButton: boolean,
   globalView: boolean,
-  experiment?: string,
-  tabs?: (uri: string, experiment?: string) => Tab[]
+  experiment?: string
 }
 
 const props = withDefaults(
@@ -136,95 +143,26 @@ const { t } = useI18n();
 const eventColumnsToDisplay : Set<string> = new Set(['type', 'start', 'end', 'description']);
 const positionColumnsToDisplay : Set<string> = new Set(['end']);
 
-const tabs = computed<Tab[]>(() => {
-  if (!uri.value) {
-    return []
-  }
+enum ScientificObjectTab {
+  DETAILS = 'details',
+  VISUALIZATION = 'visualization',
+  DATAFILES = 'datafiles',
+  EVENTS = 'events',
+  POSITIONS = 'positions',
+  ANNOTATIONS = 'annotations',
+  DOCUMENTS = 'documents',
+}
 
-  if(props.tabs){
-    return props.tabs(uri.value, props.experiment);
-  }
-
-  return [
-    {
-      key: 'details',
-      label: t('component.common.details-label'),
-      to: {
-        name: 'ScientificObjectDetailProperties',
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-    {
-      key: 'visualization',
-      label: t('component.menu.data.visualization'),
-      to: {
-        name: 'ScientificObjectVisualization',
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-    {
-      key: 'datafiles',
-      label: t('component.datafile.list-title'),
-      to: {
-        name: SCIENTIFIC_OBJECT_DATAFILES_PATHNAME,
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-    {
-      key: 'events',
-      label: t('component.menu.events'),
-      to: {
-        name: 'ScientificObjectEvents',
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-    {
-      key: 'positions',
-      label: t('component.common.geometry.positions'),
-      to: {
-        name: 'ScientificObjectPositions',
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-    {
-      key: 'annotations',
-      label: t('component.annotation.list-title'),
-      to: {
-        name: 'ScientificObjectAnnotations',
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-    {
-      key: 'documents',
-      label: t('component.common.details.document'),
-      to: {
-        name: 'ScientificObjectDocuments',
-        params: {
-          uri: uri.value,
-          experiment: props.experiment
-        }
-      }
-    },
-  ]
-});
+/** Name of the route of each tab, see opensilex.front.yml */
+const scientificObjectTabRouteNames: Record<ScientificObjectTab, string> = {
+  [ScientificObjectTab.DETAILS]: 'ScientificObjectDetailProperties',
+  [ScientificObjectTab.VISUALIZATION]: 'ScientificObjectVisualization',
+  [ScientificObjectTab.DATAFILES]: SCIENTIFIC_OBJECT_DATAFILES_PATHNAME,
+  [ScientificObjectTab.EVENTS]: 'ScientificObjectEvents',
+  [ScientificObjectTab.POSITIONS]: 'ScientificObjectPositions',
+  [ScientificObjectTab.ANNOTATIONS]: 'ScientificObjectAnnotations',
+  [ScientificObjectTab.DOCUMENTS]: 'ScientificObjectDocuments',
+}
 //#endregion
 
 //#region Reactive properties
@@ -309,6 +247,20 @@ onMounted(() => {
 //#endregion
 
 //#region Functions
+function isScientificObjectTab(tab: ScientificObjectTab): boolean {
+  return $route.name === scientificObjectTabRouteNames[tab];
+}
+
+function scientificObjectTabPath(tab: ScientificObjectTab): RouteLocationRaw {
+  return {
+    name: scientificObjectTabRouteNames[tab],
+    params: {
+      uri: uri.value,
+      experiment: props.experiment
+    }
+  };
+}
+
 function searchEvents() {
   return $EventsService
     .countEvents(
@@ -388,11 +340,6 @@ function searchDatafiles(uri){
 </script>
 
 <style lang="scss">
-
-.tab {
-  text-decoration: none;
-  color: var(--color-dark);
-}
 
 .withReturnButton {
   margin-left: 65px;

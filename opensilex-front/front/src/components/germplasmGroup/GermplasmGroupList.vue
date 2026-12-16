@@ -25,7 +25,7 @@
           ref="tableRef"
           :searchMethod="searchGermplasmGroups"
           :fields="fields"
-          :isSelectable="true"
+          :isSelectable="false"
           selectMode="single"
           labelNumberOfSelectedRow="component.germplasms.group.selected"
           iconNumberOfSelectedRow="fa#seedling"

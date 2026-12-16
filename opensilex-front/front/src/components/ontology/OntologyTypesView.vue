@@ -3,24 +3,22 @@
     <PageHeader v-if="isPropertiesType" :icon="icon" :hasIcon="true" :title="propertiesTitle"
                           :description="propertiesDescription" class="detail-element-header"></PageHeader>
 
-    <PageActions :returnButton="false">
+    <PageActions
+        :tabs="true"
+        :returnButton="false"
+    >
       <template v-slot>
-        <nav class="tabs mb-3">
-          <router-link
-              :to="{path: typeURI}"
-              :class="['tab', { active: isTypeTab }]"
-          >
-            {{ t("OntologyTypesView.typeTitle") }}
-          </router-link>
-          <router-link
-              v-if="withProperties"
-              :to="{path: propertiesURI}"
-              :class="['tab', { active: isPropertiesType }]"
-              class="tab"
-          >
-            {{ t("OntologyTypesView.propertiesTitle") }}
-          </router-link>
-        </nav>
+        <router-link
+            class="nav-link ml-3 tab"
+            :class="{ active: isTypeTab }"
+            :to="typeURI"> {{ t("OntologyTypesView.typeTitle") }}
+        </router-link>
+        <router-link
+            v-if="withProperties"
+            class="nav-link ml-3 tab"
+            :class="{ active: isPropertiesType }"
+            :to="propertiesURI"> {{ t("OntologyTypesView.propertiesTitle") }}
+        </router-link>
       </template>
     </PageActions>
 
@@ -73,16 +71,6 @@ const {t} = useI18n();
 const isPropertiesType = computed(() => route.path.startsWith(props.propertiesURI));
 const isTypeTab = computed(() => route.path.startsWith(props.typeURI) && !isPropertiesType.value);
 </script>
-
-<style scoped lang="scss">
-.tab {
-  text-decoration-line: none;
-}
-
-.active {
-  color: #007bff;
-}
-</style>
 
 
 <i18n>

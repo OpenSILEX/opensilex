@@ -8,7 +8,7 @@
     ></PageHeader>
 
     <PageActions
-      :tabs="[]"
+      :tabs="true"
       :returnButton="true"
     >
       <template v-slot>

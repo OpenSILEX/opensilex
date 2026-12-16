@@ -2137,12 +2137,5 @@ Ubuntu 22.04 has upgraded libssl to 3 and does not propose libssl1.1-->
                 <skipTests>true</skipTests>
             </properties>
         </profile>
-        <profile>
-            <id>for-java-11</id>
-            <properties>
-                <java.compiler.version>11</java.compiler.version>
-            </properties>
-        </profile>
-
     </profiles>
 </project>

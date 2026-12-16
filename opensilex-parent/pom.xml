@@ -54,7 +54,7 @@
         <maven.minimal.version>3.6.0</maven.minimal.version>
 
         <!-- dependencies version -->
-        <jersey.version>2.37</jersey.version>
+        <jersey.version>2.48</jersey.version>
         <tomcat.version>9.0.120</tomcat.version>
         <hibernate.validator.version>7.0.2.Final</hibernate.validator.version>
         <jackson.version>2.18.10</jackson.version>

@@ -54,7 +54,7 @@
     </PageActions>
 
     <!-- Actions secondaires -->
-    <PageActions>
+    <PageActions class="pageActionsBtns">
       <HelpButton
         @click="openHelpModal"
         label="component.common.help-button"
@@ -483,13 +483,18 @@ const variableListeners = {
 
 
 <style scoped>
+.pageActionsBtns {
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+
 .createButton {
-  margin: -10px 15px 5px -10px
+  margin: 5px 15px 5px -10px;
 }
 
 .helpButton {
   min-width: 40px;
-  margin: -10px 15px 5px 0
+  margin: 5px 15px 5px 0;
 }
 
 .modal-backdrop {

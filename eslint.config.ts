@@ -133,7 +133,7 @@ export default defineConfig([
       // --- Vue: no Bootstrap (Naive UI only) --------------------------------
       // Forbid Bootstrap classes in templates; use Naive UI components instead
       "vue/no-restricted-class": [
-        "warning",
+        "warn",
         "container-fluid",
         "row",
         "btn",

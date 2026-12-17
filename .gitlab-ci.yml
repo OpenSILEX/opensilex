@@ -407,7 +407,7 @@ merge-request:linter:
     - apk add --no-cache git
     - git fetch origin vue3/main
     # fichiers ajoutés/modifiés/renommés par cette branche (hors suppressions et client TS généré)
-    - CHANGED_FILES=$(git diff --name-only --diff-filter=d $CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD -- './*.vue' './*.ts' './*.js' ':!./*/src/lib/*' ':!./*/front/types/*')
+    - CHANGED_FILES=$(git diff --name-only --diff-filter=d origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD -- './*.vue' './*.ts' './*.js' ':!./*/src/lib/*' ':!./*/front/types/*')
     - |
       if [ -z "$CHANGED_FILES" ]; then
         echo "Aucun fichier front à linter."
@@ -427,6 +427,7 @@ merge-request:build:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TITLE !~ /^(Draft:|\[Draft\]|\(Draft\)).*/i && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"
   needs:
     - job: "merge-request:check"
+    - job: "merge-request:linter"
   tags:
     - stable
 

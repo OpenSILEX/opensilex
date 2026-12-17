@@ -180,7 +180,7 @@ const filter: Ref<VisualisationFilter> = ref<VisualisationFilter>(defaultFilter(
 /** Filter of the scientific objects selection modal */
 const soFilter: Ref<ScientificObjectFilter> = ref<ScientificObjectFilter>({});
 /** true when the filters sidebar is collapsed */
-const searchFiltersToggle: Ref<boolean> = ref<boolean>(false);
+const searchFiltersToggle: Ref<boolean> = ref<boolean>(true);
 const loading: Ref<boolean> = ref<boolean>(false);
 const series: Ref<DataVisuSerie[]> = ref<DataVisuSerie[]>([]);
 const yAxisNames: Ref<DataVisuYAxisNames> = ref<DataVisuYAxisNames>([]);

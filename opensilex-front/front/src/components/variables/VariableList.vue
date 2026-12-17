@@ -142,7 +142,7 @@
           @select="handleSelectionAction"
       >
         <n-button size="small" :class="'greenThemeColor'">
-          {{ t('VariableList.display') }}
+          {{ t('component.common.display') }}
         </n-button>
       </n-dropdown>
 
@@ -186,7 +186,7 @@
         </div>
         <span> | </span>
         <n-p>
-          {{ t('VariableList.selected') }} :
+          {{ t('component.common.list.selected') }} :
           <span class="badge badge-pill greenThemeColor">{{ selectedCount }}</span>
         </n-p>
       </div>
@@ -1328,6 +1328,8 @@ defineExpose({
   position: relative;
   display: flex;
   gap: 0 !important; /* espace entre boutons */
+  min-height: 28px;
+  margin: 8px 0;
 }
 
 
@@ -1368,7 +1370,6 @@ en:
     name-placeholder: Enter variable name
     label-filter-placeholder: "Search variables, plant height, plant, humidity, image processing, percentage, air.*humidity, etc.
             This filter apply on variable name."
-    selected: Selected Variables
     add-groupVariable: Add to an existing group of variables
     add-newGroupVariable: Add to a new group of variables
     export-variables: Export variable list
@@ -1377,7 +1378,6 @@ en:
     variablesGroup: Variable used in one or many groups of variables
     not-used-in-variablesGroup: Variable not used in any group of variables
     selected-all: All variables
-    display: Display
     withoutGroup: Not in group
     withoutGroup-info: Select the checkbox to filter the variables that are not included in the selected group
     group-actions: Groups
@@ -1387,7 +1387,6 @@ fr:
     name-placeholder: Entrer un nom de variable
     label-filter-placeholder: "Rechercher des variables : Hauteur de plante, plante, humidité, analyse d'image, pourcentage, air.*humidité, etc.
             Ce filtre s'applique au nom d'une variable."
-    selected: Variables Sélectionnées
     add-groupVariable: Ajouter à un groupe de variables existant
     add-newGroupVariable: Ajouter à un nouveau groupe de variables
     export-variables: Exporter la liste de variables
@@ -1396,7 +1395,6 @@ fr:
     variablesGroup: Variable utilisé dans un ou plusieurs groupe de variables
     not-used-in-variablesGroup: La variable n'est utilisé dans aucun groupe de variables
     selected-all: Toutes les variables
-    display: Affichage
     withoutGroup: Pas dans ce groupe
     withoutGroup-info: Cocher la case pour filtrer les variables qui n'appartiennent pas au groupe sélectionné
     group-actions: Groupes

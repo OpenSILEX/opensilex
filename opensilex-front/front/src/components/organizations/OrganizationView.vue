@@ -1,11 +1,22 @@
 <template>
   <div class="container-fluid">
-    <CreateButton
-      id="createOrgaButton"
-      @click="onCreateClick"
-      :label="t('OrganizationView.create')"
-      class="createButton"
-    />
+    <div class="topActions">
+      <h5 class="helpIcon">
+        <n-tooltip trigger="hover" placement="top">
+          <template #trigger>
+            <font-awesome-icon icon="question-circle" class="organizationsHelp" />
+          </template>
+          {{ t('component.organization.help') }}
+        </n-tooltip>
+      </h5>
+
+      <CreateButton
+        id="createOrgaButton"
+        @click="onCreateClick"
+        :label="t('component.organization.add')"
+        class="createButton"
+      />
+    </div>
 
     <PageContent>
       <OrganizationListComponent
@@ -17,8 +28,8 @@
     <OrganizationFormComponent
       v-if="user?.hasCredential(credentials?.CREDENTIAL_ORGANIZATION_MODIFICATION_ID)"
       ref="organizationForm"
-      :createTitle="t('OrganizationView.create')"
-      :editTitle="t('OrganizationView.update')"
+      :createTitle="t('component.organization.add')"
+      :editTitle="t('component.organization.update')"
       @onSuccess="refreshList"
     />
   </div>
@@ -30,6 +41,7 @@ import type OrganizationList from "@/components/organizations/OrganizationList.v
 import type OrganizationForm from "@/components/organizations/OrganizationForm.vue";
 import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n'
+import { NTooltip } from 'naive-ui'
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import OrganizationListComponent from "@/components/organizations/OrganizationList.vue";
@@ -58,23 +70,28 @@ function refreshList() {
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
+.helpIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  margin: -15px 10px 10px 0;
+}
+
+.organizationsHelp {
+  font-size: 1.3em;
+  background: #f1f1f1;
+  color: var(--main-color-theme);
+  border-radius: 50%;
+}
+
 #createOrgaButton {
   margin-bottom: 10px;
   margin-top: -15px;
 }
 </style>
-
-<i18n>
-en:
-  OrganizationView:
-    title: "Organizations"
-    description: "Manage and configure organizations"
-    create: "Add organization"
-    update: "Update organization"
-fr:
-  OrganizationView:
-    title: "Organisations"
-    description: "Gérer et configurer les organisations"
-    create: "Ajouter une organisation"
-    update: "Modifier une organisation"
-</i18n>

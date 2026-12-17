@@ -1,6 +1,4 @@
 <template>
-  <div class="container-fluid">
-    <PageContent>
       <n-layout has-sider class="provenance-layout">
         <!-- Sidebar / Filters -->
         <SearchFiltersSidebar
@@ -159,8 +157,6 @@
           />
         </n-layout-content>
       </n-layout>
-    </PageContent>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -177,7 +173,6 @@ import {
 } from 'naive-ui'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import Prov from '../../ontologies/Prov'
-import PageContent from "@/components/layout/PageContent.vue";
 import PersonSelector from "@/components/persons/PersonSelector.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";

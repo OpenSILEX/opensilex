@@ -1,6 +1,7 @@
 <template>
-  <div class="person-list bg-white">
+  <div class="personList">
     <StringFilter
+        class="personFilter"
         v-model:filter.sync="filter"
         @update="updateFilter()"
         placeholder="component.person.filter-placeholder"
@@ -122,3 +123,17 @@ defineExpose({
 
 </script>
 
+<style scoped lang="scss">
+.personList {
+  background: #fff;
+  padding: 16px;
+  border-radius: 4px;
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, .01), 0 15px 32px 0 rgba(0, 0, 0, .06);
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.personFilter {
+  margin-bottom: 16px;
+}
+</style>

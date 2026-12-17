@@ -45,7 +45,7 @@
       </div>
       <span> | </span>
       <span>
-        {{ t('component.scientificObjects.list.selected') }} :
+        {{ t('component.common.list.selected') }} :
         <span class="badge badge-pill greenThemeColor">{{ selectedCount }}</span>
       </span>
     </div>
@@ -1004,10 +1004,12 @@ defineExpose({
 }
 
 .listActionButtons {
+  position: relative;
   display: flex;
-  gap: 8px;
+  gap: 0 !important;
   align-items: center;
-  margin-bottom: 12px;
+  min-height: 28px;
+  margin: 8px 0;
 }
 
 .displayAndListSelectionCount {

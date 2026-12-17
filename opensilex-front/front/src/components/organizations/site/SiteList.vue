@@ -97,7 +97,7 @@ const filter = ref<string>('')
 const fields = computed(() => [
   { key: 'name', label: 'component.common.name', sortable: true },
   { key: 'city', label: t('component.site.city') },
-  { key: 'facilities', label: t('component.site.facilities') },
+  { key: 'facilities', label: t('component.common.facilities') },
   { key: 'actions', label: 'component.common.actions', resizable: false, naiveProps: {width: 100} }
 ])
 

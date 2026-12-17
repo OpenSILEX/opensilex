@@ -4,6 +4,15 @@
       class="pageActions"
       v-if="user.hasCredential(credentials.CREDENTIAL_DEVICE_MODIFICATION_ID)"
     >
+      <h5 class="helpIcon">
+        <n-tooltip trigger="hover" placement="top">
+        <template #trigger>
+            <font-awesome-icon icon="question-circle" class="devicesHelp" />
+        </template>
+        {{ t('Device.devices-help') }}
+        </n-tooltip>
+      </h5>
+
       <opensilex-CreateButton
         :label="t('Device.add')"
         @click="deviceFormRef?.showCreateForm?.()"
@@ -15,15 +24,6 @@
         @click="showCsvForm"
         class="createButton"
       />
-
-      <h5>
-        <n-tooltip trigger="hover" placement="top">
-        <template #trigger>
-            <font-awesome-icon icon="question-circle" class="devicesHelp" />
-        </template>
-        {{ t('Device.devices-help') }}
-        </n-tooltip>
-      </h5>
 
       <DeviceForm
         v-if="user.hasCredential(credentials.CREDENTIAL_DEVICE_MODIFICATION_ID)"
@@ -105,12 +105,19 @@ function onDeviceListUpdate(dto: any): void {
   margin-right: 5px;
 }
 
+.helpIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  margin: -15px 10px 10px 0;
+}
+
 .devicesHelp {
   font-size: 1.3em;
   background: #f1f1f1;
   color: var(--main-color-theme);
   border-radius: 50%;
-   margin-top: -10px;
 }
 
 </style>

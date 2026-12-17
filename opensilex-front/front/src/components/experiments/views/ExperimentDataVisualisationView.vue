@@ -208,7 +208,7 @@ const filter: Ref<VisualisationFilter> = ref<VisualisationFilter>(defaultFilter(
 const selectedScientificObjectsWithLabels: Ref<NamedScientificObject[] | null> = ref<NamedScientificObject[] | null>(null);
 const localSoFilter: Ref<ScientificObjectFilter> = ref<ScientificObjectFilter>({...props.soFilter});
 /** true when the filters sidebar is collapsed */
-const searchFiltersToggle: Ref<boolean> = ref<boolean>(false);
+const searchFiltersToggle: Ref<boolean> = ref<boolean>(true);
 const loading: Ref<boolean> = ref<boolean>(false);
 const series: Ref<DataVisuSerie[]> = ref<DataVisuSerie[]>([]);
 const yAxisNames: Ref<DataVisuYAxisNames> = ref<DataVisuYAxisNames>([]);

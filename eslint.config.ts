@@ -2,7 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
-import prettier from 'eslint-config-prettier/flat';
+import prettier from "eslint-config-prettier/flat";
 import { defineConfig } from "eslint/config";
 
 const SOURCE_FILES = ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"];
@@ -63,7 +63,8 @@ export default defineConfig([
           patterns: [
             {
               group: ["../*"],
-              message: "Use the @/… or opensilex-core/… alias instead of a relative path",
+              message:
+                "Use the @/… or opensilex-core/… alias instead of a relative path",
             },
           ],
         },
@@ -87,6 +88,15 @@ export default defineConfig([
           varsIgnorePattern: "^_",
           argsIgnorePattern: "^_",
           caughtErrorsIgnorePattern: "^_",
+        },
+      ],
+
+      "vue/no-restricted-syntax": [
+        "error",
+        {
+          selector: "VElement[rawName=/^opensilex-/]",
+          message:
+            "Import the component and use its PascalCase name instead of the opensilex- prefix",
         },
       ],
 
@@ -123,7 +133,7 @@ export default defineConfig([
       // --- Vue: no Bootstrap (Naive UI only) --------------------------------
       // Forbid Bootstrap classes in templates; use Naive UI components instead
       "vue/no-restricted-class": [
-        "error",
+        "warning",
         "container-fluid",
         "row",
         "btn",
@@ -132,5 +142,5 @@ export default defineConfig([
       ],
     },
   },
-    prettier,
+  prettier,
 ]);

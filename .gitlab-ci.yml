@@ -407,14 +407,13 @@ merge-request:linter:
     - apk add --no-cache git
     - git fetch origin vue3/main
     # fichiers ajoutés/modifiés/renommés par cette branche (hors suppressions et client TS généré)
-    - CHANGED_FILES=$(git diff --name-only --diff-filter=d origin/vue3/main...HEAD -- './*.vue' './*.ts' './*.js' ':!./*/src/lib/*' ':!./*/front/types/*')
+    - CHANGED_FILES=$(git diff --name-only --diff-filter=d $CI_MERGE_REQUEST_TARGET_BRANCH_NAME...HEAD -- './*.vue' './*.ts' './*.js' ':!./*/src/lib/*' ':!./*/front/types/*')
     - |
       if [ -z "$CHANGED_FILES" ]; then
         echo "Aucun fichier front à linter."
         exit 0
       fi
     - echo "$CHANGED_FILES"
-    - npm --version
     - npm i
     - echo "$CHANGED_FILES" | xargs npx eslint
   rules:

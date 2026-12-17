@@ -1,7 +1,7 @@
 <template>
   <div v-if="selected && selected.uri">
-    <card
-      label="component.common.informations"
+    <OCard
+      :label="t('component.common.informations')"
       icon="bi-clipboard"
       :noHeader="!globalView"
       :noFooter="true"
@@ -101,9 +101,9 @@
           ></MetadataView>
         </div>
       </template>
-    </card>
+    </OCard>
 
-    <card v-for="(value, index) in objectByContext" :key="index" :noFooter="true">
+    <OCard v-for="(value, index) in objectByContext" :key="index" :noFooter="true">
       <template #title>
         {{ t("component.experiment.view.title") }}:
         <UriLink
@@ -149,7 +149,7 @@
         </div>
       </template>
 
-    </card>
+    </OCard>
   </div>
 </template>
 

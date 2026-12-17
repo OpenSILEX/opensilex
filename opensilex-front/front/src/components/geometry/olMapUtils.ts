@@ -13,6 +13,7 @@ import Point from 'ol/geom/Point';
 import type Polygon from 'ol/geom/Polygon';
 import VectorLayer from 'ol/layer/Vector';
 import Cluster from 'ol/source/Cluster';
+import {asArray, type Color} from 'ol/color';
 import type VectorSource from 'ol/source/Vector';
 import {Circle as CircleStyle, Fill, Stroke, Style, Text} from 'ol/style';
 import type {GeoJsonObject} from 'opensilex-core/index';
@@ -46,6 +47,21 @@ export interface VisibilityRange {
     maxZoom?: number;
     minResolution?: number;
     maxResolution?: number;
+}
+
+/**
+ * Reads a colour of the OpenSILEX theme, a CSS variable of the page such as `--main-color-theme`, so that the map
+ * follows the theme of the instance. OpenLayers draws on a canvas and can't use CSS variables directly.
+ *
+ * @param variable name of the CSS variable, with its two dashes
+ * @param fallback colour used when the variable isn't defined
+ * @param opacity opacity of the colour, from 0 (transparent) to 1 (opaque, the default)
+ * @returns the colour as an OpenLayers colour array [red, green, blue, opacity]
+ */
+export function themeColor(variable: string, fallback: string, opacity = 1): Color {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+    const [red, green, blue] = asArray(value || fallback);
+    return [red, green, blue, opacity];
 }
 
 const geoJsonFormat = new GeoJSON({dataProjection: DATA_PROJECTION, featureProjection: MAP_PROJECTION});
@@ -93,17 +109,20 @@ export function representativePoint(geometry: Geometry): Coordinate {
 }
 
 /**
- * Fits the view to an extent, without going beyond {@link FIT_MAX_ZOOM}. Does nothing with an empty extent.
+ * Fits the view to an extent: the highest zoom level at which the whole extent is visible, without going beyond a
+ * maximum zoom level, so that a single point or a tiny extent isn't zoomed in too much. Does nothing with an empty
+ * extent.
  *
  * @param view view of the map
  * @param extent extent in the map projection
  * @param padding space to leave around the extent, in pixels: top, right, bottom, left (e.g. for an open panel)
+ * @param maxZoom maximum zoom level (default {@link FIT_MAX_ZOOM})
  */
-export function fitExtent(view: View, extent: Extent, padding?: number[]): void {
+export function fitExtent(view: View, extent: Extent, padding?: number[], maxZoom = FIT_MAX_ZOOM): void {
     if (isEmpty(extent)) {
         return;
     }
-    view.fit(extent, {maxZoom: FIT_MAX_ZOOM, padding});
+    view.fit(extent, {maxZoom, padding});
 }
 
 /**

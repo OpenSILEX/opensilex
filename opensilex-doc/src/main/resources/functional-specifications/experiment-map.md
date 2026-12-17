@@ -125,7 +125,9 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 - Objects without location are ignored. When there is no located object, an information toast says
   "No geolocated scientific objects in this experiment." and the map stays on the world view.
 - The objects are grouped by type (e.g. Plot, Plant): one group per type, used by the map panel and the export.
-- Once loaded, the map fits all the objects. The **Center** button fits them again.
+- Once loaded, the map fits all the objects: the highest zoom level at which they are all visible, up to zoom 19 (the
+  last level of the OpenStreetMap tiles). The fit only uses the scientific objects, never the areas or devices. The
+  **Center** button fits them again.
 - Objects keep the default blue style (blue outline, light fill). With clusters, a cluster is a green
   (`#00a38d`) dot with a white outline and the number of objects in white.
 - Clusters only contain the objects of the types shown in the map panel. Hiding or showing a type updates them.
@@ -179,9 +181,10 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 - When **exactly one** element is selected, a popup shows its details, **next to the selected element** (an overlay
   of the map, anchored to the element, which follows it when the map moves) ([D8](#open-decisions)).
 - **Scientific object**: its name and type as a link to its details page (new tab), and its properties (as in the
-  object details, without the "hosted by" relation). "View all information" adds the geometry, with a copy button.
-  The details are loaded at the selection (`GET /core/scientific_objects/{uri}` in the context of the experiment);
-  the popup appears once they are loaded.
+  object details, without the "hosted by" relation), with the geometry and its copy buttons. The details are loaded
+  at the selection (`GET /core/scientific_objects/{uri}` in the context of the experiment); the popup shows a spinner
+  meanwhile, then the map moves if needed so that the whole popup is visible. The details component shared with the
+  object pages always shows the geometry, so there is no "View all information" toggle for objects.
 - **Area**: its name and type as a link to the area details page (new tab, in the context of the experiment) and its
   author. "View all information" adds its description and its geometry.
 - **Device**: its name and type as a link to the device details page (new tab). "View all information" adds its
@@ -394,13 +397,13 @@ To be decided before the implementation. The current behaviour is the one of the
 | D4  | Base map | OpenStreetMap only. | a) keep; b) add the aerial imagery chosen for the global map ([global map D1](global-map-vue3.md#open-decisions)). |
 | D5  | Save filters? | Lost when leaving the tab. | a) keep unsaved; b) keep them for the session (per experiment); c) save them in the user's preferences. |
 | D6  | Date range component | jqWidgets range with ticks and labels. | a) Naive UI slider with two handles and marks per year/month/day; b) Naive UI date range picker (no ticks, simpler). |
-| D7  | Delete right | Modification right (server refuses without deletion right). | a) deletion right (proposed above); b) modification **and** deletion rights. |
+| D7  | Delete right | Modification right (server refuses without deletion right). | **Decided: deletion right.** |
 | D8  | Position of the details popup | Centre of the visible map. | **Decided: next to the selected element.** |
 | D9  | Creation mode after an area creation | Stays active. | a) keep (several areas in a row); b) exit after each creation. |
-| D10 | Hover box position | Top-left corner of the map. | a) keep; b) tooltip next to the cursor. |
-| D11 | Shapes hidden under clusters (zoom 5–14) | Drawn invisible: Ctrl + drag selects them and the export includes them. | a) selectable and exported (current); b) only what the user can see. |
+| D10 | Hover box position | Top-left corner of the map. | **Decided: keep** (under the zoom buttons). |
+| D11 | Shapes hidden under clusters (zoom 5–14) | Drawn invisible: Ctrl + drag selects them and the export includes them. | **Decided: keep** (selectable and exported). |
 | D12 | Selection on reload | Kept even when its areas or devices leave the visible extent. | a) keep; b) remove the elements that are no longer drawn. |
-| D13 | Link of a scientific object in the table and popup | Object details without the experiment. | a) keep; b) open the object in the context of the experiment. |
+| D13 | Link of a scientific object in the table and popup | Object details without the experiment. | **Decided: in the context of the experiment.** |
 | D14 | Map height | 700 px. | a) keep; b) fill the height of the window. |
 | D15 | Layout of the panels | Map panel fixed on the left of the window, over the application menu; events panel fixed on the right. | **Decided**: one closable panel over the right part of the map (the map keeps its size), with two tabs "Layers" and "Events"; fitting the map leaves room for it when open; the tool buttons are icon buttons with tooltips over the top of the map. Built so that the panel can easily go back to the left of the window, over the application menu. |
 

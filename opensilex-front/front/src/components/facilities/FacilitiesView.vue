@@ -1,7 +1,16 @@
 <template>
   <div>
     <!-- CreateButton position on top for FacilityListView -->
-    <div class="container-fluid">
+    <div class="container-fluid topActions">
+      <h5 class="helpIcon">
+        <n-tooltip trigger="hover" placement="top">
+          <template #trigger>
+            <font-awesome-icon icon="question-circle" class="facilitiesHelp" />
+          </template>
+          {{ t('FacilitiesView.facility-help') }}
+        </n-tooltip>
+      </h5>
+
       <CreateButton
         v-if="user.hasCredential(credentials.CREDENTIAL_FACILITY_MODIFICATION_ID)"
         @click="facilityFormRef?.showCreateForm?.()"
@@ -24,14 +33,6 @@
               class="createButton"
             />
           </span>
-          &nbsp;
-
-          <n-tooltip trigger="hover" placement="top">
-            <template #trigger>
-              <font-awesome-icon icon="question-circle" class="facilitiesHelp" />
-            </template>
-            {{ t('FacilitiesView.facility-help') }}
-          </n-tooltip>
         </h5>
       </div>
 
@@ -314,6 +315,19 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
+.helpIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  margin: -15px 10px 10px 0;
+}
+
 .facilitiesHelp {
   font-size: 1.3em;
   background: #f1f1f1;

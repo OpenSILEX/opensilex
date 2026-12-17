@@ -1,6 +1,6 @@
 <template>
   <div class="container-fluid">
-    <opensilex-PageActions
+    <PageActions
       class="pageActions"
       v-if="user.hasCredential(credentials.CREDENTIAL_DEVICE_MODIFICATION_ID)"
     >
@@ -13,17 +13,16 @@
         </n-tooltip>
       </h5>
 
-      <opensilex-CreateButton
+      <CreateButton
         :label="t('Device.add')"
         @click="deviceFormRef?.showCreateForm?.()"
         class="createButton"
       />
 
-      <opensilex-CreateButton
+      <CreateButton
         :label="t('Device.import')"
         @click="showCsvForm"
-        class="createButton"
-      />
+        class="createButton"></CreateButton>
 
       <DeviceForm
         v-if="user.hasCredential(credentials.CREDENTIAL_DEVICE_MODIFICATION_ID)"
@@ -38,14 +37,14 @@
         ref="csvFormRef"
         @csvImported="deviceListRef?.refresh?.()"
       />
-    </opensilex-PageActions>
+    </PageActions>
 
-    <opensilex-PageContent>
+    <PageContent>
       <DeviceList
           ref="deviceListRef"
           @onUpdate="onDeviceListUpdate"
       />
-    </opensilex-PageContent>
+    </PageContent>
   </div>
 </template>
 
@@ -61,6 +60,9 @@ import DeviceForm from "@/components/devices/form/DeviceForm.vue";
 import DeviceCsvForm from "@/components/devices/csv/DeviceCsvForm.vue";
 import DeviceList from "@/components/devices/DeviceList.vue";
 import HttpResponse, {OpenSilexResponse} from "@/lib/HttpResponse";
+import PageActions from "@/components/layout/PageActions.vue";
+import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import PageContent from "@/components/layout/PageContent.vue";
 
 const store = useStore()
 const router = useRouter()

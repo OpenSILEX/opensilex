@@ -5,14 +5,13 @@
     :disabled="disabled"
     :href="href"
     class="btn btn-outline-primary"
+    target="_blank"
   >
     <slot name="icon">
       <OIcon v-if="icon && icon.startsWith('fa#')" :icon="icon" />
       <i v-else-if="icon && icon.startsWith('bi-')" :class="['bi', icon]" />
     </slot>
-    <span class="button-label" :title="tooltip" v-if="size === 'md'">{{
-      label
-    }}</span>
+    <span class="button-label" :title="tooltip" v-if="size === 'md'">{{ label }}</span>
   </button>
 
   <button
@@ -26,9 +25,7 @@
       <OIcon v-if="icon && icon.startsWith('fa#')" :icon="icon" />
       <i v-else-if="icon && icon.startsWith('bi-')" :class="['bi', icon]" />
     </slot>
-    <span class="button-label" :title="tooltip" v-if="size === 'md'">{{
-      label
-    }}</span>
+    <span class="button-label" :title="tooltip" v-if="size === 'md'">{{ label }}</span>
   </button>
 </template>
 
@@ -52,10 +49,8 @@ const emit = defineEmits<{
 
 const tooltip = computed(() =>
   !props.helpMessage || props.helpMessage.length === 0
-    ? props.label
-      ? props.label
-      : undefined
-    : props.helpMessage,
+    ? props.label ? props.label : undefined
+    : props.helpMessage
 );
 
 const size = computed(() => (props.small ? "sm" : "md"));

@@ -29,11 +29,11 @@
             </template>
 
             <template #suffix>
-              <n-button-group size="small" class="btn-group btn-group-sm">
+              <n-button-group size="small" class="btn-group btn-group-sm" @click.stop>
                 <EditButton
                   :label="t('component.common.list.buttons.update')"
                   :small="true"
-                  @click="(e) => { e?.stopPropagation?.(); showEditForm(entity); }"
+                  @click="showEditForm(entity)"
                 />
               </n-button-group>
             </template>
@@ -67,19 +67,19 @@
           </template>
         </OCard>
       </div>
-
-      <!-- Formulaire édition entité -->
-      <AgroportalEntityForm
-        v-if="showForm"
-        ref="entityFormRef"
-        :createTitle="'component.variable.entity.add-entity'"
-        :editTitle="'component.variable.entity.edit'"
-        :editData="editData"
-        @onCreate="onFormSuccess"
-        @onUpdate="onFormSuccess"
-        @onClose="closeForm"
-      />
     </div>
+
+    <!-- Formulaire édition entité -->
+    <AgroportalEntityForm
+      v-if="showForm"
+      ref="entityFormRef"
+      :createTitle="'component.variable.entity.add-entity'"
+      :editTitle="'component.variable.entity.edit'"
+      :editData="editData"
+      @onCreate="onFormSuccess"
+      @onUpdate="onFormSuccess"
+      @onClose="closeForm"
+    />
   </div>
 </template>
 

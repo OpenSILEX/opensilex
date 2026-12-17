@@ -33,7 +33,7 @@
         @close="show = false"
       >
         <div id="facility-view">
-          <opensilex-FacilitiesView
+          <FacilitiesView
             :withActions="true"
             @onUpdate="emitOnCRUD"
             @onCreate="emitOnCRUD"
@@ -54,6 +54,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { NButton, NModal, NCard } from 'naive-ui'
 import type { NamedResourceDTO } from 'opensilex-core/model/namedResourceDTO'
+import FacilitiesView from "@/components/facilities/FacilitiesView.vue";
 
 const { t } = useI18n()
 

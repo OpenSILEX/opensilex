@@ -9,18 +9,18 @@
         <template #trigger>
             <font-awesome-icon icon="question-circle" class="devicesHelp" />
         </template>
-        {{ t('Device.devices-help') }}
+        {{ t('component.device.help') }}
         </n-tooltip>
       </h5>
 
       <CreateButton
-        :label="t('Device.add')"
+        :label="t('component.device.add')"
         @click="deviceFormRef?.showCreateForm?.()"
         class="createButton"
       />
 
       <CreateButton
-        :label="t('Device.import')"
+        :label="t('component.common.import-files.csv-import')"
         @click="showCsvForm"
         class="createButton"></CreateButton>
 
@@ -123,23 +123,3 @@ function onDeviceListUpdate(dto: any): void {
 }
 
 </style>
-
-<i18n>
-en:
-  Device:
-    title: Devices
-    description: Manage Devices
-    add: Add device
-    delete: Delete device
-    devices-help: Devices include objects, machines, electrical, electronic or mechanical devices, etc.
-    import: CSV Import
-    
-fr:
-  Device:
-    title: Appareils
-    description: Gestion des appareils
-    add: Ajouter un appareil
-    delete: Supprimer un appareil
-    devices-help: Les appareils sont des objets, machines, dispositifs électriques, électroniques, mécaniques, etc.
-    import: Import CSV
-</i18n>

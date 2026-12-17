@@ -1179,6 +1179,7 @@
             "all_devices": "Tout les appareils",
             "add": "Ajouter un appareil",
             "update": "Modifier un appareil",
+            "help": "Les appareils sont des objets, machines, dispositifs électriques, électroniques, mécaniques, etc.",
             "select_devices": "Choisir des dispositifs",
             "import" : {
                 "success-message": "appareil(s) importé(s)",
@@ -1210,6 +1211,7 @@
             "create": "Ajouter un site",
             "update": "Modifier le site",
             "delete": "Supprimer le site",
+            "help": "Les sites sont les lieux géographiques d'une organisation, définis par une adresse. Ils accueillent des installations environnementales.",
             "city": "Ville",
             "facilities": "Installations"
         },
@@ -1217,6 +1219,9 @@
             "title": "Installation environnementale",
             "description": "Gérer et configurer les installations environnementales",
             "the-facility": "L'installation environnementale",
+            "add": "Ajouter une installation environnementale",
+            "help": "Les installations environnementales correspondent aux différentes installations fixes d'une organisation. Il peut s'agir de serres, champs, chambres de culture, chambres de croissance...",
+            "experiment-count": "Expériences en cours",
             "warning": {
                 "facility-should-have-unique-site": "Il est déconseillé d'associer une installation environnementale à plusieurs sites. Veuillez vérifier à quel site appartient cette facility.",
                 "facility-default-date": "Date par défaut"

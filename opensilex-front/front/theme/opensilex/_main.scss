@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap');
 body {
     color: #212121;
     font-size: .8rem;
@@ -14,7 +15,6 @@ p {
     }
 }
 .tooltip {
-    font-family: var(--font-family);
     font-size: 12px;
     font-weight: 700;
 }

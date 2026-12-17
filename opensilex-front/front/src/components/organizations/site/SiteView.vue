@@ -1,11 +1,22 @@
 <template>
-  <div class="container-fluid">
-    <CreateButton
-      id="createSiteButton"
-      @click="onCreateClick"
-      :label="t('component.site.create')"
-      class="createButton"
-    />
+  <div>
+    <div class="container-fluid topActions">
+      <h5 class="helpIcon">
+        <n-tooltip trigger="hover" placement="top">
+          <template #trigger>
+            <font-awesome-icon icon="question-circle" class="sitesHelp" />
+          </template>
+          {{ t('component.site.help') }}
+        </n-tooltip>
+      </h5>
+
+      <CreateButton
+        id="createSiteButton"
+        @click="onCreateClick"
+        :label="t('component.site.create')"
+        class="createButton"
+      />
+    </div>
 
     <PageContent>
       <template v-slot>
@@ -32,6 +43,7 @@
 import { computed, ref } from 'vue'
 import { useStore } from 'vuex'
 import { useI18n } from "vue-i18n";
+import { NTooltip } from 'naive-ui'
 import PageContent from "@/components/layout/PageContent.vue";
 import SiteList from "@/components/organizations/site/SiteList.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
@@ -63,6 +75,26 @@ function onCreateClick() {
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
+.helpIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  margin: -15px 10px 10px 0;
+}
+
+.sitesHelp {
+  font-size: 1.3em;
+  background: #f1f1f1;
+  color: var(--main-color-theme);
+  border-radius: 50%;
+}
+
 #createSiteButton {
   margin-bottom: 10px;
   margin-top: -15px;

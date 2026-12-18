@@ -4,7 +4,7 @@
       <h5 class="helpIcon">
         <n-tooltip trigger="hover" placement="top">
           <template #trigger>
-            <font-awesome-icon icon="question-circle" class="organizationsHelp" />
+            <OIcon icon="fa#question-circle" class="organizationsHelp" />
           </template>
           {{ t('component.organization.help') }}
         </n-tooltip>
@@ -43,6 +43,7 @@ import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n'
 import { NTooltip } from 'naive-ui'
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import OrganizationListComponent from "@/components/organizations/OrganizationList.vue";
 import OrganizationFormComponent from "@/components/organizations/OrganizationForm.vue";
@@ -84,6 +85,7 @@ function refreshList() {
 }
 
 .organizationsHelp {
+  display: inline-flex;
   font-size: 1.3em;
   background: #f1f1f1;
   color: var(--main-color-theme);

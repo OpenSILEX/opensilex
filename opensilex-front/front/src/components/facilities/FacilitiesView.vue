@@ -5,7 +5,7 @@
       <h5 class="helpIcon">
         <n-tooltip trigger="hover" placement="top">
           <template #trigger>
-            <font-awesome-icon icon="question-circle" class="facilitiesHelp" />
+            <OIcon icon="fa#question-circle" class="facilitiesHelp" />
           </template>
           {{ t('component.facility.help') }}
         </n-tooltip>
@@ -100,6 +100,7 @@ import type { ExperimentGetListDTO } from 'opensilex-core/model/experimentGetLis
 import type HttpResponse from '@/lib/HttpResponse'
 import type { OpenSilexResponse } from '@/lib/HttpResponse'
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import TableView from "@/components/common/views/TableView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import ExperimentsModalList from "@/components/experiments/ExperimentsModalList.vue";
@@ -310,6 +311,7 @@ defineExpose({
 }
 
 .facilitiesHelp {
+  display: inline-flex;
   font-size: 1.3em;
   background: #f1f1f1;
   color: var(--main-color-theme);

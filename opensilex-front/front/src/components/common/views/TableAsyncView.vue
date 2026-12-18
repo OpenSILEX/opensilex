@@ -64,7 +64,7 @@
       <template v-if="isSelectable">
         <span v-if="showCount || slots.count"> | </span>
         <n-p>
-          {{ t('TableAsyncView.selected') }} :
+          {{ t('component.common.list.selected') }} :
           <span class="badge badge-pill greenThemeColor">{{ selectedCount }}</span>
         </n-p>
       </template>
@@ -725,12 +725,10 @@ defineExpose({
 
 en:
     TableAsyncView:
-        selected: Selected Elements
         display: Display
         all: All elements
 fr:
     TableAsyncView:
-        selected: Élements Sélectionnés
         display: Affichage
         all: Tous les éléments
 

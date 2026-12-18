@@ -237,6 +237,7 @@
                 "remove": "Remove from favorites"
             },
             "list": {
+                "selected": "Selected elements",
                 "buttons": {
                     "interoperability": "References",
                     "update": "Update",
@@ -261,6 +262,7 @@
             "addDocument": "Add document",
             "editDocument": "Edit document",
             "warningInstruction" : "Experimental feature",
+            "facilities": "Facilities",
             "organization": {
                 "description": "Manage and configure organizations",
                 "site": "Site",
@@ -452,6 +454,7 @@
         },
         "person": {
             "description": "Manage persons",
+            "help": "Persons are the people referenced in OpenSILEX, with or without a user account. They can be contacts of projects, experiments, devices, etc.",
             "person-uri": "Person URI",
             "form-first-name-placeholder": "Enter person first name",
             "form-last-name-placeholder": "Enter person last name",
@@ -827,7 +830,6 @@
             "delete": "Delete experiment",
             "all": "All experiments",
             "selected": "Selected experiments",
-            "selected-scientific-object": "Objects Scientifiques Sélectionnés",
             "category": "Category",
             "funding-placeholder": "Select funding",
             "filter-search-no-result": "No funding found",
@@ -1032,7 +1034,6 @@
         "scientificObjects": {
             "description": "Manage and configure scientific objects",
             "list": {
-                "selected": "Selected scientific objects",
                 "selected-all": "All scientific objects",
                 "not-used-in-experiments": "Scientific object not used in any experiment",
                 "experiments": "Scientific object used in experiment(s)"
@@ -1168,6 +1169,17 @@
         },
         "organization": {
             "title": "Organizations",
+            "add": "Add organization",
+            "help": "Organizations are the structures (research units, experimental units, etc.) that people belong to. They own sites and facilities.",
+            "filter": {
+                "type-placeholder": "Filter by type",
+                "parent-organizations": "Parents of",
+                "parent-organizations-help": "Only direct parents of this organization will be displayed",
+                "child-organizations": "Children of",
+                "child-organizations-help": "Only direct children of this organization will be displayed"
+            },
+            "parent-placeholder": "Select parent organization",
+            "child-placeholder": "Select child organization",
             "exception": {
                 "siteMustHaveParent": "A site must have at least one parent organization.",
                 "siteFacilityInvalidAddress": "The site '{site}' and the facility '{facility}' must have the same address."
@@ -1213,8 +1225,7 @@
             "update": "Update site",
             "delete": "Delete site",
             "help": "Sites are the geographical locations of an organization, defined by an address. They host facilities.",
-            "city": "City",
-            "facilities": "Facilities"
+            "city": "City"
         },
         "facility": {
             "title": "Facility",

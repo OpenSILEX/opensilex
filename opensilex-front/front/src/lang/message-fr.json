@@ -237,6 +237,7 @@
                 "remove": "Retirer des favoris"
             },
             "list": {
+                "selected": "Éléments sélectionnés",
                 "buttons": {
                     "interoperability": "Références",
                     "update": "Modifier",
@@ -261,6 +262,7 @@
             "addDocument": "Ajouter un document",
             "editDocument": "Éditer le document",
             "warningInstruction": "Fonctionnalité expérimentale",
+            "facilities": "Installations",
             "organization": {
                 "description": "Gérer et configurer les organisations",
                 "site": "Site",
@@ -452,6 +454,7 @@
         },
         "person": {
             "description": "Gérer les personnes",
+            "help": "Les personnes sont les individus référencés dans OpenSILEX, avec ou sans compte utilisateur. Elles peuvent être contacts de projets, d'expérimentations, d'appareils…",
             "person-uri": "URI de la personne",
             "form-first-name-placeholder": "Saisir le prénom",
             "form-last-name-placeholder": "Saisir le nom",
@@ -825,7 +828,6 @@
             "delete": "Supprimer l'expérimentation",
             "all": "Toutes les expérimentations",
             "selected": "Expérementations sélectionnées",
-            "selected-scientific-object": "Objects Scientifiques Sélectionnés",
             "category": "Catégorie",
             "funding-placeholder": "Selectionner financeurs",
             "filter-search-no-result": "Aucun financeurs trouvés",
@@ -1030,7 +1032,6 @@
         "scientificObjects": {
             "description": "Gérer et configurer les objets scientifiques",
             "list": {
-                "selected": "Objets scientifiques sélectionnés",
                 "selected-all": "Tous les objets scientifiques",
                 "not-used-in-experiments": "L'objet scientifique n'est utilisé dans aucune expérimentation",
                 "experiments": "L'objet scientifique est utilisé dans le/les expérimentation(s)"
@@ -1167,6 +1168,17 @@
         },
         "organization": {
             "title": "Organisation",
+            "add": "Ajouter une organisation",
+            "help": "Les organisations sont les structures (unités de recherche, unités expérimentales…) auxquelles appartiennent les personnes. Elles possèdent des sites et des installations.",
+            "filter": {
+                "type-placeholder": "Filtrer par type",
+                "parent-organizations": "Parents de",
+                "parent-organizations-help": "Seuls les parents directs de cette organisation seront affichés",
+                "child-organizations": "Enfants de",
+                "child-organizations-help": "Seuls les enfants directs de cette organisation seront affichés"
+            },
+            "parent-placeholder": "Sélectionner l'organisation parente",
+            "child-placeholder": "Sélectionner l'organisation enfant",
             "exception": {
                 "siteMustHaveParent": "Un site doit avoir au moins une organisation parente.",
                 "siteFacilityInvalidAddress": "Le site '{site}' et l'installation environnementale '{facility}' doivent avoir la même adresse."
@@ -1212,8 +1224,7 @@
             "update": "Modifier le site",
             "delete": "Supprimer le site",
             "help": "Les sites sont les lieux géographiques d'une organisation, définis par une adresse. Ils accueillent des installations environnementales.",
-            "city": "Ville",
-            "facilities": "Installations"
+            "city": "Ville"
         },
         "facility": {
             "title": "Installation environnementale",

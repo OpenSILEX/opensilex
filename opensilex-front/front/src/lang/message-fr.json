@@ -83,6 +83,7 @@
             "comment": "Description",
             "details-label": "Description",
             "list-label": "Liste",
+            "return-to-list": "Retourner à la liste",
             "element": "L'élément",
             "keyword": "Mot clé",
             "keywords": "Mot clés",

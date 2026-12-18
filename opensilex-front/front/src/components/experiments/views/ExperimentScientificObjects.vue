@@ -125,19 +125,22 @@
         <n-layout-content class="event-content">
           <div class="so-panels" :class="{ 'so-panels--row': searchFiltersToggle }">
             <n-card class="treePanel">
-              <div class="card-header">
-                <h3 class="d-inline">
-                  <OIcon icon="bi#bi-bullseye" class="title-icon"></OIcon>
-                  {{ t("component.experiment.selected-scientific-object" +
-                    "") }}
-                </h3>&nbsp;
-                <span class="badge badge-pill greenThemeColor">{{ selectedObjects.length }}</span>
+              <n-space class="listActionButtons" align="center">
+                <n-dropdown
+                    :options="selectionOptions"
+                    trigger="hover"
+                    @select="handleSelectionAction"
+                >
+                  <n-button size="small" class="greenThemeColor">
+                    {{ t('component.common.display') }}
+                  </n-button>
+                </n-dropdown>
 
                 <n-dropdown
                     :options="dropdownOptions"
                     :disabled="selectedObjects.length === 0"
                     trigger="hover"
-                    class="mb-2 mr-2"
+                    placement="bottom-end"
                     @select="handleDropdownAction"
                 >
                   <n-button
@@ -148,18 +151,27 @@
                     {{ t('component.common.actions') }}
                   </n-button>
                 </n-dropdown>
-              </div>
 
-              <div class="row align-items-center">
-                <div class="col-auto">
-                  <n-checkbox
-                      v-model:checked="selectAll"
-                      :label="t('component.common.import-files.select-all')"
-                      class="selection-box"
-                      @update:checked="onSelectAll()"
-                  ></n-checkbox>
+                <div class="displayAndListSelectionCount">
+                  <strong>
+                    <span v-if="soTree?.rootTotalCount" class="ml-1">
+                      {{ t('component.common.list.pagination.nbEntries', {
+                        limit: 1,
+                        offset: soTree.loadedRootCount,
+                        totalRow: n(soTree.rootTotalCount)
+                      }) }}
+                    </span>
+                    <span v-else class="ml-1">
+                      {{ t('component.common.list.pagination.noEntries') }}
+                    </span>
+                  </strong>
+                  <span> | </span>
+                  <n-p>
+                    {{ t('component.common.list.selected') }} :
+                    <span class="badge badge-pill greenThemeColor">{{ selectedObjects.length }}</span>
+                  </n-p>
                 </div>
-              </div>
+              </n-space>
 
               <TreeViewAsync
                   ref="soTree"
@@ -169,8 +181,16 @@
                   :enableSelection="true"
                   @select="displayScientificObjectDetailsIfNew($event.data.uri)"
               >
+                <template v-slot:headerSelection>
+                  <n-checkbox
+                      :checked="selectAll && selectedObjects.length > 0"
+                      :indeterminate="!selectAll && selectedObjects.length > 0"
+                      @update:checked="onHeaderSelectionChange"
+                  />
+                </template>
+
                 <template v-slot:node="{ node }">
-                  <span>{{ node.title }}</span>
+                  {{ node.title }}
                 </template>
 
                 <template v-slot:buttons="{ node }">
@@ -272,7 +292,7 @@ import {computed, inject, onBeforeUnmount, onMounted, ref, useTemplateRef} from 
 import {useRoute, useRouter} from "vue-router";
 import {useStore} from "vuex";
 import {useI18n} from "vue-i18n";
-import {NButton, NButtonGroup, NCard, NCheckbox, NFormItem, NLayout, NLayoutContent} from "naive-ui";
+import {NButton, NButtonGroup, NCard, NCheckbox, NFormItem, NLayout, NLayoutContent, NSpace} from "naive-ui";
 import {ScientificObjectsService} from "opensilex-core/index";
 import {EventsService} from "opensilex-core/api/events.service";
 import {AnnotationsService} from "opensilex-core/api/annotations.service";
@@ -305,7 +325,7 @@ const opensilex = inject<OpenSilexVuePlugin>('$opensilex')
 const route = useRoute()
 const router = useRouter()
 const store = useStore()
-const {t} = useI18n()
+const {t, n} = useI18n()
 const soService = opensilex.getService<ScientificObjectsService>('opensilex.ScientificObjectsService')
 const eventsService = opensilex.getService<EventsService>('opensilex.EventsService')
 const annotationsService = opensilex.getService<AnnotationsService>('opensilex.AnnotationsService')
@@ -897,6 +917,21 @@ function exportCSV(exportAll: boolean) {
   );
 }
 
+const selectionOptions = computed(() => [
+  {label: t('component.common.resetSelected'), key: 'resetSelected'},
+  {type: 'divider'},
+  {label: t('component.common.select-all'), key: 'selectAll'}
+])
+
+function handleSelectionAction(key: string) {
+  selectAll.value = key === 'selectAll';
+  onSelectAll();
+}
+
+function onHeaderSelectionChange(checked: boolean) {
+  handleSelectionAction(checked ? 'selectAll' : 'resetSelected');
+}
+
 function onSelectAll() {
   selectedObjects.value = [];
 
@@ -935,6 +970,10 @@ function onSelectAll() {
 
 <style scoped lang="scss">
 
+.pageActionsBtns {
+  margin-left: 0;
+}
+
 .createButton {
   margin-top: 10px;
 }
@@ -954,14 +993,20 @@ function onSelectAll() {
   padding-left: 12px;
 }
 
-.card-header {
-  padding-top: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+.listActionButtons {
+  position: relative;
+  display: flex;
+  gap: 0 !important;
+  min-height: 28px;
+  margin: 0 0 8px;
 }
 
-.card-header .badge {
-  margin: 5px;
+.displayAndListSelectionCount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 0.8rem;
 }
 
 .btn-disabled {
@@ -969,11 +1014,6 @@ function onSelectAll() {
   color: #2e2e2e !important;
   border: none !important;
   cursor: not-allowed;
-}
-
-.selection-box {
-  margin-top: 1px;
-  margin-left: 24px;
 }
 
 /* Detail placed under the tree when the filters sidebar is open,

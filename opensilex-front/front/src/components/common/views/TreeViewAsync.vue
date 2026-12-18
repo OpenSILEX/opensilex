@@ -1,4 +1,3 @@
-```vue
 <template>
   <Overlay :show="isSearching && !isGlobalLoaderVisible">
     <div class="async-tree-wrapper">

@@ -7,7 +7,7 @@
       <h5 class="helpIcon">
         <n-tooltip trigger="hover" placement="top">
         <template #trigger>
-            <font-awesome-icon icon="question-circle" class="devicesHelp" />
+            <OIcon icon="fa#question-circle" class="devicesHelp" />
         </template>
         {{ t('component.device.help') }}
         </n-tooltip>
@@ -62,6 +62,7 @@ import DeviceList from "@/components/devices/DeviceList.vue";
 import HttpResponse, {OpenSilexResponse} from "@/lib/HttpResponse";
 import PageActions from "@/components/layout/PageActions.vue";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 
 const store = useStore()
@@ -116,6 +117,7 @@ function onDeviceListUpdate(dto: any): void {
 }
 
 .devicesHelp {
+  display: inline-flex;
   font-size: 1.3em;
   background: #f1f1f1;
   color: var(--main-color-theme);

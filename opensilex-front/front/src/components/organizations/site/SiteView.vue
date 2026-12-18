@@ -13,7 +13,7 @@
       <CreateButton
         id="createSiteButton"
         @click="onCreateClick"
-        :label="t('component.site.create')"
+        label="component.site.create"
         class="createButton"
       />
     </div>

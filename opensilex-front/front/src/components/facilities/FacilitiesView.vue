@@ -14,7 +14,7 @@
       <CreateButton
         v-if="user.hasCredential(credentials.CREDENTIAL_FACILITY_MODIFICATION_ID)"
         @click="facilityFormRef?.showCreateForm?.()"
-        :label="t(createButtonLabel)"
+        :label="createButtonLabel"
         class="createButton"
       />
     </div>

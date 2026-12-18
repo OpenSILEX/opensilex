@@ -11,7 +11,7 @@
         @select="onDisplayDropdownSelect"
     >
       <n-button size="small" class="greenThemeColor">
-        {{ t('TableAsyncView.display') }}
+        {{ t('component.common.display') }}
       </n-button>
     </n-dropdown>
 
@@ -191,7 +191,7 @@ const displayDropdownOptions = computed<DropdownOption[]>(() => [
   {
     key: 'onlySelected' satisfies DisplayAction,
     label: onlySelected.value
-      ? t('TableAsyncView.all')
+      ? t('component.common.list.all')
       : t('component.common.selected-only'),
   },
   { key: 'resetSelected' satisfies DisplayAction, label: t('component.common.resetSelected') },
@@ -720,16 +720,3 @@ defineExpose({
   word-break: revert;
 }
 </style>
-
-<i18n>
-
-en:
-    TableAsyncView:
-        display: Display
-        all: All elements
-fr:
-    TableAsyncView:
-        display: Affichage
-        all: Tous les éléments
-
-</i18n>

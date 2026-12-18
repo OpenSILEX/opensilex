@@ -9,11 +9,11 @@
           @reset="resetFilters"
         >
           <!-- Name -->
-          <n-form-item :label="t('ProvenanceList.name')" class="compact-form-item">
+          <n-form-item :label="t('component.common.name')" class="compact-form-item">
             <n-input
               v-model:value="filter.name"
               clearable
-              :placeholder="t('ProvenanceList.name-placeholder')"
+              :placeholder="t('component.provenance.name-placeholder')"
               @keydown.enter.prevent.stop="applyFilters"
             />
           </n-form-item>
@@ -23,8 +23,8 @@
             <TypeForm
               v-model:type="filter.activity_type"
               :baseType="Prov.ACTIVITY_TYPE_URI"
-              :label="t('ProvenanceList.activity_type')"
-              :placeholder="t('ProvenanceList.activity_type-placeholder')"
+              :label="t('component.provenance.activity-type')"
+              :placeholder="t('component.provenance.activity-type-placeholder')"
               class="searchFilter"
               @handlingEnterKey="applyFilters"
             />
@@ -83,7 +83,7 @@
             :defaultPageSize="pageSize"
             :isSelectable="isSelectable"
             :showHeaderCount="false"
-            labelNumberOfSelectedRow="ProvenanceList.selected"
+            labelNumberOfSelectedRow="component.provenance.selected"
             iconNumberOfSelectedRow="bi#bi-bullseye"
             @select="emit('select', $event)"
             @unselect="emit('unselect', $event)"
@@ -135,13 +135,13 @@
                 <EditButton
                   v-if="user.hasCredential(credentials.CREDENTIAL_PROVENANCE_MODIFICATION_ID)"
                   @click="emit('onEdit', data.item.uri)"
-                  :label="t('ProvenanceList.update')"
+                  :label="t('component.provenance.update')"
                   :small="true"
                 />
                 <DeleteButton
                   v-if="user.hasCredential(credentials.CREDENTIAL_PROVENANCE_DELETE_ID)"
                   @click="deleteProvenance(data.item.uri)"
-                  :label="t('ProvenanceList.delete')"
+                  :label="t('component.provenance.delete')"
                   :small="true"
                 />
               </n-button-group>
@@ -265,9 +265,9 @@ const activeFiltersCount = computed(() => {
 const fields = computed(() => {
   const tableFields: TableField[] = [
     { key: 'name', label: 'component.common.name', sortable: true },
-    { key: 'activity_type', label: t('ProvenanceList.activity_type'), sortable: true },
-    { key: 'activity_start_date', label: t('ProvenanceList.activity_start_date'), sortable: true },
-    { key: 'activity_end_date', label: t('ProvenanceList.activity_end_date'), sortable: true }
+    { key: 'activity_type', label: t('component.provenance.activity-type'), sortable: true },
+    { key: 'activity_start_date', label: t('component.common.date-time.startDate'), sortable: true },
+    { key: 'activity_end_date', label: t('component.common.date-time.endDate'), sortable: true }
   ]
 
   if (!props.noActions) {
@@ -456,32 +456,3 @@ defineExpose({
   margin-top: 5px;
 }
 </style>
-
-<i18n>
-en:
-  ProvenanceList:
-    selected: Selected provenances
-    update: Update provenance
-    delete: Delete provenance
-    name: Name
-    name-placeholder: Enter provenance name
-    activity_type-placeholder: Select a type of activity
-    label-filter: Search provenances
-    activity_type: Activity type
-    activity_start_date: Start date
-    activity_end_date: End date
-
-fr:
-  ProvenanceList:
-    selected: Provenances sélectionnées
-    update: Modifier la provenance
-    delete: Supprimer la provenance
-    name: Nom
-    name-placeholder: Entrer un nom de provenance
-    activity_type-placeholder: Selectionner un type d'activité
-    label-filter: Rechercher des provenances
-    activity_type: Type d'activité
-    activity_start_date: Date de début
-    activity_end_date: Date de fin
-
-</i18n>

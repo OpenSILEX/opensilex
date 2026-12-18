@@ -14,13 +14,13 @@
       </h5>
 
       <CreateButton
-        :label="t('component.device.add')"
+        label="component.device.add"
         @click="deviceFormRef?.showCreateForm?.()"
         class="createButton"
       />
 
       <CreateButton
-        :label="t('component.common.import-files.csv-import')"
+        label="component.common.import-files.csv-import"
         @click="showCsvForm"
         class="createButton"></CreateButton>
 

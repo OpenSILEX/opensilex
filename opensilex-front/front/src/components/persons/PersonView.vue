@@ -12,7 +12,7 @@
 
       <CreateButton
         @click="onCreateButtonClick"
-        :label="t('component.person.add')"
+        label="component.person.add"
         class="createButton">
       </CreateButton>
     </div>

@@ -238,6 +238,7 @@
             },
             "list": {
                 "selected": "Éléments sélectionnés",
+                "all": "Tous les éléments",
                 "buttons": {
                     "interoperability": "Références",
                     "update": "Modifier",
@@ -505,6 +506,22 @@
         },
         "variable": {
             "modal-title": "Variables sélectionnées",
+            "list": {
+                "name-placeholder": "Entrer un nom de variable",
+                "label-filter-placeholder": "Rechercher des variables : Hauteur de plante, plante, humidité, analyse d'image, pourcentage, air.*humidité, etc. Ce filtre s'applique au nom d'une variable.",
+                "add-groupVariable": "Ajouter à un groupe de variables existant",
+                "add-newGroupVariable": "Ajouter à un nouveau groupe de variables",
+                "export-variables": "Exporter la liste de variables",
+                "export-variables-details": "Exporter la liste détaillée de variables",
+                "import-variables-from-shared-resources": "Importer depuis la source partagée",
+                "variablesGroup": "Variable utilisée dans un ou plusieurs groupes de variables",
+                "not-used-in-variablesGroup": "La variable n'est utilisée dans aucun groupe de variables",
+                "selected-all": "Toutes les variables",
+                "withoutGroup": "Pas dans ce groupe",
+                "withoutGroup-info": "Cocher la case pour filtrer les variables qui n'appartiennent pas au groupe sélectionné",
+                "group-actions": "Groupes",
+                "import-export-actions": "Import / Export"
+            },
             "entity": {
                 "entity": "Entité",
                 "add-entity": "Ajouter une entité",
@@ -1233,6 +1250,8 @@
             "add": "Ajouter une installation environnementale",
             "help": "Les installations environnementales correspondent aux différentes installations fixes d'une organisation. Il peut s'agir de serres, champs, chambres de culture, chambres de croissance...",
             "experiment-count": "Expériences en cours",
+            "modal-title": "Installations de {0}",
+            "no-facilities": "Aucune installation",
             "warning": {
                 "facility-should-have-unique-site": "Il est déconseillé d'associer une installation environnementale à plusieurs sites. Veuillez vérifier à quel site appartient cette facility.",
                 "facility-default-date": "Date par défaut"
@@ -1257,7 +1276,13 @@
         "provenance": {
             "description": "Décrire la provenance de données",
             "all_provenances": "Toutes les provenances",
-            "search-provenances": "Rechercher des provenances"
+            "search-provenances": "Rechercher des provenances",
+            "selected": "Provenances sélectionnées",
+            "update": "Modifier la provenance",
+            "delete": "Supprimer la provenance",
+            "name-placeholder": "Entrer un nom de provenance",
+            "activity-type": "Type d'activité",
+            "activity-type-placeholder": "Sélectionner un type d'activité"
         },
         "data": {
             "lastMedianData": "Dernière valeur médiane",

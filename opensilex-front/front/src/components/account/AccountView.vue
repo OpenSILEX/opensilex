@@ -1,11 +1,13 @@
 <template>
-  <div class="container-fluid">
-    <CreateButton
-      v-if="user.hasCredential(credentials.CREDENTIAL_ACCOUNT_MODIFICATION_ID)"
-      @click="onCreateButtonClick()"
-      :label="t('component.account.add')"
-      class="createButton">
-    </CreateButton>
+  <div>
+    <div class="container-fluid topActions">
+      <CreateButton
+        v-if="user.hasCredential(credentials.CREDENTIAL_ACCOUNT_MODIFICATION_ID)"
+        @click="onCreateButtonClick()"
+        :label="t('component.account.add')"
+        class="createButton">
+      </CreateButton>
+    </div>
 
     <PageContent>
       <template v-slot>
@@ -62,6 +64,11 @@ function onAccountListEdit(dto: any): void {
 </script>
 
 <style scoped lang="scss">
+
+.topActions {
+  display: flex;
+  align-items: center;
+}
 
 .createButton{
   margin-bottom: 10px;

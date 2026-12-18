@@ -688,6 +688,14 @@ body.modal-open {
     color: #fff;
 }
 
+/* Selected elements counter of the lists: rounded, without hover effect */
+.badge-pill.greenThemeColor,
+.badge-pill.greenThemeColor:hover {
+    border-radius: 50rem;
+    background-color: var(--main-color-theme);
+    border-color: var(--main-color-theme);
+}
+
 .page-header {
     height: 20px;
 }

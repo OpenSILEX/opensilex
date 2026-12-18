@@ -13,7 +13,7 @@
       <CreateButton
         id="createOrgaButton"
         @click="onCreateClick"
-        :label="t('component.organization.add')"
+        label="component.organization.add"
         class="createButton"
       />
     </div>

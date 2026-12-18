@@ -238,6 +238,7 @@
             },
             "list": {
                 "selected": "Selected elements",
+                "all": "All elements",
                 "buttons": {
                     "interoperability": "References",
                     "update": "Update",
@@ -505,6 +506,22 @@
         },
         "variable" : {
             "modal-title": "Selected variables",
+            "list": {
+                "name-placeholder": "Enter variable name",
+                "label-filter-placeholder": "Search variables, plant height, plant, humidity, image processing, percentage, air.*humidity, etc. This filter apply on variable name.",
+                "add-groupVariable": "Add to an existing group of variables",
+                "add-newGroupVariable": "Add to a new group of variables",
+                "export-variables": "Export variable list",
+                "export-variables-details": "Export detailed variable list",
+                "import-variables-from-shared-resources": "Import from the shared source",
+                "variablesGroup": "Variable used in one or many groups of variables",
+                "not-used-in-variablesGroup": "Variable not used in any group of variables",
+                "selected-all": "All variables",
+                "withoutGroup": "Not in group",
+                "withoutGroup-info": "Select the checkbox to filter the variables that are not included in the selected group",
+                "group-actions": "Groups",
+                "import-export-actions": "Import / Export"
+            },
             "entity" : {
                 "entity" : "Entity",
                 "add-entity": "Add entity",
@@ -1232,6 +1249,8 @@
             "add": "Add facility",
             "help": "Facilities correspond to the various fixed installations of an organization. These can be greenhouses, fields, culture chambers, growth chambers...",
             "experiment-count": "Current experiments",
+            "modal-title": "Facilities of {0}",
+            "no-facilities": "No facilities",
             "warning": {
                 "facility-should-have-unique-site": "It is not recommended to associate a facility with multiple sites. Please verify which site this facility belongs to.",
                 "facility-default-date": "Default date"
@@ -1256,7 +1275,13 @@
         "provenance": {
             "description": "Describe data provenance",
             "all_provenances": "All Provenances",
-            "search-provenances": "Search provenances"
+            "search-provenances": "Search provenances",
+            "selected": "Selected provenances",
+            "update": "Update provenance",
+            "delete": "Delete provenance",
+            "name-placeholder": "Enter provenance name",
+            "activity-type": "Activity type",
+            "activity-type-placeholder": "Select a type of activity"
         },
         "data": {
             "lastMedianData": "Last median value",

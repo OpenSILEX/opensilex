@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-if="!safeFacilities.length" id="no-facilities">
-      {{ t('FacilitiesModalList.no_facilities') }}
+      {{ t('component.facility.no-facilities') }}
     </div>
 
     <n-button
@@ -27,7 +27,7 @@
 
     <n-modal v-model:show="show" class="facilities-modal">
       <n-card
-        :title="t('FacilitiesModalList.title', [hostNameForTitle])"
+        :title="t('component.facility.modal-title', [hostNameForTitle])"
         closable
         style="width: 65%; height: 90%;"
         @close="show = false"
@@ -97,14 +97,3 @@ function showPopup() {
 //   width: fit-content;
 // }
 </style>
-
-<i18n>
-en:
-  FacilitiesModalList:
-    title: "Facilities of {0}"
-    no_facilities: "No facilities"
-fr:
-  FacilitiesModalList:
-    title: "Installations de {0}"
-    no_facilities: "Aucune installation"
-</i18n>

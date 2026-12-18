@@ -21,7 +21,7 @@
     <n-form-item :label="t('component.common.name')">
       <n-input
         v-model:value="filter.name"
-        :placeholder="t('VariableList.name-placeholder')"
+        :placeholder="t('component.variable.list.name-placeholder')"
         @keydown.enter.prevent.stop="applyFilters"
         clearable
       />
@@ -66,8 +66,8 @@
 
     <!-- <n-form-item :show-feedback="false"> -->
     <CheckboxForm
-      :title="t('VariableList.withoutGroup')"
-      :helpMessage="t('VariableList.withoutGroup-info')"
+      :title="t('component.variable.list.withoutGroup')"
+      :helpMessage="t('component.variable.list.withoutGroup-info')"
       v-model:value="withoutGroup"
       class="searchFilter"
     />
@@ -594,10 +594,10 @@ function createColumns(t: Function, emit: Function, loadVariablesGroupFromVariab
         const uri = row.item.uri
         const groups = variableGroupsList[uri] || []
         if (groups.length === 0) {
-          return h('p', {}, t('VariableList.not-used-in-variablesGroup'))
+          return h('p', {}, t('component.variable.list.not-used-in-variablesGroup'))
         }
         return h('div', {}, [
-          h('p', {}, t('VariableList.variablesGroup')),
+          h('p', {}, t('component.variable.list.variablesGroup')),
           h('ul', {}, groups.map(group =>
             h('li', { key: group.uri }, `${group.name} (${group.uri})`)
           ))
@@ -724,23 +724,23 @@ const columns = computed(() => {
 const dropdownOptions = computed(() => [
   {
     type: 'group',
-    label: t('VariableList.group-actions'),
+    label: t('component.variable.list.group-actions'),
     key: 'actions',
     children: [
-      { label: t('VariableList.add-groupVariable'), key: 'addVariablesToGroups' },
-      { label: t('VariableList.add-newGroupVariable'), key: 'showGroupVariablesCreateForm' }
+      { label: t('component.variable.list.add-groupVariable'), key: 'addVariablesToGroups' },
+      { label: t('component.variable.list.add-newGroupVariable'), key: 'showGroupVariablesCreateForm' }
     ]
   },
   { type: 'divider' },
   {
     type: 'group',
-    label: t('VariableList.import-export-actions'),
+    label: t('component.variable.list.import-export-actions'),
     key: 'importExport',
     children: [
-      { label: t('VariableList.export-variables'), key: 'classicExportVariables' },
-      { label: t('VariableList.export-variables-details'), key: 'detailsExportVariables' },
+      { label: t('component.variable.list.export-variables'), key: 'classicExportVariables' },
+      { label: t('component.variable.list.export-variables-details'), key: 'detailsExportVariables' },
       ...(filter.sharedResourceInstance
-        ? [{ label: t('VariableList.import-variables-from-shared-resources'), key: 'importVariablesOnLocal' }]
+        ? [{ label: t('component.variable.list.import-variables-from-shared-resources'), key: 'importVariablesOnLocal' }]
         : [])
     ]
   }
@@ -841,7 +841,7 @@ function detailsExportVariables() {
 }
 
 const selectionOptions = computed(() => [
-  { label: onlySelected.value ? t('VariableList.selected-all') : t('component.common.selected-only') + t(' (' + selectedCount.value + ')'), key: 'toggleOnlySelected' },
+  { label: onlySelected.value ? t('component.variable.list.selected-all') : t('component.common.selected-only') + t(' (' + selectedCount.value + ')'), key: 'toggleOnlySelected' },
   { type: 'divider' },
   { label: t('component.common.resetSelected'), key: 'resetSelection' },
   // "Select all" would ignore maximumSelectedRows
@@ -1363,40 +1363,3 @@ defineExpose({
 }
 
 </style>
-
-<i18n>
-en:
-  VariableList:
-    name-placeholder: Enter variable name
-    label-filter-placeholder: "Search variables, plant height, plant, humidity, image processing, percentage, air.*humidity, etc.
-            This filter apply on variable name."
-    add-groupVariable: Add to an existing group of variables
-    add-newGroupVariable: Add to a new group of variables
-    export-variables: Export variable list
-    export-variables-details: Export detailed variable list
-    import-variables-from-shared-resources: Import from the shared source
-    variablesGroup: Variable used in one or many groups of variables
-    not-used-in-variablesGroup: Variable not used in any group of variables
-    selected-all: All variables
-    withoutGroup: Not in group
-    withoutGroup-info: Select the checkbox to filter the variables that are not included in the selected group
-    group-actions: Groups
-    import-export-actions: Import / Export
-fr:
-  VariableList:
-    name-placeholder: Entrer un nom de variable
-    label-filter-placeholder: "Rechercher des variables : Hauteur de plante, plante, humidité, analyse d'image, pourcentage, air.*humidité, etc.
-            Ce filtre s'applique au nom d'une variable."
-    add-groupVariable: Ajouter à un groupe de variables existant
-    add-newGroupVariable: Ajouter à un nouveau groupe de variables
-    export-variables: Exporter la liste de variables
-    export-variables-details: Exporter la liste détaillée de variables
-    import-variables-from-shared-resources: Importer depuis la source partagée
-    variablesGroup: Variable utilisé dans un ou plusieurs groupe de variables
-    not-used-in-variablesGroup: La variable n'est utilisé dans aucun groupe de variables
-    selected-all: Toutes les variables
-    withoutGroup: Pas dans ce groupe
-    withoutGroup-info: Cocher la case pour filtrer les variables qui n'appartiennent pas au groupe sélectionné
-    group-actions: Groupes
-    import-export-actions: Import / Export
-</i18n>

@@ -631,6 +631,26 @@ defineExpose({
   width: var(--tree-actions-width);
 }
 
+/*
+ * Séparateurs de colonnes de l'en-tête, comme ceux des n-data-table.
+ */
+.async-tree-header > .async-tree-type,
+.async-tree-header-actions {
+  position: relative;
+}
+
+.async-tree-header > .async-tree-type::before,
+.async-tree-header-actions::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 2px;
+  height: 50%;
+  background-color: #efeff5;
+  transform: translateY(-50%);
+}
+
 :deep(.async-tree) {
   color: black;
 }
@@ -644,6 +664,10 @@ defineExpose({
   box-sizing: border-box;
   align-items: center;
   border-bottom: 1px solid #efeff5;
+}
+
+:deep(.n-tree-node-wrapper:nth-child(even) .n-tree-node) {
+  background-color: rgba(0, 0, 100, 0.02);
 }
 
 /*

@@ -1,15 +1,6 @@
 <template>
   <div>
     <div class="container-fluid topActions">
-      <h5 class="helpIcon">
-        <n-tooltip trigger="hover" placement="top">
-          <template #trigger>
-            <OIcon icon="fa#question-circle" class="personsHelp" />
-          </template>
-          {{ t('component.person.help') }}
-        </n-tooltip>
-      </h5>
-
       <CreateButton
         @click="onCreateButtonClick"
         label="component.person.add"
@@ -41,12 +32,10 @@ import {useStore} from "vuex";
 import {computed, useTemplateRef} from "vue";
 import {OpenSilexStore} from "@/models/Store";
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
-import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import PageContent from "@/components/layout/PageContent.vue";
 import PersonList from "@/components/persons/PersonList.vue";
 import PersonForm from "@/components/persons/PersonForm.vue";
 import {useI18n} from "vue-i18n";
-import {NTooltip} from "naive-ui";
 
 const store = useStore() as OpenSilexStore;
 const { t } = useI18n();
@@ -74,22 +63,6 @@ function onPersonListEdit(dto){
 .topActions {
   display: flex;
   align-items: center;
-}
-
-.helpIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  margin: -15px 10px 10px 0;
-}
-
-.personsHelp {
-  display: inline-flex;
-  font-size: 1.3em;
-  background: #f1f1f1;
-  color: var(--main-color-theme);
-  border-radius: 50%;
 }
 
 .createButton{

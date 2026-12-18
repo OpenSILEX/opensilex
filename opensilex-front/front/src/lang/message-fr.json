@@ -455,7 +455,6 @@
         },
         "person": {
             "description": "Gérer les personnes",
-            "help": "Les personnes sont les individus référencés dans OpenSILEX, avec ou sans compte utilisateur. Elles peuvent être contacts de projets, d'expérimentations, d'appareils…",
             "person-uri": "URI de la personne",
             "form-first-name-placeholder": "Saisir le prénom",
             "form-last-name-placeholder": "Saisir le nom",
@@ -1184,7 +1183,6 @@
         "organization": {
             "title": "Organisation",
             "add": "Ajouter une organisation",
-            "help": "Les organisations sont les structures (unités de recherche, unités expérimentales…) auxquelles appartiennent les personnes. Elles possèdent des sites et des installations.",
             "filter": {
                 "type-placeholder": "Filtrer par type",
                 "parent-organizations": "Parents de",
@@ -1238,7 +1236,6 @@
             "create": "Ajouter un site",
             "update": "Modifier le site",
             "delete": "Supprimer le site",
-            "help": "Les sites sont les lieux géographiques d'une organisation, définis par une adresse. Ils accueillent des installations environnementales.",
             "city": "Ville"
         },
         "facility": {

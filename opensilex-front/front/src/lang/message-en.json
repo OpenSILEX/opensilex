@@ -455,7 +455,6 @@
         },
         "person": {
             "description": "Manage persons",
-            "help": "Persons are the people referenced in OpenSILEX, with or without a user account. They can be contacts of projects, experiments, devices, etc.",
             "person-uri": "Person URI",
             "form-first-name-placeholder": "Enter person first name",
             "form-last-name-placeholder": "Enter person last name",
@@ -1185,7 +1184,6 @@
         "organization": {
             "title": "Organizations",
             "add": "Add organization",
-            "help": "Organizations are the structures (research units, experimental units, etc.) that people belong to. They own sites and facilities.",
             "filter": {
                 "type-placeholder": "Filter by type",
                 "parent-organizations": "Parents of",
@@ -1239,7 +1237,6 @@
             "create": "Add site",
             "update": "Update site",
             "delete": "Delete site",
-            "help": "Sites are the geographical locations of an organization, defined by an address. They host facilities.",
             "city": "City"
         },
         "facility": {

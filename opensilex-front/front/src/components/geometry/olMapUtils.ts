@@ -4,17 +4,18 @@ import type {EventsKey} from 'ol/events';
 import type {Coordinate} from 'ol/coordinate';
 import type {Extent} from 'ol/extent';
 import {boundingExtent, getCenter, isEmpty} from 'ol/extent';
-import Feature from 'ol/Feature';
+import Feature, {type FeatureLike} from 'ol/Feature';
 import GeoJSON from 'ol/format/GeoJSON';
 import type Geometry from 'ol/geom/Geometry';
 import type LineString from 'ol/geom/LineString';
 import type MultiPolygon from 'ol/geom/MultiPolygon';
 import Point from 'ol/geom/Point';
 import type Polygon from 'ol/geom/Polygon';
-import VectorLayer from 'ol/layer/Vector';
+import {fromExtent} from 'ol/geom/Polygon';
+import VectorLayer, {type Options as VectorLayerOptions} from 'ol/layer/Vector';
 import Cluster from 'ol/source/Cluster';
 import {asArray, type Color} from 'ol/color';
-import type VectorSource from 'ol/source/Vector';
+import VectorSource from 'ol/source/Vector';
 import {Circle as CircleStyle, Fill, Stroke, Style, Text} from 'ol/style';
 import type {GeoJsonObject} from 'opensilex-core/index';
 
@@ -25,7 +26,7 @@ import type {GeoJsonObject} from 'opensilex-core/index';
 
 /** Projection of the coordinates of the API: longitude/latitude (WGS 84). */
 export const DATA_PROJECTION = 'EPSG:4326';
-/** Projection of the map: Web Mercator, as the OpenStreetMap tiles. */
+/** Projection of the map: Web Mercator, same as the OpenStreetMap tiles. (Coordinate system representing rolled out globe in meters where center is lon, lat 0)*/
 export const MAP_PROJECTION = 'EPSG:3857';
 /** Maximum zoom level when fitting the map to some features, so that a single point isn't zoomed in too much. */
 export const FIT_MAX_ZOOM = 17;
@@ -67,13 +68,26 @@ export function themeColor(variable: string, fallback: string, opacity = 1): Col
 const geoJsonFormat = new GeoJSON({dataProjection: DATA_PROJECTION, featureProjection: MAP_PROJECTION});
 
 /**
+ * Writes an extent of longitude and latitude as a GeoJSON polygon, e.g. to search the areas or the devices of the
+ * visible part of a map.
+ *
+ * @param extent extent in longitude and latitude (EPSG:4326), not in map projection
+ */
+export function extentToGeoJson(extent: Extent): GeoJsonObject {
+    return new GeoJSON().writeGeometryObject(fromExtent(extent));
+}
+
+/**
  * Reads a GeoJSON feature or geometry of the API (EPSG:4326) as an OpenLayers feature of the map (EPSG:3857).
  *
  * @param geojson GeoJSON feature or geometry
  * @param properties properties set on the feature (uri, name, type...)
  * @returns the feature, or undefined when the GeoJSON has no geometry
  */
-export function readGeoJsonFeature(geojson: GeoJsonObject, properties: Record<string, unknown>): Feature<Geometry> | undefined {
+export function readGeoJsonFeature(
+    geojson: GeoJsonObject,
+    properties: Record<string, unknown>
+): Feature<Geometry> | undefined {
     const read = geoJsonFormat.readFeature(geojson);
     const feature = (Array.isArray(read) ? read[0] : read) as Feature<Geometry> | undefined;
     if (!feature?.getGeometry()) {
@@ -147,7 +161,11 @@ export function fitFeatures(view: View, features: Feature<Geometry>[], padding?:
  * @param colors colours of the dots
  * @param range zoom levels or resolutions where the clusters are displayed
  */
-export function createClusterLayer(source: VectorSource<Feature<Geometry>>, colors: ClusterColors, range: VisibilityRange = {}): VectorLayer<Cluster<Feature<Geometry>>> {
+export function createClusterLayer(
+    source: VectorSource<Feature<Geometry>>,
+    colors: ClusterColors,
+    range: VisibilityRange = {}
+): VectorLayer<Cluster<Feature<Geometry>>> {
     const cluster = new Cluster<Feature<Geometry>>({
         distance: 25,
         source,
@@ -164,6 +182,38 @@ export function createClusterLayer(source: VectorSource<Feature<Geometry>>, colo
 }
 
 /**
+ * Replaces a set of layers that draw features grouped by type (one layer per type): removes the previous layers from
+ * the map and from `layers`, then adds one new layer per type found in the features.
+ *
+ * @param map map that draws the layers
+ * @param layers layers by type, emptied then filled with the new layers
+ * @param features features to draw, of any type
+ * @param typeOf gives the type of a feature
+ * @param options options of each new layer (style, zoom levels, z-index)
+ */
+export function replaceLayersByType(
+    map: OlMap,
+    layers: Map<string, VectorLayer<VectorSource<Feature<Geometry>>>>,
+    features: Feature<Geometry>[],
+    typeOf: (feature: Feature<Geometry>) => string,
+    options: VectorLayerOptions<VectorSource<Feature<Geometry>>> = {}
+): void {
+    layers.forEach(layer => map.removeLayer(layer));
+    layers.clear();
+
+    const featuresByType = new Map<string, Feature<Geometry>[]>();
+    for (const feature of features) {
+        const type = typeOf(feature);
+        featuresByType.set(type, [...(featuresByType.get(type) ?? []), feature]);
+    }
+    featuresByType.forEach((typeFeatures, type) => {
+        const layer = new VectorLayer({...options, source: new VectorSource({features: typeFeatures})});
+        layers.set(type, layer);
+        map.addLayer(layer);
+    });
+}
+
+/**
  * Creates the style function of a cluster layer. Each cluster is drawn as a dot of the given colours, with the number
  * of features it groups written in white in the middle.
  *
@@ -173,9 +223,9 @@ export function createClusterLayer(source: VectorSource<Feature<Geometry>>, colo
  *
  * @param colors colours of the dots
  */
-export function clusterStyleFunction(colors: ClusterColors): (feature: Feature) => Style {
+export function clusterStyleFunction(colors: ClusterColors): (feature: FeatureLike) => Style {
     const cache = new Map<number, Style>();
-    return (feature: Feature) => {
+    return (feature: FeatureLike) => {
         const size = (feature.get('features') as Feature[]).length;
         let style = cache.get(size);
         if (!style) {
@@ -204,7 +254,11 @@ export function clusterStyleFunction(colors: ClusterColors): (feature: Feature) 
  * @param padding space to leave around the features, in pixels (e.g. for an open panel)
  * @returns the key of the listener, to remove it with `unByKey`
  */
-export function zoomOnClusterClick(map: OlMap, clusterLayer: VectorLayer<Cluster<Feature<Geometry>>>, padding?: () => number[]): EventsKey {
+export function zoomOnClusterClick(
+    map: OlMap,
+    clusterLayer: VectorLayer<Cluster<Feature<Geometry>>>,
+    padding?: () => number[]
+): EventsKey {
     return map.on('click', (event) => {
         map.forEachFeatureAtPixel(event.pixel, (feature) => {
             const features = feature.get('features') as Feature<Geometry>[] | undefined;

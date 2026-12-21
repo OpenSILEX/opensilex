@@ -1994,7 +1994,14 @@
     },
     "ExperimentMap": {
         "center": "Recentrer la carte sur les objets scientifiques",
-        "no-located-objects": "Aucun objet scientifique géolocalisé dans cette expérimentation."
+        "no-located-objects": "Aucun objet scientifique géolocalisé dans cette expérimentation.",
+        "loading-areas-devices": "Chargement des zones et des équipements",
+        "structural-area": "Zone structurelle",
+        "temporal-area": "Zone temporelle",
+        "device-start-up": "Date de mise en service",
+        "device-removal": "Date de mise hors service",
+        "device-position": "Dernière position",
+        "linked-device-error": "L'équipement est associé à"
     },
     "ExperimentDataVisualisationView": {
         "missingFilters": "Sélectionnez au moins un objet scientifique et une variable."

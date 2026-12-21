@@ -133,7 +133,8 @@ events), where the devices are, and to act on these elements (see, edit, delete,
 - Clusters only contain the objects of the types shown in the map panel. Hiding or showing a type updates them.
 - **Clicking a cluster** zooms on the objects it contains (each object counts by a point: the point itself, the
   inner point of a polygon, the middle of a line), without going beyond zoom level 17.
-- A cluster can't be selected.
+- A cluster can't be selected. Clusters are drawn above the areas and devices and take the mouse: hovering or
+  clicking a cluster never hovers or selects the area or device under it.
 
 ### Areas
 
@@ -184,18 +185,19 @@ events), where the devices are, and to act on these elements (see, edit, delete,
   object details, without the "hosted by" relation), with the geometry and its copy buttons. The details are loaded
   at the selection (`GET /core/scientific_objects/{uri}` in the context of the experiment); the popup shows a spinner
   meanwhile, then the map moves if needed so that the whole popup is visible. The details component shared with the
-  object pages always shows the geometry, so there is no "View all information" toggle for objects.
-- **Area**: its name and type as a link to the area details page (new tab, in the context of the experiment) and its
-  author. "View all information" adds its description and its geometry.
-- **Device**: its name and type as a link to the device details page (new tab). "View all information" adds its
-  start-up and removal dates and its last position: date, facility, X/Y/Z, text and geometry (loaded from its Move
-  event).
+  object pages always shows the geometry. There is no "View all information" toggle, for any kind of element: the
+  popup shows all the details at once.
+- **Area**: its name and its type ("Structural area" or "Temporal area"), its author, its description and its geometry.
+  Its name isn't a link yet: the area details page isn't migrated (link added with it).
+- **Device**: its name and type as a link to the device details page (new tab), its start-up and removal dates and its
+  last position: date, facility (as a link to the facility), X/Y/Z, text and geometry (loaded from its Move event).
 - The popup closes when the selection changes to zero or several elements.
 
 ### Selection table
 
 - When the selection isn't empty, a table under the map lists it, with one row per element:
-    - **name**: a link to its details page, in a new tab (object, area in the context of the experiment, device);
+    - **name**: a link to its details page, in a new tab (object in the context of the experiment, device; areas
+      have no link until the area details page is migrated);
     - **type**: the label of its type in the language of the user;
     - **actions**: details, edit, delete.
 - **Details** expands the row with the details of the element (same content as the popup, without the name).
@@ -358,7 +360,7 @@ needed:
 
 - The areas and devices are loaded for an extent **larger than the visible one** (e.g. the visible extent plus half
   of it on each side). Moving or zooming in inside that extent **loads nothing**. A reload only happens when the view
-  goes out of it, when zooming out, or after a creation, an update or a deletion.
+  goes out of it (which zooming out usually does), or after a creation or an update.
 - A reload starts only once the map has stopped moving (e.g. 300 ms without move). Its result replaces the previous
   areas and devices **at once**: they are not removed while loading, so nothing blinks. A reload made outdated by a
   new one is ignored.

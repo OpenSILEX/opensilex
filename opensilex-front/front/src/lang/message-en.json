@@ -1995,7 +1995,14 @@
     },
     "ExperimentMap": {
         "center": "Center the map on the scientific objects",
-        "no-located-objects": "No geolocated scientific objects in this experiment."
+        "no-located-objects": "No geolocated scientific objects in this experiment.",
+        "loading-areas-devices": "Loading areas and devices",
+        "structural-area": "Structural area",
+        "temporal-area": "Temporal area",
+        "device-start-up": "Start-up date",
+        "device-removal": "Removal date",
+        "device-position": "Last position",
+        "linked-device-error": "Device is associated with"
     },
     "ExperimentDataVisualisationView": {
         "missingFilters": "Select at least one scientific object and one variable."

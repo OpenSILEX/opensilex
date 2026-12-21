@@ -18,4 +18,6 @@ export interface MapItemProperties {
     /** Label of the type, when the API gives it */
     rdfTypeName?: string;
     kind: MapItemKind;
+    /** URI of the Move event that gives the position of a device, to show this position in the details */
+    moveEvent?: string;
 }

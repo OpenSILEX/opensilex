@@ -24,6 +24,12 @@ export interface MapSelectionOptions {
      */
     selectableLayers: () => VectorLayer<VectorSource<MapFeature>>[];
     /**
+     * Layers whose features are drawn on top of the selectable ones and hide them from the mouse: where one of their
+     * features is drawn, nothing is hovered or selected. E.g. a click on a cluster drawn over an area zooms in on the
+     * cluster, without selecting the area.
+     */
+    blockingLayers?: () => Layer[];
+    /**
      * Style of the selected features, drawn over their normal style. A style function can return no style for a
      * feature to hide it, e.g. at the zoom levels where its layer isn't drawn.
      */
@@ -96,9 +102,14 @@ export function useMapSelection(map: ShallowRef<OlMap | undefined>, options: Map
      * smallest one is chosen: the one whose bounding box has the smallest area, so a point comes before a polygon.
      * Otherwise the inner feature could never be hovered or clicked, the one around it would always win.
      *
-     * @returns the smallest selectable feature drawn at this pixel, or undefined
+     * @returns the smallest selectable feature drawn at this pixel, or undefined when there is none or when a feature
+     * of a blocking layer is drawn there
      */
     function selectableFeatureAt(olMap: OlMap, pixel: Pixel): MapFeature | undefined {
+        const blockingLayers = options.blockingLayers?.() ?? [];
+        if (blockingLayers.length > 0 && olMap.hasFeatureAtPixel(pixel, {layerFilter: layer => blockingLayers.includes(layer)})) {
+            return undefined;
+        }
         const layers: Layer[] = options.selectableLayers();
         const features = olMap.getFeaturesAtPixel(pixel, {layerFilter: layer => layers.includes(layer)}) as MapFeature[];
         let smallest: MapFeature | undefined;

@@ -101,6 +101,9 @@ the `merge-request:check` job.
 - The CI title check (`merge-request:check`, busybox `ash` on alpine) is a real regex test: `Fix import` and
   `fix(Scientific Objects): ...` are rejected. A French title passes the CI but breaks the team rule: `check_mr.py`
   reports it as an ERROR.
+- The blocking job `merge-request:linter` runs ESLint on the `.vue`/`.ts`/`.js` files changed by the MR, and
+  `merge-request:build` waits for it. When the branch touches front files, run `npx eslint <those files>` from the
+  repository root before the hand-over; if it was not run, list it under what you did not verify.
 - A port of a released hotfix (cherry-pick, `!NNNN` in the commit body) would duplicate its changelog entry: ask.
 - The MR contains **committed** work only: `mr_facts.py` reads `<merge-base>..HEAD`.
 - Both templates link the spec template at `../../opensilex-doc/src/main/resources/specs/template/spec_template.md`;

@@ -10,11 +10,13 @@
 
 1. **Scope.** The files the user named, otherwise the branch diff against its merge request target:
    `git diff --name-only <target>...HEAD -- '*.vue' '*.ts'`.
-2. **Run the mechanical check** on those files:
+2. **Run the mechanical checks** on those files, from the repository root:
    ```bash
+   npx eslint <files>
    python3 .claude/skills/opensilex-vue/scripts/check_vue_conventions.py <files.vue>
    ```
-   It reports block order, `<script setup lang="ts">`, `<style scoped lang="scss">`, the `defineEmits` syntax, template
+   ESLint `error` lines are certain violations and block the CI job `merge-request:linter`. The Python checker
+   reports block order, `<script setup lang="ts">`, `<style scoped lang="scss">`, the `defineEmits` syntax, template
    refs, `any`, Vue 2 leftovers, Bootstrap classes, regions and the place of `defineExpose`. Its `ERROR` lines are certain
    violations. Its `WARN` lines need a look: a `ref<InstanceType<…>>` can be a legitimate data ref, but rarely is.
 3. **Review by hand** with the grid below. This is where the real problems are found: the script does not read what the

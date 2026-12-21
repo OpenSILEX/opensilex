@@ -4,8 +4,48 @@ import tseslint from "typescript-eslint";
 import pluginVue from "eslint-plugin-vue";
 import prettier from "eslint-config-prettier/flat";
 import { defineConfig } from "eslint/config";
+import type { Rule } from "eslint";
 
 const SOURCE_FILES = ["**/*.{js,mjs,cjs,ts,mts,cts,vue}"];
+
+// Every component script should have the //#region Public and //#region Private regions (vuejs-file-structure.md)
+const RECOMMENDED_REGIONS = ["Public", "Private"];
+
+const vueRegionsRule: Rule.RuleModule = {
+  meta: {
+    type: "suggestion",
+    schema: [],
+    messages: {
+      missingRegion:
+        "Missing //#region {{name}} (recommended). Suggested regions: " +
+        "//#region Public (defineEmits, props, defineModel), " +
+        "//#region Private, and inside Private (optional): " +
+        "//#region Plugins & services, //#region Template refs, //#region Data & Computed, " +
+        "//#region Hooks & watchers, //#region Event handlers, //#region Methods",
+    },
+  },
+  create(context) {
+    return {
+      Program(program) {
+        const comments = context.sourceCode
+          .getAllComments()
+          .map((comment) => comment.value);
+        for (const name of RECOMMENDED_REGIONS) {
+          const region = new RegExp(`^\\s*#region\\s+${name}`);
+          if (!comments.some((text) => region.test(text))) {
+            context.report({
+              loc: { line: program.loc!.start.line, column: 0 },
+              messageId: "missingRegion",
+              data: { name },
+            });
+          }
+        }
+      },
+    };
+  },
+};
+
+const opensilexPlugin = { rules: { "vue-regions": vueRegionsRule } };
 
 export default defineConfig([
   // ---------------------------------------------------------------------------
@@ -141,6 +181,12 @@ export default defineConfig([
         "/^col-/",
       ],
     },
+  },
+  {
+    // --- Vue: Public / Private regions --------------------------------------
+    files: ["**/*.vue"],
+    plugins: { opensilex: opensilexPlugin },
+    rules: { "opensilex/vue-regions": "warn" },
   },
   prettier,
 ]);

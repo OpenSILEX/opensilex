@@ -176,7 +176,7 @@
     initial-value: #053eff;
 }
 @property --font-family {
-    syntax: '<string>';
+    syntax: '*';
     inherits: true;
     initial-value: 'Nunito Sans', sans-serif;
 }

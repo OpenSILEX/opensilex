@@ -6,49 +6,13 @@
     >
       <template v-slot>
         <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
             class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.DETAILS) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.DETAILS)"> {{ t('component.common.details-label') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.VISUALIZATION) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.VISUALIZATION)"> {{ t('component.menu.data.visualization') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.DATAFILES) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.DATAFILES)"> {{ t('component.datafile.list-title') }}
-          <span v-if="!datafilesCountIsLoading && datafileQuantity > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(datafileQuantity) }} </span>
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.EVENTS) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.EVENTS)"> {{ t('component.menu.events') }}
-          <span v-if="!eventsCountIsLoading && eventQuantity > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(eventQuantity) }} </span>
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.POSITIONS) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.POSITIONS)"> {{ t('component.common.geometry.positions') }}
-          <span v-if="!positionsCountIsLoading && positionQuantity > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(positionQuantity) }} </span>
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.ANNOTATIONS) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.ANNOTATIONS)"> {{ t('component.annotation.list-title') }}
-          <span v-if="!annotationsCountIsLoading && annotationQuantity > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(annotationQuantity) }} </span>
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isScientificObjectTab(ScientificObjectTab.DOCUMENTS) }"
-            :to="scientificObjectTabPath(ScientificObjectTab.DOCUMENTS)"> {{ t('component.common.details.document') }}
-          <span v-if="!documentsCountIsLoading && documentQuantity > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(documentQuantity) }} </span>
+            :class="{ active: isScientificObjectTab(tab.key) }"
+            :to="scientificObjectTabPath(tab.key)"> {{ tab.label }}
+          <span v-if="tab.count"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tab.count) }} </span>
         </router-link>
       </template>
     </PageActions>
@@ -230,6 +194,27 @@ const columnsToDisplay = computed(() => {
       return undefined;
   }
 });
+
+interface TabItem {
+  key: ScientificObjectTab;
+  label: string;
+  count?: number;
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: ScientificObjectTab.DETAILS, label: t('component.common.details-label') },
+  { key: ScientificObjectTab.VISUALIZATION, label: t('component.menu.data.visualization') },
+  { key: ScientificObjectTab.DATAFILES, label: t('component.datafile.list-title'),
+    count: datafilesCountIsLoading.value ? 0 : datafileQuantity.value },
+  { key: ScientificObjectTab.EVENTS, label: t('component.menu.events'),
+    count: eventsCountIsLoading.value ? 0 : eventQuantity.value },
+  { key: ScientificObjectTab.POSITIONS, label: t('component.common.geometry.positions'),
+    count: positionsCountIsLoading.value ? 0 : positionQuantity.value },
+  { key: ScientificObjectTab.ANNOTATIONS, label: t('component.annotation.list-title'),
+    count: annotationsCountIsLoading.value ? 0 : annotationQuantity.value },
+  { key: ScientificObjectTab.DOCUMENTS, label: t('component.common.details.document'),
+    count: documentsCountIsLoading.value ? 0 : documentQuantity.value },
+]);
 
 //#endregion
 

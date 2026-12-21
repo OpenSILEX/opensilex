@@ -16,29 +16,13 @@
     >
       <template v-slot>
         <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
             class="nav-link ml-3 tab"
-            :class="{ active: isVariableTab(VariableTab.DETAILS) }"
-            :to="variableTabPath(VariableTab.DETAILS)"> {{ t('component.common.details-label') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariableTab(VariableTab.ANNOTATIONS) }"
-            :to="variableTabPath(VariableTab.ANNOTATIONS)"> {{ t('Annotations') }}
-          <span v-if="!annotationsCountIsLoading && annotations > 0"
-                class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(annotations) }} </span>
-        </router-link>
-        <router-link
-            v-if="onLocalInstance"
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariableTab(VariableTab.VISUALIZATION) }"
-            :to="variableTabPath(VariableTab.VISUALIZATION)"> {{ t('component.variable.visualization') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariableTab(VariableTab.DOCUMENTS) }"
-            :to="variableTabPath(VariableTab.DOCUMENTS)"> {{ t('component.project.documents') }}
-          <span v-if="!documentsCountIsLoading && documents > 0"
-                class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(documents) }} </span>
+            :class="{ active: isVariableTab(tab.key) }"
+            :to="variableTabPath(tab.key)"> {{ tab.label }}
+          <span v-if="tab.count"
+                class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(tab.count) }} </span>
         </router-link>
       </template>
     </PageActions>
@@ -130,6 +114,23 @@ enum VariableTab {
 function isVariableTab(tab: VariableTab): boolean {
   return route.path.startsWith(`/variable/${tab}/`);
 }
+
+interface TabItem {
+  key: VariableTab;
+  label: string;
+  count?: number;
+  visible?: boolean;
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: VariableTab.DETAILS, label: t('component.common.details-label') },
+  { key: VariableTab.ANNOTATIONS, label: t('Annotations'),
+    count: annotationsCountIsLoading.value ? 0 : annotations.value },
+  { key: VariableTab.VISUALIZATION, label: t('component.variable.visualization'),
+    visible: onLocalInstance.value },
+  { key: VariableTab.DOCUMENTS, label: t('component.project.documents'),
+    count: documentsCountIsLoading.value ? 0 : documents.value },
+].filter(tab => tab.visible !== false));
 
 // DTO vide
 function emptyDetails(): VariableDetailsDTO {

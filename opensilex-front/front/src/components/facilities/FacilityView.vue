@@ -14,35 +14,13 @@
     >
       <template v-slot>
         <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
             class="nav-link ml-3 tab"
-            :class="{ active: isFacilityTab(FacilityTab.DETAILS) }"
-            :to="facilityTabPath(FacilityTab.DETAILS)"> {{ t('FacilityView.details') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isFacilityTab(FacilityTab.OVERVIEW) }"
-            :to="facilityTabPath(FacilityTab.OVERVIEW)"> {{ t('FacilityView.overview') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isFacilityTab(FacilityTab.ANNOTATIONS) }"
-            :to="facilityTabPath(FacilityTab.ANNOTATIONS)"> {{ t('component.annotation.list-title') }}
-          <span v-if="tabCounts[FacilityTab.ANNOTATIONS] > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tabCounts[FacilityTab.ANNOTATIONS]) }} </span>
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isFacilityTab(FacilityTab.DOCUMENT) }"
-            :to="facilityTabPath(FacilityTab.DOCUMENT)"> {{ t('FacilityView.document') }}
-          <span v-if="tabCounts[FacilityTab.DOCUMENT] > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tabCounts[FacilityTab.DOCUMENT]) }} </span>
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isFacilityTab(FacilityTab.POSITIONS) }"
-            :to="facilityTabPath(FacilityTab.POSITIONS)"> {{ t('component.common.geometry.positions') }}
-          <span v-if="tabCounts[FacilityTab.POSITIONS] > 0"
-                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tabCounts[FacilityTab.POSITIONS]) }} </span>
+            :class="{ active: isFacilityTab(tab.key) }"
+            :to="facilityTabPath(tab.key)"> {{ tab.label }}
+          <span v-if="tab.count"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tab.count) }} </span>
         </router-link>
       </template>
     </PageActions>
@@ -185,6 +163,23 @@
   const credentials = computed(() => {
     return $store.state.credentials;
   });
+
+  interface TabItem {
+    key: FacilityTab;
+    label: string;
+    count?: number;
+  }
+
+  const tabs = computed<TabItem[]>(() => [
+    { key: FacilityTab.DETAILS, label: t('FacilityView.details') },
+    { key: FacilityTab.OVERVIEW, label: t('FacilityView.overview') },
+    { key: FacilityTab.ANNOTATIONS, label: t('component.annotation.list-title'),
+      count: tabCounts.value[FacilityTab.ANNOTATIONS] },
+    { key: FacilityTab.DOCUMENT, label: t('FacilityView.document'),
+      count: tabCounts.value[FacilityTab.DOCUMENT] },
+    { key: FacilityTab.POSITIONS, label: t('component.common.geometry.positions'),
+      count: tabCounts.value[FacilityTab.POSITIONS] },
+  ]);
 
   //#endregion
 

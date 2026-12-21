@@ -9,15 +9,11 @@
     >
       <template v-slot>
         <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
             class="nav-link ml-3 tab"
-            :class="{ active: isTypeTab }"
-            :to="typeURI"> {{ t("OntologyTypesView.typeTitle") }}
-        </router-link>
-        <router-link
-            v-if="withProperties"
-            class="nav-link ml-3 tab"
-            :class="{ active: isPropertiesType }"
-            :to="propertiesURI"> {{ t("OntologyTypesView.propertiesTitle") }}
+            :class="{ active: tab.active }"
+            :to="tab.to"> {{ tab.label }}
         </router-link>
       </template>
     </PageActions>
@@ -70,6 +66,20 @@ const {t} = useI18n();
 
 const isPropertiesType = computed(() => route.path.startsWith(props.propertiesURI));
 const isTypeTab = computed(() => route.path.startsWith(props.typeURI) && !isPropertiesType.value);
+
+interface TabItem {
+  key: string;
+  label: string;
+  to: string;
+  active: boolean;
+  visible?: boolean;
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: 'type', label: t("OntologyTypesView.typeTitle"), to: props.typeURI, active: isTypeTab.value },
+  { key: 'properties', label: t("OntologyTypesView.propertiesTitle"), to: props.propertiesURI ?? "",
+    active: isPropertiesType.value, visible: props.withProperties },
+].filter(tab => tab.visible !== false));
 </script>
 
 

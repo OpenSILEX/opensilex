@@ -16,39 +16,11 @@
     <PageActions :tabs="true">
       <template v-slot>
         <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
             class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.VARIABLES) }"
-            :to="variablesTabPath(VariablesTab.VARIABLES)"> {{ t('component.menu.variables') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.ENTITIES) }"
-            :to="variablesTabPath(VariablesTab.ENTITIES)"> {{ t('VariableView.entity') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.INTEREST_ENTITY) }"
-            :to="variablesTabPath(VariablesTab.INTEREST_ENTITY)"> {{ t('VariableView.entityOfInterest') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.CHARACTERISTICS) }"
-            :to="variablesTabPath(VariablesTab.CHARACTERISTICS)"> {{ t('VariableView.characteristic') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.METHODS) }"
-            :to="variablesTabPath(VariablesTab.METHODS)"> {{ t('VariableView.method') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.UNITS) }"
-            :to="variablesTabPath(VariablesTab.UNITS)"> {{ t('VariableView.unit') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isVariablesTab(VariablesTab.GROUPS) }"
-            :to="variablesTabPath(VariablesTab.GROUPS)"> {{ t('VariableView.groupVariable') }}
+            :class="{ active: isVariablesTab(tab.key) }"
+            :to="variablesTabPath(tab.key)"> {{ tab.label }}
         </router-link>
       </template>
     </PageActions>
@@ -243,6 +215,21 @@ function isVariablesTab(tab: VariablesTab): boolean {
 function variablesTabPath(tab: VariablesTab) {
   return { path: '/variables', query: { elementType: tabToElementType[tab] } }
 }
+
+interface TabItem {
+  key: VariablesTab
+  label: string
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: VariablesTab.VARIABLES, label: t('component.menu.variables') },
+  { key: VariablesTab.ENTITIES, label: t('VariableView.entity') },
+  { key: VariablesTab.INTEREST_ENTITY, label: t('VariableView.entityOfInterest') },
+  { key: VariablesTab.CHARACTERISTICS, label: t('VariableView.characteristic') },
+  { key: VariablesTab.METHODS, label: t('VariableView.method') },
+  { key: VariablesTab.UNITS, label: t('VariableView.unit') },
+  { key: VariablesTab.GROUPS, label: t('VariableView.groupVariable') },
+])
 
 const readyTabs = new Set<string>()
 

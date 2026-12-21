@@ -235,37 +235,13 @@
 
               <nav class="tabs detail-tabs mb-3">
                 <router-link
+                    v-for="tab in tabs"
+                    :key="tab.key"
                     class="nav-link ml-3 tab"
-                    :class="{ active: isDetailTab(DetailTab.DETAILS) }"
-                    :to="detailTabPath(DetailTab.DETAILS)"> {{ t('component.common.details-label') }}
-                </router-link>
-                <router-link
-                    class="nav-link ml-3 tab"
-                    :class="{ active: isDetailTab(DetailTab.EVENTS) }"
-                    :to="detailTabPath(DetailTab.EVENTS)"> {{ t('component.menu.events') }}
-                  <span v-if="eventQuantity > 0"
-                        class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(eventQuantity) }} </span>
-                </router-link>
-                <router-link
-                    class="nav-link ml-3 tab"
-                    :class="{ active: isDetailTab(DetailTab.POSITIONS) }"
-                    :to="detailTabPath(DetailTab.POSITIONS)"> {{ t('component.common.geometry.positions') }}
-                  <span v-if="positionQuantity > 0"
-                        class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(positionQuantity) }} </span>
-                </router-link>
-                <router-link
-                    class="nav-link ml-3 tab"
-                    :class="{ active: isDetailTab(DetailTab.ANNOTATIONS) }"
-                    :to="detailTabPath(DetailTab.ANNOTATIONS)"> {{ t('component.annotation.list-title') }}
-                  <span v-if="annotationQuantity > 0"
-                        class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(annotationQuantity) }} </span>
-                </router-link>
-                <router-link
-                    class="nav-link ml-3 tab"
-                    :class="{ active: isDetailTab(DetailTab.DOCUMENTS) }"
-                    :to="detailTabPath(DetailTab.DOCUMENTS)"> {{ t('component.common.details.document') }}
-                  <span v-if="documentQuantity > 0"
-                        class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(documentQuantity) }} </span>
+                    :class="{ active: isDetailTab(tab.key) }"
+                    :to="detailTabPath(tab.key)"> {{ tab.label }}
+                  <span v-if="tab.count"
+                        class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(tab.count) }} </span>
                 </router-link>
               </nav>
 
@@ -473,6 +449,20 @@ const eventQuantity = ref<number>(0)
 const positionQuantity = ref<number>(0)
 const annotationQuantity = ref<number>(0)
 const documentQuantity = ref<number>(0)
+
+interface TabItem {
+  key: DetailTab
+  label: string
+  count?: number
+}
+
+const tabs = computed<TabItem[]>(() => [
+  {key: DetailTab.DETAILS, label: t('component.common.details-label')},
+  {key: DetailTab.EVENTS, label: t('component.menu.events'), count: eventQuantity.value},
+  {key: DetailTab.POSITIONS, label: t('component.common.geometry.positions'), count: positionQuantity.value},
+  {key: DetailTab.ANNOTATIONS, label: t('component.annotation.list-title'), count: annotationQuantity.value},
+  {key: DetailTab.DOCUMENTS, label: t('component.common.details.document'), count: documentQuantity.value},
+])
 
 const currentDetailTabProps = computed(() => {
   const objectUri = selected.value?.uri;

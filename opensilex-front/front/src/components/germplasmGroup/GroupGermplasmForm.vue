@@ -1,7 +1,7 @@
 <template>
   <Modal ref="modalRef" modalSize="lg">
     <template #header>
-      <FormHeader :title="formTitle" icon="fa#folder" />
+      <FormHeader :title="formTitle" icon="fa#fa-regular fa-folder" />
     </template>
 
     <n-form
@@ -94,7 +94,7 @@ const form = ref({
   germplasm_list: [] as string[],
 });
 const formTitle = computed(() =>
-  t(isEditMode.value ? 'GermplasmGroupForm.edit' : 'GermplasmGroupForm.add'),
+  t(isEditMode.value ? 'component.germplasms.group.form-edit' : 'component.germplasms.group.form-add'),
 );
 const rules = computed(() => ({
   name: {
@@ -163,14 +163,3 @@ defineExpose({
   hide,
 });
 </script>
-
-<i18n>
-en:
-  GermplasmGroupForm:
-    add: Add germplasm group
-    edit: Edit germplasm group
-fr:
-  GermplasmGroupForm:
-    add: Ajouter un groupe de ressources génétiques
-    edit: Éditer un groupe de ressources génétiques
-</i18n>

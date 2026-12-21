@@ -42,10 +42,10 @@
           </template>
 
           <template #cell(actions)="{ data }">
-            <n-button-group @click.stop size="small">
+            <n-button-group size="small" class="btn-group btn-group-sm">
               <EditButton
                 v-if="user.hasCredential(credentials.CREDENTIAL_GERMPLASM_MODIFICATION_ID)"
-                label="component.common.edit"
+                label="component.common.list.buttons.update"
                 :small="true"
                 @click="emit('edit', data.item)"
               />

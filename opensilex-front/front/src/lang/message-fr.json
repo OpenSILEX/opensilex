@@ -963,6 +963,8 @@
            "description": "Gérer les informations du matériel génétique",
             "group": {
                 "add": "Ajouter un groupe",
+                "form-add": "Ajouter un groupe de ressources génétiques",
+                "form-edit": "Modifier un groupe de ressources génétiques",
                 "selected": "Liste de groupes",
                 "germplasmCount": "(0 ressources génétiques) | (1 ressource génétique) | ({count} ressources génétiques)"
             },

@@ -965,6 +965,8 @@
             "description": "Manage Genetic Resources Information",
             "group": {
                 "add": "Add group",
+                "form-add": "Add germplasm group",
+                "form-edit": "Edit germplasm group",
                 "selected": "Group list",
                 "germplasmCount": "(0 germplasm) | (1 germplasm) | ({count} germplasm)"
             },

@@ -48,13 +48,13 @@
         <npm.version>v8.5.2</npm.version>
 
         <!-- Java supported version -->
-        <java.compiler.version>17</java.compiler.version>
+        <java.compiler.version>21</java.compiler.version>
 
         <!-- Minimal maven version -->
         <maven.minimal.version>3.6.0</maven.minimal.version>
 
         <!-- dependencies version -->
-        <jersey.version>2.37</jersey.version>
+        <jersey.version>2.48</jersey.version>
         <tomcat.version>9.0.120</tomcat.version>
         <hibernate.validator.version>7.0.2.Final</hibernate.validator.version>
         <jackson.version>2.18.10</jackson.version>
@@ -106,7 +106,7 @@ Ubuntu 22.04 has upgraded libssl to 3 and does not propose libssl1.1-->
         <maven.clean.plugin.version>3.1.0</maven.clean.plugin.version>
         <maven.deploy.plugin.version>3.1.1</maven.deploy.plugin.version>
         <maven.install.plugin.version>3.1.1</maven.install.plugin.version>
-        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+        <maven.compiler.plugin.version>3.15.0</maven.compiler.plugin.version>
         <maven.enforcer.plugin.version>3.3.0</maven.enforcer.plugin.version>
         <maven.jar.plugin.version>3.1.2</maven.jar.plugin.version>
         <maven.surefire.plugin.version>3.5.3</maven.surefire.plugin.version>
@@ -2137,12 +2137,5 @@ Ubuntu 22.04 has upgraded libssl to 3 and does not propose libssl1.1-->
                 <skipTests>true</skipTests>
             </properties>
         </profile>
-        <profile>
-            <id>for-java-11</id>
-            <properties>
-                <java.compiler.version>11</java.compiler.version>
-            </properties>
-        </profile>
-
     </profiles>
 </project>

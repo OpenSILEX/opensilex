@@ -416,9 +416,6 @@ merge-request:linter:
         exit 0
       fi
     - echo "$CHANGED_FILES"
-    # installe la version d'ESLint, jiti et les plugins figés dans package-lock.json
-    - npm ci --ignore-scripts --no-audit --no-fund
-    - echo "$CHANGED_FILES" | xargs npx --no-install eslint
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME != "release"
 

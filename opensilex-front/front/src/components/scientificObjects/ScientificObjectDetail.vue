@@ -9,6 +9,7 @@
             :key="tab.key"
             class="nav-link ml-3 tab"
             :class="{ active: isScientificObjectTab(tab.key) }"
+            :replace="true"
             :to="scientificObjectTabPath(tab.key)"> {{ tab.label }}
           <span v-if="tab.count"
                 class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tab.count) }} </span>

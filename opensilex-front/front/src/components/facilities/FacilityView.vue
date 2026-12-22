@@ -17,6 +17,7 @@
             :key="tab.key"
             class="nav-link ml-3 tab"
             :class="{ active: isFacilityTab(tab.key) }"
+            :replace="true"
             :to="facilityTabPath(tab.key)"> {{ tab.label }}
           <span v-if="tab.count"
                 class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tab.count) }} </span>

@@ -13,7 +13,7 @@
     <PageActions :actions="actions" />
 
     <!-- Onglets -->
-    <PageActions :tabs="true">
+    <PageActions>
       <template v-slot>
         <router-link
             v-for="tab in tabs"

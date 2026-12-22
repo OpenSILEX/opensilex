@@ -4,7 +4,6 @@
                           :description="propertiesDescription" class="detail-element-header"></PageHeader>
 
     <PageActions
-        :tabs="true"
         :returnButton="false"
     >
       <template v-slot>

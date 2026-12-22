@@ -8,7 +8,7 @@
       class="detail-element-header"
     />
 
-    <PageActions :tabs="false" :returnButton="true" />
+    <PageActions :returnButton="true" />
 
     <div class="detail-content">
       <div class="left-side">

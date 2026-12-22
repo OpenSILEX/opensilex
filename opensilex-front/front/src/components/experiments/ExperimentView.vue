@@ -12,7 +12,6 @@
     ></PageHeader>
     
     <PageActions
-        :tabs="true"
         :returnButton="true"
         returnTo="/experiments"
     >

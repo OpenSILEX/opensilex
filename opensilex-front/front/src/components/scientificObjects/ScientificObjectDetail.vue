@@ -1,7 +1,6 @@
 <template>
   <div v-if="selected && selected.uri" :class="{'ok embed-tabs': !globalView}">
     <PageActions
-        :tabs="true"
         :returnButton="withReturnButton"
     >
       <template v-slot>

@@ -1,5 +1,5 @@
 <template>
-  <div class="profileList">
+  <div class="listContainer">
     <StringFilter
         class="profileFilter"
         v-model:filter="filter"
@@ -194,15 +194,6 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
-.profileList {
-  background: #fff;
-  padding: 16px;
-  border-radius: 4px;
-  box-shadow: 0 6px 0 0 rgba(0, 0, 0, .01), 0 15px 32px 0 rgba(0, 0, 0, .06);
-  margin-top: 8px;
-  margin-bottom: 20px;
-}
-
 .profileFilter {
   margin-bottom: 16px;
 }

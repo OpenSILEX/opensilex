@@ -74,20 +74,17 @@ const slots = defineSlots<{
 }>();
 
 const selectedKeys = ref<string[]>([]);
-
 const nodeList = ref<any[]>([]);
-const rootTotalCount = ref(0);
-const loadedRootCount = computed(() => nodeList.value.filter(node => node.data).length);
+const rootTotalCount = ref<number>(0);
 const expandedKeys = ref<string[]>([]);
-const isSearching = ref(false);
-const rootPage = ref(0);
-const isLoadingMoreRoots = ref(false);
+const isSearching = ref<boolean>(false);
+const rootPage = ref<number>(0);
+const isLoadingMoreRoots = ref<boolean>(false);
 const rootLoadingSentinelEl = ref<Element | null>(null);
 const observer = ref<IntersectionObserver | null>(null);
 
-const isGlobalLoaderVisible = computed(
-    () => store.state.loaderVisible
-);
+const loadedRootCount = computed<number>(() => nodeList.value.filter(node => node.data).length);
+const isGlobalLoaderVisible = computed<boolean>(() => store.state.loaderVisible);
 
 const ROOT_LOADING_NODE_KEY = "__root_loading_more__";
 

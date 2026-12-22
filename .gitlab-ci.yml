@@ -38,6 +38,8 @@ variables:
   MVN_VERSION: 3.9.9
   # DEFAULT SERVER JAVA VERSION
   JAVA_VERSION: 17
+  # DEFAULT NODE VERSION
+  NODE_VERSION: 26.15.1
   ## DEPLOY CONFIGS ##
   # REMOTE SERVER CONFIG
   RSYNC_INSTANCES_OPTIONS: "--progress --delete"
@@ -400,7 +402,7 @@ merge-request:check:
 
 merge-request:linter:
   stage: check
-  image: node:26.15.1-alpine
+  image: node:$NODE_VERSION-alpine
   variables:
     GIT_DEPTH: 0 # historique complet pour calculer le diff avec vue3/main
   script:

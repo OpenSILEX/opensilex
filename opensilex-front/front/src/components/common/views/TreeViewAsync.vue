@@ -410,173 +410,93 @@ onBeforeUnmount(() => {
   observer.value?.disconnect();
 });
 
-function renderLabel(
-    info: { option: any }
-): VNodeChild {
+function renderLabel(info: { option: any }): VNodeChild {
   const node = info.option;
 
   if (node.data == null) {
     return h(
-        "span",
-        {
-          ref: (
-              el: Element | null
-          ) => {
-            rootLoadingSentinelEl.value = el;
-          },
-        },
-        t(
-            "TreeViewAsync.loading-more"
-        )
+      "span",
+      { ref: (el: Element | null) => { rootLoadingSentinelEl.value = el; } },
+      t("TreeViewAsync.loading-more")
     );
   }
 
-  const childCount =
-      node.data?.child_count;
-
-  const childrenLoaded =
-      Array.isArray(node.children);
-
-  const loadedCount =
-      childrenLoaded
-          ? node.children.length
-          : 0;
-
+  const childCount = node.data?.child_count;
+  const childrenLoaded = Array.isArray(node.children);
+  const loadedCount = childrenLoaded ? node.children.length : 0;
   const hasMoreChildren =
-      childrenLoaded &&
-      typeof childCount === "number" &&
-      childCount > loadedCount;
+    childrenLoaded && typeof childCount === "number" && childCount > loadedCount;
 
-  return h(
+  return h("span", { class: "async-tree-node" }, [
+    props.enableSelection
+      ? h(
+          "span",
+          {
+            class: "async-tree-checkbox",
+            onClick: (e: Event) => e.stopPropagation(),
+          },
+          [
+            h(NCheckbox, {
+              class: "selection-box",
+              checked: getSelection(node.data.uri),
+              "onUpdate:checked": () => onSelectionChange(node.data.uri),
+            }),
+          ]
+        )
+      : null,
+
+    /**
+     * Titre.
+     */
+    h("span", { class: "async-tree-title" }, [
+      slots.node ? slots.node({ node }) : node.title,
+    ]),
+
+    /**
+     * Informations complémentaires.
+     */
+    h(
       "span",
-      {
-        class: "async-tree-node",
-      },
-      [
-        props.enableSelection
-            ? h(
-                "span",
-                {
-                  class:
-                      "async-tree-checkbox",
-                  onClick: (
-                      e: Event
-                  ) =>
-                      e.stopPropagation(),
+      { class: "async-tree-action" },
+      hasMoreChildren
+        ? [
+            ` (${loadedCount}/${childCount} - `,
+            h(
+              "a",
+              {
+                href: "#",
+                onClick: (e: Event) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  loadMoreChildren(node);
                 },
-                [
-                  h(NCheckbox, {
-                    class:
-                        "selection-box",
+              },
+              t("TreeViewAsync.load-more")
+            ),
+            ")",
+          ]
+        : null
+    ),
 
-                    checked:
-                        getSelection(
-                            node.data.uri
-                        ),
+    /**
+     * Type.
+     */
+    h("span", { class: "async-tree-type" }, node.data.rdf_type_name),
 
-                    "onUpdate:checked":
-                        () =>
-                            onSelectionChange(
-                                node.data.uri
-                            ),
-                  }),
-                ]
-            )
-            : null,
-
-        /**
-         * Titre.
-         */
-        h(
-            "span",
-            {
-              class:
-                  "async-tree-title",
-            },
-            [
-              slots.node
-                  ? slots.node({node})
-                  : node.title,
-            ]
-        ),
-
-        /**
-         * Informations complémentaires.
-         */
-        h(
-            "span",
-            {
-              class:
-                  "async-tree-action",
-            },
-            hasMoreChildren
-                ? [
-                  ` (${loadedCount}/${childCount} - `,
-
-                  h(
-                      "a",
-                      {
-                        href: "#",
-
-                        onClick: (
-                            e: Event
-                        ) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-
-                          loadMoreChildren(
-                              node
-                          );
-                        },
-                      },
-
-                      t(
-                          "TreeViewAsync.load-more"
-                      )
-                  ),
-
-                  ")",
-                ]
-                : null
-        ),
-
-        /**
-         * Type.
-         */
-        h(
-            "span",
-            {
-              class:
-                  "async-tree-type",
-            },
-            node.data.rdf_type_name
-        ),
-
-        /**
-         * Boutons d'action.
-         */
-        !props.noButtons &&
-        slots.buttons
-            ? h(
-                "span",
-                {
-                  class:
-                      "tree-button-group",
-
-                  onClick: (
-                      e: Event
-                  ) =>
-                      e.stopPropagation(),
-                },
-                [
-                  slots.buttons({
-                    node,
-                  }),
-                ]
-            )
-            : null,
-      ]
-  );
+    /**
+     * Boutons d'action.
+     */
+    !props.noButtons && slots.buttons
+      ? h(
+          "span",
+          {
+            class: "tree-button-group",
+            onClick: (e: Event) => e.stopPropagation(),
+          },
+          [slots.buttons({ node })]
+        )
+      : null,
+  ]);
 }
 
 defineExpose({

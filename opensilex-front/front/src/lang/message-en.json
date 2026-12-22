@@ -508,7 +508,7 @@
             "modal-title": "Selected variables",
             "list": {
                 "name-placeholder": "Enter variable name",
-                "label-filter-placeholder": "Search variables, plant height, plant, humidity, image processing, percentage, air.*humidity, etc. This filter apply on variable name.",
+                "label-filter-placeholder": "Search variables, plant height, plant, humidity, image processing, percentage, air.*humidity, etc. This filter applies on variable name.",
                 "add-groupVariable": "Add to an existing group of variables",
                 "add-newGroupVariable": "Add to a new group of variables",
                 "export-variables": "Export variable list",

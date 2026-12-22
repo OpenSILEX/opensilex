@@ -235,17 +235,13 @@
 
               <nav class="tabs detail-tabs mb-3">
                 <router-link
-                    v-for="tab in detailTabs"
+                    v-for="tab in tabs"
                     :key="tab.key"
-                    :to="tab.to"
-                    :replace="true"
-                    class="tab"
-                    exact-active-class="active"
-                >
-                  {{ tab.label }}
-                  <span v-if="tab.count > 0" class="tabBadge">
-                    {{ opensilex.$numberFormatter.formateResponse(tab.count) }}
-                  </span>
+                    class="nav-link ml-3 tab"
+                    :class="{ active: isDetailTab(tab.key) }"
+                    :to="detailTabPath(tab.key)"> {{ tab.label }}
+                  <span v-if="tab.count"
+                        class="tabWithElements"> {{ opensilex.$numberFormatter.formateResponse(tab.count) }} </span>
                 </router-link>
               </nav>
 
@@ -429,20 +425,24 @@ const dropdownOptions = computed(() => {
  * stays visible. The routed tabs of ScientificObjectDetail cannot be reused here, as they would navigate to the global
  * scientific object detail page.
  */
-type DetailTabKey = 'details' | 'events' | 'positions' | 'annotations' | 'documents'
+enum DetailTab {
+  DETAILS = 'ExperimentScientificObjectDetails',
+  EVENTS = 'ExperimentScientificObjectEvents',
+  POSITIONS = 'ExperimentScientificObjectPositions',
+  ANNOTATIONS = 'ExperimentScientificObjectAnnotations',
+  DOCUMENTS = 'ExperimentScientificObjectDocuments',
+}
 
-const DETAILS_ROUTE_NAME = 'ExperimentScientificObjectDetails'
+function isDetailTab(tab: DetailTab): boolean {
+  return route.name === tab
+}
 
-const detailTabDefinitions: Array<{ key: DetailTabKey, labelKey: string, routeName: string }> = [
-  {key: 'details', labelKey: 'component.common.details-label', routeName: DETAILS_ROUTE_NAME},
-  {key: 'events', labelKey: 'component.menu.events', routeName: 'ExperimentScientificObjectEvents'},
-  {key: 'positions', labelKey: 'component.common.geometry.positions', routeName: 'ExperimentScientificObjectPositions'},
-  {key: 'annotations', labelKey: 'component.annotation.list-title', routeName: 'ExperimentScientificObjectAnnotations'},
-  {key: 'documents', labelKey: 'component.common.details.document', routeName: 'ExperimentScientificObjectDocuments'}
-]
+function detailTabPath(tab: DetailTab) {
+  return {name: tab, params: {uri: route.params.uri}}
+}
 
-const currentDetailTab = computed<DetailTabKey>(() =>
-    detailTabDefinitions.find(tab => tab.routeName === route.name)?.key ?? 'details'
+const currentDetailTab = computed<DetailTab>(() =>
+    Object.values(DetailTab).find(isDetailTab) ?? DetailTab.DETAILS
 )
 
 const eventQuantity = ref<number>(0)
@@ -450,22 +450,19 @@ const positionQuantity = ref<number>(0)
 const annotationQuantity = ref<number>(0)
 const documentQuantity = ref<number>(0)
 
-const detailTabs = computed(() => {
-  const counts: Record<DetailTabKey, number> = {
-    details: 0,
-    events: eventQuantity.value,
-    positions: positionQuantity.value,
-    annotations: annotationQuantity.value,
-    documents: documentQuantity.value
-  }
+interface TabItem {
+  key: DetailTab
+  label: string
+  count?: number
+}
 
-  return detailTabDefinitions.map(({key, labelKey, routeName}) => ({
-    key,
-    label: t(labelKey),
-    count: counts[key],
-    to: {name: routeName, params: {uri: route.params.uri}}
-  }))
-})
+const tabs = computed<TabItem[]>(() => [
+  {key: DetailTab.DETAILS, label: t('component.common.details-label')},
+  {key: DetailTab.EVENTS, label: t('component.menu.events'), count: eventQuantity.value},
+  {key: DetailTab.POSITIONS, label: t('component.common.geometry.positions'), count: positionQuantity.value},
+  {key: DetailTab.ANNOTATIONS, label: t('component.annotation.list-title'), count: annotationQuantity.value},
+  {key: DetailTab.DOCUMENTS, label: t('component.common.details.document'), count: documentQuantity.value},
+])
 
 const currentDetailTabProps = computed(() => {
   const objectUri = selected.value?.uri;
@@ -474,13 +471,13 @@ const currentDetailTabProps = computed(() => {
   }
 
   switch (currentDetailTab.value) {
-    case 'details':
+    case DetailTab.DETAILS:
       return {
         selected: selected.value,
         experiment: uri.value,
         globalView: false
       };
-    case 'events':
+    case DetailTab.EVENTS:
       return {
         target: objectUri,
         context: uri.value,
@@ -491,7 +488,7 @@ const currentDetailTabProps = computed(() => {
         modificationCredentialId: credentials.value.CREDENTIAL_EVENT_MODIFICATION_ID,
         deleteCredentialId: credentials.value.CREDENTIAL_EVENT_DELETE_ID
       };
-    case 'positions':
+    case DetailTab.POSITIONS:
       return {
         target: objectUri,
         columnsToDisplay: new Set(['end']),
@@ -499,7 +496,7 @@ const currentDetailTabProps = computed(() => {
         modificationCredentialId: credentials.value.CREDENTIAL_EVENT_MODIFICATION_ID,
         deleteCredentialId: credentials.value.CREDENTIAL_EVENT_DELETE_ID
       };
-    case 'annotations':
+    case DetailTab.ANNOTATIONS:
       return {
         target: objectUri,
         displayTargetColumn: false,
@@ -507,7 +504,7 @@ const currentDetailTabProps = computed(() => {
         modificationCredentialId: credentials.value.CREDENTIAL_ANNOTATION_MODIFICATION_ID,
         deleteCredentialId: credentials.value.CREDENTIAL_ANNOTATION_DELETE_ID
       };
-    case 'documents':
+    case DetailTab.DOCUMENTS:
       return {
         uri: objectUri,
         modificationCredentialId: credentials.value.CREDENTIAL_DOCUMENT_MODIFICATION_ID
@@ -519,14 +516,14 @@ const currentDetailTabProps = computed(() => {
 
 const currentDetailTabListeners = computed(() => {
   switch (currentDetailTab.value) {
-    case 'events':
+    case DetailTab.EVENTS:
       // EventList only emits onDelete for now, so the badge is refreshed on deletion.
       return {onDelete: countEvents};
-    case 'positions':
+    case DetailTab.POSITIONS:
       return {changed: countPositions, onDelete: countPositions};
-    case 'annotations':
+    case DetailTab.ANNOTATIONS:
       return {changed: countAnnotations, onDelete: countAnnotations};
-    case 'documents':
+    case DetailTab.DOCUMENTS:
       return {changed: countDocuments};
     default:
       return {};
@@ -736,14 +733,14 @@ function displayScientificObjectDetailsIfNew(nodeUri: string) {
 function displayScientificObjectDetails(nodeUri: string) {
   // Switching to another object restarts the detail panel on its first tab, as the Vue 2 version did by remounting it.
   // The first selection keeps the tab of the URL, so that a shared link opens on the right tab.
-  if (selected.value && selected.value.uri !== nodeUri && route.name !== DETAILS_ROUTE_NAME) {
-    router.replace({name: DETAILS_ROUTE_NAME, params: {uri: route.params.uri}});
+  if (selected.value && selected.value.uri !== nodeUri && route.name !== DetailTab.DETAILS) {
+    router.replace({name: DetailTab.DETAILS, params: {uri: route.params.uri}});
   }
 
   opensilex.disableLoader();
   soService.getScientificObjectDetail(nodeUri, uri.value)
       .then(http => {
-        router.replace({name: DETAILS_ROUTE_NAME, params: {uri: route.params.uri}});
+        router.replace({name: DetailTab.DETAILS, params: {uri: route.params.uri}});
         selected.value = http.response.result;
         refreshDetailCounts();
       })

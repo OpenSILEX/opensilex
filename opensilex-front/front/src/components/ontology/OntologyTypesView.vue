@@ -3,24 +3,17 @@
     <PageHeader v-if="isPropertiesType" :icon="icon" :hasIcon="true" :title="propertiesTitle"
                           :description="propertiesDescription" class="detail-element-header"></PageHeader>
 
-    <PageActions :returnButton="false">
+    <PageActions
+        :returnButton="false"
+    >
       <template v-slot>
-        <nav class="tabs mb-3">
-          <router-link
-              :to="{path: typeURI}"
-              :class="['tab', { active: isTypeTab }]"
-          >
-            {{ t("OntologyTypesView.typeTitle") }}
-          </router-link>
-          <router-link
-              v-if="withProperties"
-              :to="{path: propertiesURI}"
-              :class="['tab', { active: isPropertiesType }]"
-              class="tab"
-          >
-            {{ t("OntologyTypesView.propertiesTitle") }}
-          </router-link>
-        </nav>
+        <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
+            class="nav-link ml-3 tab"
+            :class="{ active: tab.active }"
+            :to="tab.to"> {{ tab.label }}
+        </router-link>
       </template>
     </PageActions>
 
@@ -72,17 +65,21 @@ const {t} = useI18n();
 
 const isPropertiesType = computed(() => route.path.startsWith(props.propertiesURI));
 const isTypeTab = computed(() => route.path.startsWith(props.typeURI) && !isPropertiesType.value);
+
+interface TabItem {
+  key: string;
+  label: string;
+  to: string;
+  active: boolean;
+  visible?: boolean;
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: 'type', label: t("OntologyTypesView.typeTitle"), to: props.typeURI, active: isTypeTab.value },
+  { key: 'properties', label: t("OntologyTypesView.propertiesTitle"), to: props.propertiesURI ?? "",
+    active: isPropertiesType.value, visible: props.withProperties },
+].filter(tab => tab.visible !== false));
 </script>
-
-<style scoped lang="scss">
-.tab {
-  text-decoration-line: none;
-}
-
-.active {
-  color: #007bff;
-}
-</style>
 
 
 <i18n>

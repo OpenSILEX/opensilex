@@ -1,6 +1,7 @@
 <template>
-  <div>
+  <div class="listContainer">
     <StringFilter
+        class="accountFilter"
         v-model:filter="filter"
         @update="updateFilter()"
         placeholder="component.account.filter-placeholder"
@@ -233,6 +234,9 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
+.accountFilter {
+  margin-bottom: 16px;
+}
 
 /* without this rules the checkbox is not center on the height of the div*/
 .checkEnable {

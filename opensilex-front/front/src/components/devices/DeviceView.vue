@@ -1,29 +1,28 @@
 <template>
   <div class="container-fluid">
-    <opensilex-PageActions
+    <PageActions
       class="pageActions"
       v-if="user.hasCredential(credentials.CREDENTIAL_DEVICE_MODIFICATION_ID)"
     >
-      <opensilex-CreateButton
-        :label="t('Device.add')"
+      <h5 class="helpIcon">
+        <n-tooltip trigger="hover" placement="top">
+        <template #trigger>
+            <OIcon icon="fa#question-circle" class="devicesHelp" />
+        </template>
+        {{ t('component.device.help') }}
+        </n-tooltip>
+      </h5>
+
+      <CreateButton
+        label="component.device.add"
         @click="deviceFormRef?.showCreateForm?.()"
         class="createButton"
       />
 
-      <opensilex-CreateButton
-        :label="t('Device.import')"
+      <CreateButton
+        label="component.common.import-files.csv-import"
         @click="showCsvForm"
-        class="createButton"
-      />
-
-      <h5>
-        <n-tooltip trigger="hover" placement="top">
-        <template #trigger>
-            <font-awesome-icon icon="question-circle" class="devicesHelp" />
-        </template>
-        {{ t('Device.devices-help') }}
-        </n-tooltip>
-      </h5>
+        class="createButton"></CreateButton>
 
       <DeviceForm
         v-if="user.hasCredential(credentials.CREDENTIAL_DEVICE_MODIFICATION_ID)"
@@ -38,14 +37,14 @@
         ref="csvFormRef"
         @csvImported="deviceListRef?.refresh?.()"
       />
-    </opensilex-PageActions>
+    </PageActions>
 
-    <opensilex-PageContent>
+    <PageContent>
       <DeviceList
           ref="deviceListRef"
           @onUpdate="onDeviceListUpdate"
       />
-    </opensilex-PageContent>
+    </PageContent>
   </div>
 </template>
 
@@ -61,6 +60,10 @@ import DeviceForm from "@/components/devices/form/DeviceForm.vue";
 import DeviceCsvForm from "@/components/devices/csv/DeviceCsvForm.vue";
 import DeviceList from "@/components/devices/DeviceList.vue";
 import HttpResponse, {OpenSilexResponse} from "@/lib/HttpResponse";
+import PageActions from "@/components/layout/PageActions.vue";
+import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
+import PageContent from "@/components/layout/PageContent.vue";
 
 const store = useStore()
 const router = useRouter()
@@ -105,32 +108,20 @@ function onDeviceListUpdate(dto: any): void {
   margin-right: 5px;
 }
 
+.helpIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  margin: -15px 10px 10px 0;
+}
+
 .devicesHelp {
+  display: inline-flex;
   font-size: 1.3em;
   background: #f1f1f1;
   color: var(--main-color-theme);
   border-radius: 50%;
-   margin-top: -10px;
 }
 
 </style>
-
-<i18n>
-en:
-  Device:
-    title: Devices
-    description: Manage Devices
-    add: Add device
-    delete: Delete device
-    devices-help: Devices include objects, machines, electrical, electronic or mechanical devices, etc.
-    import: CSV Import
-    
-fr:
-  Device:
-    title: Appareils
-    description: Gestion des appareils
-    add: Ajouter un appareil
-    delete: Supprimer un appareil
-    devices-help: Les appareils sont des objets, machines, dispositifs électriques, électroniques, mécaniques, etc.
-    import: Import CSV
-</i18n>

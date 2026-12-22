@@ -50,6 +50,16 @@ p {
     	font-size: 1rem;
     }
 }
+
+.listContainer {
+	background: #fff;
+	padding: 16px;
+	border-radius: 4px;
+	box-shadow: 0 6px 0 0 rgba(0, 0, 0, .01), 0 15px 32px 0 rgba(0, 0, 0, .06);
+	margin-top: 8px;
+	margin-bottom: 20px;
+}
+
 .list-thumbnail-letters {
     width: 85px;
     height: 85px;

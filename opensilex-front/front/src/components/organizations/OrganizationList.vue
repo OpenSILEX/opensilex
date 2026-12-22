@@ -11,7 +11,7 @@
         <n-input
           v-model:value="filter.name"
           clearable
-          :placeholder="t('OrganizationList.filter.name-placeholder')"
+          :placeholder="t('component.common.search.filter.by-name')"
           @keydown.enter.prevent.stop="applyFilters"
         />
       </n-form-item>
@@ -21,7 +21,7 @@
         v-model:type="filter.type_uri"
         :baseType="$opensilex.Foaf.ORGANIZATION_TYPE_URI"
         :ignoreRoot="true"
-        :placeholder="t('OrganizationList.filter.type-placeholder')"
+        :placeholder="t('component.organization.filter.type-placeholder')"
         class="searchFilter typeFilter"
         @handlingEnterKey="applyFilters"
       />
@@ -31,9 +31,9 @@
         v-model:selected="filter.direct_child_uri"
         :options="parentOptions"
         :multiple="false"
-        :label="t('OrganizationList.filter.parent-organizations')"
-        :helpMessage="t('OrganizationList.filter.parent-organizations-help')"
-        :placeholder="t('OrganizationList.child-placeholder') "
+        :label="t('component.organization.filter.parent-organizations')"
+        :helpMessage="t('component.organization.filter.parent-organizations-help')"
+        :placeholder="t('component.organization.child-placeholder') "
         class="searchFilter"
       />
 
@@ -42,14 +42,14 @@
         v-model:selected="filter.direct_parent_uri"
         :options="parentOptions"
         :multiple="false"
-        :label="t('OrganizationList.filter.child-organizations')"
-        :helpMessage="t('OrganizationList.filter.child-organizations-help')"
-        :placeholder="t('OrganizationList.parent-placeholder')"
+        :label="t('component.organization.filter.child-organizations')"
+        :helpMessage="t('component.organization.filter.child-organizations-help')"
+        :placeholder="t('component.organization.parent-placeholder')"
         class="searchFilter"
       />
 
       <!-- Facility -->
-      <n-form-item :label="t('OrganizationList.facilities-label')">
+      <n-form-item :label="t('component.common.facilities')">
         <FacilitySelector
           v-model:facilities="filter.facility"
           :multiple="false"
@@ -204,7 +204,7 @@ const fields = computed(() => {
   const tableFields: TableField[] = [
     { key: "name", label: t("component.common.name"), sortable: true },
     { key: "rdf_type_name", label: "Type", sortable: true },
-    { key: "facilities", label: t("OrganizationList.facilities") },
+    { key: "facilities", label: t("component.common.facilities") },
   ];
 
   if (!props.disableActions) {
@@ -344,32 +344,3 @@ defineExpose({
   margin-bottom: 15px;
 }
 </style>
-
-<i18n>
-en:
-  OrganizationList:
-    filter:
-        name-placeholder: "Filter by name"
-        type-placeholder: "Filter by type"
-        parent-organizations: "Parents of"
-        parent-organizations-help: "Only direct parents of this organization will be displayed"
-        child-organizations: "Children of"
-        child-organizations-help: "Only direct children of this organization will be displayed"
-    facilities: "Facilities"
-    facilities-label: Facilities
-    parent-placeholder: Select parent organization
-    child-placeholder: Select child organization
-fr:
-  OrganizationList:
-    filter:
-        name-placeholder: "Filtrer par nom"
-        type-placeholder: "Filtrer par type"
-        parent-organizations: "Parents de"
-        parent-organizations-help: "Seuls les parents directs de cette organisation seront affichés"
-        child-organizations: "Enfants de"
-        child-organizations-help: "Seuls les enfants directs de cette organisation seront affichés"
-    facilities: "Installations"
-    facilities-label: Installations environnementales
-    parent-placeholder: Sélectionner l'organisation parente
-    child-placeholder: Sélectionner l'organisation enfant
-</i18n>

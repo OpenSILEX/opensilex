@@ -27,7 +27,6 @@
           :isSelectable="false"
           :facilities="selected.facilities"
           :fetchAndShowCurrentExperiments="true"
-          :createButtonLabel="t('SiteDetailView.create-facility')"
           @onUpdate="refresh"
           @onCreate="refresh"
           @onDelete="refresh"
@@ -40,7 +39,6 @@
 <script setup lang="ts">
 import { onMounted, ref, inject } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useI18n } from 'vue-i18n'
 
 import type HttpResponse from "../../../lib/HttpResponse";
 import type { OpenSilexResponse } from "../../../lib/HttpResponse";
@@ -54,7 +52,6 @@ import FacilitiesView from "@/components/facilities/FacilitiesView.vue";
 
 const route = useRoute();
 const router = useRouter();
-const { t } = useI18n()
 
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')!
 
@@ -98,12 +95,3 @@ onMounted(() => {
   width: 48%;
 }
 </style>
-
-<i18n>
-en:
-  SiteDetailView:
-    create-facility: "Create facility"
-fr:
-  SiteDetailView:
-    create-facility: "Créer une installation environnementale"
-</i18n>

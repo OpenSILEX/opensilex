@@ -83,6 +83,7 @@
             "comment": "Description",
             "details-label": "Description",
             "list-label": "Liste",
+            "return-to-list": "Retourner à la liste",
             "element": "L'élément",
             "keyword": "Mot clé",
             "keywords": "Mot clés",
@@ -237,6 +238,8 @@
                 "remove": "Retirer des favoris"
             },
             "list": {
+                "selected": "Éléments sélectionnés",
+                "all": "Tous les éléments",
                 "buttons": {
                     "interoperability": "Références",
                     "update": "Modifier",
@@ -261,6 +264,7 @@
             "addDocument": "Ajouter un document",
             "editDocument": "Éditer le document",
             "warningInstruction": "Fonctionnalité expérimentale",
+            "facilities": "Installations",
             "organization": {
                 "description": "Gérer et configurer les organisations",
                 "site": "Site",
@@ -502,6 +506,22 @@
         },
         "variable": {
             "modal-title": "Variables sélectionnées",
+            "list": {
+                "name-placeholder": "Entrer un nom de variable",
+                "label-filter-placeholder": "Rechercher des variables : Hauteur de plante, plante, humidité, analyse d'image, pourcentage, air.*humidité, etc. Ce filtre s'applique au nom d'une variable.",
+                "add-groupVariable": "Ajouter à un groupe de variables existant",
+                "add-newGroupVariable": "Ajouter à un nouveau groupe de variables",
+                "export-variables": "Exporter la liste de variables",
+                "export-variables-details": "Exporter la liste détaillée de variables",
+                "import-variables-from-shared-resources": "Importer depuis la source partagée",
+                "variablesGroup": "Variable utilisée dans un ou plusieurs groupes de variables",
+                "not-used-in-variablesGroup": "La variable n'est utilisée dans aucun groupe de variables",
+                "selected-all": "Toutes les variables",
+                "withoutGroup": "Pas dans ce groupe",
+                "withoutGroup-info": "Cocher la case pour filtrer les variables qui n'appartiennent pas au groupe sélectionné",
+                "group-actions": "Groupes",
+                "import-export-actions": "Import / Export"
+            },
             "entity": {
                 "entity": "Entité",
                 "add-entity": "Ajouter une entité",
@@ -825,7 +845,6 @@
             "delete": "Supprimer l'expérimentation",
             "all": "Toutes les expérimentations",
             "selected": "Expérementations sélectionnées",
-            "selected-scientific-object": "Objects Scientifiques Sélectionnés",
             "category": "Catégorie",
             "funding-placeholder": "Selectionner financeurs",
             "filter-search-no-result": "Aucun financeurs trouvés",
@@ -1030,7 +1049,6 @@
         "scientificObjects": {
             "description": "Gérer et configurer les objets scientifiques",
             "list": {
-                "selected": "Objets scientifiques sélectionnés",
                 "selected-all": "Tous les objets scientifiques",
                 "not-used-in-experiments": "L'objet scientifique n'est utilisé dans aucune expérimentation",
                 "experiments": "L'objet scientifique est utilisé dans le/les expérimentation(s)"
@@ -1167,6 +1185,16 @@
         },
         "organization": {
             "title": "Organisation",
+            "add": "Ajouter une organisation",
+            "filter": {
+                "type-placeholder": "Filtrer par type",
+                "parent-organizations": "Parents de",
+                "parent-organizations-help": "Seuls les parents directs de cette organisation seront affichés",
+                "child-organizations": "Enfants de",
+                "child-organizations-help": "Seuls les enfants directs de cette organisation seront affichés"
+            },
+            "parent-placeholder": "Sélectionner l'organisation parente",
+            "child-placeholder": "Sélectionner l'organisation enfant",
             "exception": {
                 "siteMustHaveParent": "Un site doit avoir au moins une organisation parente.",
                 "siteFacilityInvalidAddress": "Le site '{site}' et l'installation environnementale '{facility}' doivent avoir la même adresse."
@@ -1179,6 +1207,7 @@
             "all_devices": "Tout les appareils",
             "add": "Ajouter un appareil",
             "update": "Modifier un appareil",
+            "help": "Les appareils sont des objets, machines, dispositifs électriques, électroniques, mécaniques, etc.",
             "select_devices": "Choisir des dispositifs",
             "import" : {
                 "success-message": "appareil(s) importé(s)",
@@ -1210,13 +1239,17 @@
             "create": "Ajouter un site",
             "update": "Modifier le site",
             "delete": "Supprimer le site",
-            "city": "Ville",
-            "facilities": "Installations"
+            "city": "Ville"
         },
         "facility": {
             "title": "Installation environnementale",
             "description": "Gérer et configurer les installations environnementales",
             "the-facility": "L'installation environnementale",
+            "add": "Ajouter une installation environnementale",
+            "help": "Les installations environnementales correspondent aux différentes installations fixes d'une organisation. Il peut s'agir de serres, champs, chambres de culture, chambres de croissance...",
+            "experiment-count": "Expériences en cours",
+            "modal-title": "Installations de {0}",
+            "no-facilities": "Aucune installation",
             "warning": {
                 "facility-should-have-unique-site": "Il est déconseillé d'associer une installation environnementale à plusieurs sites. Veuillez vérifier à quel site appartient cette facility.",
                 "facility-default-date": "Date par défaut"
@@ -1241,7 +1274,13 @@
         "provenance": {
             "description": "Décrire la provenance de données",
             "all_provenances": "Toutes les provenances",
-            "search-provenances": "Rechercher des provenances"
+            "search-provenances": "Rechercher des provenances",
+            "selected": "Provenances sélectionnées",
+            "update": "Modifier la provenance",
+            "delete": "Supprimer la provenance",
+            "name-placeholder": "Entrer un nom de provenance",
+            "activity-type": "Type d'activité",
+            "activity-type-placeholder": "Sélectionner un type d'activité"
         },
         "data": {
             "lastMedianData": "Dernière valeur médiane",

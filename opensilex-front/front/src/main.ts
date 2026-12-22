@@ -20,6 +20,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome'
 import {library} from '@fortawesome/fontawesome-svg-core'
 import {fas} from '@fortawesome/free-solid-svg-icons'
+import {faFolder as farFolder} from '@fortawesome/free-regular-svg-icons'
 import {create, NButton, NDataTable, NDropdown, NTree} from 'naive-ui';
 import vue3Tour from 'vue3-tour';
 import 'vue3-tour/dist/vue3-tour.css';
@@ -44,7 +45,7 @@ import * as LATEST_UPDATE from "@/opensilex.dev";
 const randomNumberForHMRTrigger = LATEST_UPDATE.default
 
 // Ajoute toutes les icônes solides à la bibliothèque
-library.add(fas);
+library.add(fas, farFolder);
 const iconIDs = Array.from(new Set(Object.values(fas).map(def => def.iconName))).map(iconName => ({
     id: "fa#" + iconName,
     iconName

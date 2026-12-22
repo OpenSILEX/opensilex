@@ -682,11 +682,6 @@ defineExpose({
 </script>
 
 <style scoped>
-.datafile-list :deep(.listActionButtons) {
-  min-height: 28px;
-  margin: 8px 0;
-}
-
 .totalCountDisplay {
   display: flex;
   align-items: center;
@@ -696,6 +691,8 @@ defineExpose({
   background: none;
   border: none;
   color: var(--main-color-theme);
+  padding: 0 4px;
+  line-height: 1;
 }
 
 .totalCountDetailButton:focus {

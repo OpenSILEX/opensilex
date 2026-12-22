@@ -1,11 +1,13 @@
 <template>
   <div class="container-fluid">
-    <CreateButton
-      id="createOrgaButton"
-      @click="onCreateClick"
-      :label="t('OrganizationView.create')"
-      class="createButton"
-    />
+    <div class="topActions">
+      <CreateButton
+        id="createOrgaButton"
+        @click="onCreateClick"
+        label="component.organization.add"
+        class="createButton"
+      />
+    </div>
 
     <PageContent>
       <OrganizationListComponent
@@ -17,8 +19,8 @@
     <OrganizationFormComponent
       v-if="user?.hasCredential(credentials?.CREDENTIAL_ORGANIZATION_MODIFICATION_ID)"
       ref="organizationForm"
-      :createTitle="t('OrganizationView.create')"
-      :editTitle="t('OrganizationView.update')"
+      :createTitle="t('component.organization.add')"
+      :editTitle="t('component.organization.update')"
       @onSuccess="refreshList"
     />
   </div>
@@ -58,23 +60,13 @@ function refreshList() {
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
 #createOrgaButton {
   margin-bottom: 10px;
   margin-top: -15px;
 }
 </style>
-
-<i18n>
-en:
-  OrganizationView:
-    title: "Organizations"
-    description: "Manage and configure organizations"
-    create: "Add organization"
-    update: "Update organization"
-fr:
-  OrganizationView:
-    title: "Organisations"
-    description: "Gérer et configurer les organisations"
-    create: "Ajouter une organisation"
-    update: "Modifier une organisation"
-</i18n>

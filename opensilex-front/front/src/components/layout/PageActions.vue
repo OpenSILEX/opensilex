@@ -28,13 +28,13 @@
         <button
           v-if="returnButton"
           type="button"
-          :title="t('pageActions.returnToTitle')"
+          :title="t('component.common.return-to-list')"
           class="btn mr-2 h-100 back-button"
           @click="returnTo ? router.push(returnTo) : router.go(-1)"
         >
           <OIcon
             class="icon-title back-button-icon"
-            icon="fa#fa-solid fa-list-check"
+            icon="bi#bi-arrow-90deg-left"
           />
         </button>
 
@@ -94,14 +94,3 @@ li:first-child.nav-item {
   margin-left: 1%;
 }
 </style>
-
-<i18n>
-en:
-  pageActions: 
-    returnToTitle: Return to the previous page 
-            
-fr:
-  pageActions: 
-    returnToTitle: Retourner à la page précédente
-
-</i18n>

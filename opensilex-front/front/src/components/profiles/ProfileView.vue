@@ -1,13 +1,15 @@
 <template>
-  <div class="container-fluid">
-    <CreateButton
-        v-if="
-      user.hasCredential(
-        credentials.CREDENTIAL_PROFILE_MODIFICATION_ID)"
-        @click="profileForm.showCreateForm()"
-        label="component.profile.add"
-        class="createButton">
-    </CreateButton>
+  <div>
+    <div class="container-fluid topActions">
+      <CreateButton
+          v-if="
+        user.hasCredential(
+          credentials.CREDENTIAL_PROFILE_MODIFICATION_ID)"
+          @click="profileForm.showCreateForm()"
+          label="component.profile.add"
+          class="createButton">
+      </CreateButton>
+    </div>
 
     <PageContent>
       <template v-slot>
@@ -59,6 +61,11 @@ function showEditForm(dto) {
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
 .createButton {
   margin-bottom: 10px;
   margin-top: -15px

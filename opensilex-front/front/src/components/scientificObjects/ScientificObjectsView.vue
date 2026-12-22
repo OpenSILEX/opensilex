@@ -244,7 +244,7 @@ const filter = ref<ScientificObjectFilter>({
   creationDate: undefined,
   criteriaDto: {criteria_list:[]}
 });
-const searchFiltersToggle = ref(false);
+const searchFiltersToggle = ref(true);
 const loadAdvancedSearchFilters = ref(false);
 const expandedNCollapseNames = ref<string[]>([])
 //#endregion

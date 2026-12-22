@@ -1,6 +1,6 @@
 <template>
   <div class="container-fluid">
-    <PageActions v-if="withPageActions" class="pageActionsBtns">
+    <PageActions v-if="withPageActions" :class="{ pageActionsBtns: !!enforcedExperimentUri }">
       <CreateButton
         @click="showCreateDataFileForm"
         :label="t('component.datafile.create')"
@@ -491,12 +491,8 @@ defineExpose({
 }
 
 .pageActionsBtns .createButton {
-  margin-left: 15px;
-}
-
-.createButton {
   margin-top: 1px;
-  margin-left: 0;
+  margin-left: 15px;
 }
 
 .project-content {

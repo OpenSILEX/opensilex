@@ -44,13 +44,7 @@
             :defaultSortDesc="true"
         >
             <template v-slot:cell(target)="{ data }">
-                <UriLink
-                    :uri="data.item.target"
-                    :value="objects[data.item.target]"
-                    :to="{
-            path: opensilex.getTargetPath(data.item.target, contextUri, objectsPath[data.item.target])
-          }"
-                ></UriLink>
+                <UriLink v-if="uriLinks.has(data.item.target)" v-bind="uriLinks.get(data.item.target)" />
             </template>
 
             <template v-slot:cell(variable)="{ data }">
@@ -100,7 +94,6 @@
 <script setup lang="ts">
 import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";
 import {DataService} from "opensilex-core/api/data.service";
-import {OntologyService} from "opensilex-core/api/ontology.service";
 import {VariablesService} from "opensilex-core/api/variables.service";
 import {DataGetSearchDTO} from "opensilex-core/model/dataGetSearchDTO";
 import DataProvenanceModalView from "./DataProvenanceModalView.vue"
@@ -117,20 +110,19 @@ import {useRoute} from "vue-router";
 import {useI18n} from "vue-i18n";
 import {BatchHistoryGetDTO, ProvenanceGetDTO} from "opensilex-core/lib";
 import {NButtonGroup, NSpace} from "naive-ui";
+import useUriLinks from "@/composables/useUriLinks";
 
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')
 const store = useStore()
 const route = useRoute()
 const {t, n} = useI18n()
+const {uriLinks, loadUriLinks} = useUriLinks(true)
 
 const dataService = opensilex.getService<DataService>('opensilex.DataService')
-const ontologyService = opensilex.getService<OntologyService>('opensilex.OntologyService')
 const variablesService = opensilex.getService<VariablesService>('opensilex.VariablesService')
 
 const visibleDetails = ref<boolean>(false)
 const selectedProvenance = ref<any>(null)
-const objects = ref<{ [key: string]: string }>({})
-const objectsPath = ref<{ [key: string]: string }>({})
 const variableNames = ref<{ [key: string]: string }>({})
 const provenances = ref<{ [key: string]: string }>({})
 const currentPage = ref<number>(1)
@@ -357,18 +349,13 @@ function getBatch(uri: string): Promise<BatchHistoryGetDTO> {
             )
                 .then((http) => {
                     currentPageItemCount.value = http.response.result.length;
+                    loadUriLinks(http.response.result.map((data) => data.target).filter(Boolean), props.contextUri);
                     let promiseArray = [];
-                    let objectsToLoad = [];
                     let variablesToLoad = [];
                     let provenancesToLoad = [];
 
                     if (http.response.result.length > 0) {
                         for (let i in http.response.result) {
-
-                            let objectURI = http.response.result[i].target;
-                            if (objectURI != null && !objectsToLoad.includes(objectURI)) {
-                                objectsToLoad.push(objectURI);
-                            }
 
                             let variableURI = http.response.result[i].variable;
                             if (!variablesToLoad.includes(variableURI)) {
@@ -379,10 +366,6 @@ function getBatch(uri: string): Promise<BatchHistoryGetDTO> {
                             if (!provenancesToLoad.includes(provenanceURI)) {
                                 provenancesToLoad.push(provenanceURI);
                             }
-                        }
-
-                        if (objectsToLoad.length > 0) {
-                            promiseArray.push(opensilex.loadOntologyLabelsWithType(objectsToLoad, props.contextUri, objects.value, ontologyService));
                         }
 
                         if (variablesToLoad.length > 0) {
@@ -411,11 +394,7 @@ function getBatch(uri: string): Promise<BatchHistoryGetDTO> {
                             promiseArray.push(promiseProvenance);
                         }
 
-                        Promise.all(promiseArray).then((values) => {
-                            Promise.all([loadObjectsPath()]).then((value) => {
-                                resolve(http);
-                            })
-                        });
+                        Promise.all(promiseArray).then(() => resolve(http));
 
                     } else {
                         resolve(http);
@@ -424,29 +403,6 @@ function getBatch(uri: string): Promise<BatchHistoryGetDTO> {
                 .catch(reject);
         });
     }
-
-/**
- * Construct paths for each target's UriLink components according to their type.
- */
-function loadObjectsPath(): Promise<unknown> {
-  // Ensure that at least one object has been loaded
-  const objectURIs = Object.keys(objects.value)
-
-  if (objectURIs.length === 0) {
-    return Promise.resolve()
-  }
-
-  return ontologyService
-      .getURITypes(objectURIs)
-      .then((httpObj) => {
-        for (const j in httpObj.response.result) {
-          const obj = httpObj.response.result[j]
-
-          objectsPath.value[obj.uri] =
-              opensilex.getPathFromUriTypes(obj.rdf_types)
-        }
-      })
-}
 
 defineExpose({
   refresh

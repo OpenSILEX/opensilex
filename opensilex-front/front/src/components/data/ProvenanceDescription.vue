@@ -76,7 +76,7 @@
       <OCard :label="t('ProvenanceDescription.agents')" icon="bi-clipboard" :no-footer="true">
         <template #body>
           <opensilex-TableView
-            :items="provenance.prov_agent"
+            :items="provenance.prov_agent ?? []"
             defaultSortBy="name"
             :fields="tableFields"
           >

@@ -130,13 +130,7 @@
             :key="index"
           >
             <template v-if="index < 2">
-              <UriLink
-                :uri="uri"
-                :value="objectsLabels[uri]"
-                :to="{
-                  path: opensilex.getTargetPath(uri, context, objectsPath[uri])
-                }"
-              />
+              <UriLink v-if="uriLinks.has(uri)" v-bind="uriLinks.get(uri)" />
               <span v-if="index < Math.min((data.item.targets?.length || 0), 2) - 1"> </span>
             </template>
             <template v-else-if="index === 2">
@@ -176,14 +170,6 @@
       <EventModalView
         ref="eventModalViewRef"
         modalSize="lg"
-        v-model:dto="selectedEvent"
-        v-model:type="selectedEvent.rdf_type"
-        :uriLabels="uriLabels"
-        :uriPaths="uriPaths"
-        :specificPropertiesLabels="specificPropertiesLabels"
-        :specificPropertiesPaths="specificPropertiesPaths"
-        :positionsUriLabels="positionsUriLabels"
-        :positionsUriPaths="positionsUriPaths"
       />
 
       <EventForm
@@ -236,9 +222,7 @@ import {
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
 import type HttpResponse from '@/lib/HttpResponse'
 import type { OpenSilexResponse } from '@/lib/HttpResponse'
-import type { EventDetailsDTO } from 'opensilex-core/index'
 import { EventsService } from 'opensilex-core/api/events.service'
-import { OntologyService } from 'opensilex-core/api/ontology.service'
 import {EventGetDTO} from "opensilex-core/model/eventGetDTO";
 import TableAsyncView, {RowWithData} from "@/components/common/views/TableAsyncView.vue";
 import EventForm from '../form/EventForm.vue';
@@ -255,6 +239,7 @@ import EditButton from "@/components/common/buttons/EditButton.vue";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import EventModalView from "@/components/events/view/EventModalView.vue";
 import EventCsvForm from "@/components/events/form/csv/EventCsvForm.vue";
+import useUriLinks from "@/composables/useUriLinks";
 
 type EventFilter = {
   target: string | undefined
@@ -296,7 +281,7 @@ const store = useStore()
 
 const opensilex = inject<OpenSilexVuePlugin>('opensilex')!
 const eventService = opensilex.getService<EventsService>('opensilex.EventsService')
-const ontologyService = opensilex.getService<OntologyService>('opensilex.OntologyService')
+const { uriLinks, loadUriLinks } = useUriLinks(true)
 
 const tableRef = ref<any>(null)
 const eventModalViewRef = ref<any>(null)
@@ -305,23 +290,12 @@ const csvFormRef = ref<any>(null)
 const moveCsvFormRef = ref<any>(null)
 const documentFormRef = useTemplateRef<InstanceType<typeof DocumentForm>>('documentFormRef')
 
-const uriLabels = ref<Record<string, string>>({})
-const uriPaths = ref<Record<string, string>>({})
-const specificPropertiesLabels = ref<Record<string, string>>({})
-const specificPropertiesPaths = ref<Record<string, string>>({})
-const positionsUriLabels = ref<Record<string, string>>({})
-const positionsUriPaths = ref<Record<string, string>>({})
-
-const objectsPath = ref<Record<string, string>>({})
-const objectsLabels = ref<Record<string, string>>({})
-
 const filtersCollapsed = ref(true)
 const renderComponent = ref(true)
 const renderModalForm = ref(false)
 const renderCsvForm = ref(false)
 const renderMoveCsvForm = ref(false)
 
-const selectedEvent = ref<EventDetailsDTO>({})
 const baseType = ref<string>(opensilex.Oeev.EVENT_TYPE_URI)
 
 const filter = ref<EventFilter>({
@@ -531,26 +505,7 @@ async function search(options: any) {
     options.pageSize
   )
 
-  const targetUris = Array.from(
-    new Set(
-      (http.response.result ?? []).flatMap((event: EventDetailsDTO) => event.targets ?? [])
-    )
-  )
-
-  if (targetUris.length > 0) {
-    ontologyService.getURITypes(targetUris).then((httpObj: any) => {
-      for (const obj of httpObj.response.result) {
-        objectsPath.value[obj.uri] = opensilex.getPathFromUriTypes(obj.rdf_types)
-      }
-    })
-
-    opensilex.loadOntologyLabelsWithType(
-      targetUris,
-      props.context,
-      objectsLabels.value,
-      ontologyService
-    )
-  }
+  loadUriLinks((http.response.result ?? []).flatMap(event => event.targets ?? []), props.context)
 
   return http
 }

@@ -62,7 +62,7 @@
         :displayTargetFilter="false"
         :columnsToDisplay="columnsToDisplay"
         :maximizeFilterSize="true"
-        :context="{experimentURI: uri}"
+        :context="experiment"
         @onUpdate="onUpdate"
         @redirectToDetail="emit('forceTabChange', 'ScientificObjectDetailProperties')"
       />

@@ -173,11 +173,9 @@ export default class OpenSilexVuePlugin {
         // pass encoded experiment inside OS path URL. The parameter is optional in the route ("/:experiment?"),
         // so its "?" is replaced too, and its "/" is removed when there is no experiment
         if (context && context.length > 0) {
-            console.log("😄 ", osPath)
             osPath = osPath.replace(':xpUri', encodeURIComponent(context));
             return osPath.replace(/:experiment\??/, encodeURIComponent(context));
         } else { // no experiment passed
-            console.log("😁", osPath)
             return osPath.replace(/\/:experiment\??/, "");
         }
     }

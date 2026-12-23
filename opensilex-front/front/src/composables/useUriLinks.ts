@@ -1,6 +1,7 @@
 import {inject, onScopeDispose, ref, type Ref} from "vue";
 import type OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import type {OntologyService} from "opensilex-core/api/ontology.service";
+import type {NamedResourceDTO} from "opensilex-core/index";
 import type {UriLinkDescription} from "@/components/common/views/UriListView.vue";
 
 /** Time given to the labels to load, in milliseconds, before the URIs are displayed in their place */
@@ -15,8 +16,10 @@ const LABELS_TIMEOUT: number = 5000;
  * - absent from `uriLinks` until the labels are loaded
  * - labels without a link until the types are loaded, or URIs if the labels take more than {@link LABELS_TIMEOUT}
  * - labels with their link
+ *
+ * @param withTypeName if true, the name of the type is added to the labels, for example "Plot 1 (Plot)"
  */
-export default function useUriLinks() {
+export default function useUriLinks(withTypeName: boolean = false) {
     //#region Plugins & services
     const $opensilex: OpenSilexVuePlugin = inject<OpenSilexVuePlugin>("$opensilex")!;
     const ontologyService: OntologyService = $opensilex.getService<OntologyService>("opensilex.OntologyService");
@@ -79,13 +82,14 @@ export default function useUriLinks() {
         }, LABELS_TIMEOUT);
 
         const [labelsRequest, typesRequest] = withoutLoader(() => [
-            ontologyService.getURILabelsList(uniqueUris, experiment, true),
+            // The API client would send null as the text "null"
+            ontologyService.getURILabelsList(uniqueUris, experiment || undefined, true),
             ontologyService.getURITypes(uniqueUris)
         ] as const);
 
         labelsRequest
             .then((http) => {
-                labels = new Map(http.response.result.map((dto) => [$opensilex.getShortUri(dto.uri), dto.name]));
+                labels = new Map(http.response.result.map((dto) => [$opensilex.getShortUri(dto.uri), buildLabel(dto)]));
             })
             .catch((error) => {
                 labels ??= new Map();
@@ -112,6 +116,13 @@ export default function useUriLinks() {
                     updateLinks();
                 }
             });
+    }
+
+    /**
+     * Returns the text to display for an object, with the name of its type if `withTypeName` is true.
+     */
+    function buildLabel(dto: NamedResourceDTO): string {
+        return withTypeName && dto.name && dto.rdf_type_name ? `${dto.name} (${dto.rdf_type_name})` : dto.name;
     }
 
     /**

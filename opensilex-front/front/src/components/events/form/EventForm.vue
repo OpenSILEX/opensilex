@@ -118,7 +118,7 @@
         :excludedProperties="excludedProperties"
         :baseType="baseType"
         :editMode="modalFormLogic.isEditMode.value"
-        :context="context"
+        :context="context ? { experimentURI: context } : undefined"
       />
 
       <MoveForm

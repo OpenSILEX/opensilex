@@ -50,11 +50,7 @@
       </template>
 
       <template #cell(target)="{ data }">
-        <UriLink
-          :uri="data.item.target"
-          :value="objects[data.item.target]"
-          :to="{ path: getTargetPath(data.item.target) }"
-        />
+        <UriLink v-if="uriLinks.has(data.item.target)" v-bind="uriLinks.get(data.item.target)" />
       </template>
 
       <template #cell(format)="{ data }">
@@ -151,6 +147,7 @@ import EventCsvForm from "@/components/events/form/csv/EventCsvForm.vue";
 import TableAsyncView from "@/components/common/views/TableAsyncView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import DetailButton from "@/components/common/buttons/DetailButton.vue";
+import useUriLinks from "@/composables/useUriLinks";
 
 export type DatafileFilter = {
   name?: string | null
@@ -167,6 +164,7 @@ const { t, n } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const store = useStore()
+const { uriLinks, loadUriLinks } = useUriLinks(true)
 
 const $opensilex = inject<OpenSilexVuePlugin>('$opensilex')!
 
@@ -199,15 +197,12 @@ const eventCsvForm = ref<any>(null)
 const exportDataFileModal = ref<any>(null)
 
 const service = ref<DataService | null>(null)
-const ontologyService = ref<OntologyService | null>(null)
 
 const showEventForm = ref(false)
 const selectedUris = ref<string[]>([])
 const imageUrl = ref<string | null>(null)
 
-const objects = ref<Record<string, string>>({})
 const provenances = ref<Record<string, string>>({})
-const objectsPath = ref<Record<string, string>>({})
 const images_rdf_types = ref<string[]>([])
 const rdf_types = ref<Record<string, string>>({})
 
@@ -309,7 +304,6 @@ const actionsDropdownOptions = computed(() => {
 
 onMounted(() => {
   service.value = $opensilex.getService('opensilex.DataService')
-  ontologyService.value = $opensilex.getService('opensilex.OntologyService')
   loadTypes()
   $opensilex.updateFiltersFromURL(route.query, props.filter)
 })
@@ -353,31 +347,6 @@ async function showDataProvenanceDetailsModal(item: any) {
   }
   dataProvenanceModalView.value?.setProvenanceAndBatch?.(value)
   dataProvenanceModalView.value?.show?.()
-}
-
-async function loadObjectsPath(): Promise<void> {
-  const objectURIs = Object.keys(objects.value)
-  if (!objectURIs || objectURIs.length === 0) {
-    return
-  }
-
-  const httpObj = await ontologyService.value?.getURITypes(objectURIs)
-  for (const obj of httpObj?.response?.result ?? []) {
-    objectsPath.value[obj.uri] = $opensilex.getPathFromUriTypes(obj.rdf_types)
-  }
-}
-
-function getTargetPath(uri: string) {
-  const defaultOsPath = objectsPath.value[uri]
-  if (!defaultOsPath) return ''
-
-  let osPath = defaultOsPath.replace(':uri', encodeURIComponent(uri))
-
-  if (props.contextUri && props.contextUri.length > 0) {
-    return osPath.replace(':experiment', encodeURIComponent(props.contextUri))
-  }
-
-  return osPath.replace(':experiment', '')
 }
 
 function countDatafiles() {
@@ -449,20 +418,15 @@ async function searchDatafiles(options: any) {
 
   const results = http?.response?.result ?? []
   currentPageItemCount.value = results.length
+  loadUriLinks(results.map(item => item.target).filter(Boolean), props.contextUri)
 
   if (results.length === 0) {
     return http
   }
 
-  const objectsToLoad: string[] = []
   const provenancesToLoad: string[] = []
 
   for (const item of results) {
-    const objectURI = item.target
-    if (objectURI != null && !objectsToLoad.includes(objectURI)) {
-      objectsToLoad.push(objectURI)
-    }
-
     const provenanceURI = item.provenance?.uri
     if (provenanceURI && !provenancesToLoad.includes(provenanceURI)) {
       provenancesToLoad.push(provenanceURI)
@@ -470,18 +434,6 @@ async function searchDatafiles(options: any) {
   }
 
   const promiseArray: Promise<any>[] = []
-
-  if (objectsToLoad.length > 0) {
-    const promiseObject = $opensilex
-      .getService<OntologyService>('opensilex.OntologyService')
-      .getURILabelsList(objectsToLoad, props.contextUri)
-      .then((httpObj: any) => {
-        for (const obj of httpObj.response.result) {
-          objects.value[obj.uri] = `${obj.name} (${obj.rdf_type_name})`
-        }
-      })
-    promiseArray.push(promiseObject)
-  }
 
   if (provenancesToLoad.length > 0) {
     const promiseProvenance = $opensilex
@@ -496,7 +448,6 @@ async function searchDatafiles(options: any) {
   }
 
   await Promise.all(promiseArray)
-  await loadObjectsPath()
 
   return http
 }

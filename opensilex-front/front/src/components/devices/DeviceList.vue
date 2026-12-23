@@ -6,7 +6,7 @@
       :activeFiltersCount="activeFiltersCount"
       v-model:filtersCollapsed="filtersCollapsed"
       @refresh="refresh"
-      @reset="resetFilters"
+      @reset="reset"
     >
       <!-- Name -->
       <n-form-item :label="t('DeviceList.filter.namePattern')"  class="compact-form-item">

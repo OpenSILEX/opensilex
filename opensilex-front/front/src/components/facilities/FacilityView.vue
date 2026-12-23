@@ -8,53 +8,49 @@
       class= "detail-element-header"
     ></PageHeader>
 
-    <PageActions :returnButton="true" class="navigationTabs">
-
-      <nav class="tabs mb-3">
+    <PageActions
+        :returnButton="true"
+    >
+      <template v-slot>
         <router-link
-          v-for="tab in tabs"
-          :key="tab.key"
-          :to="tab.to"
-          :replace="true"
-          class="tab"
-          active-class="active"
-        >
-          {{ tab.label }}
-
-          <!-- Count for the tabs that have that information -->
-          <span v-if="tabCounts[tab.key] > 0" class="tabWithElements">
-            {{ $opensilex.$numberFormatter.formateResponse(tabCounts[tab.key]) }}
-          </span>
+            v-for="tab in tabs"
+            :key="tab.key"
+            class="nav-link ml-3 tab"
+            :class="{ active: isFacilityTab(tab.key) }"
+            :replace="true"
+            :to="facilityTabPath(tab.key)"> {{ tab.label }}
+          <span v-if="tab.count"
+                class="tabWithElements"> {{ $opensilex.$numberFormatter.formateResponse(tab.count) }} </span>
         </router-link>
-      </nav>
+      </template>
     </PageActions>
 
     <!-- The key recreates the current tab when the page is reused for another facility -->
     <PageContent v-slot :key="uri">
 
         <FacilityDetails
-          v-if="currentTab === 'details'"
+          v-if="isFacilityTab(FacilityTab.DETAILS)"
           :uri="uri"
         ></FacilityDetails>
 
         <FacilityMonitoringView
-          v-else-if="currentTab === 'overview'"
+          v-else-if="isFacilityTab(FacilityTab.OVERVIEW)"
           :uri="uri"
         ></FacilityMonitoringView>
 
         <LocationList
-          v-else-if="currentTab === 'positions'"
+          v-else-if="isFacilityTab(FacilityTab.POSITIONS)"
           :target="uri"
         ></LocationList>
 
         <DocumentTabList
-          v-else-if="currentTab === 'document'"
+          v-else-if="isFacilityTab(FacilityTab.DOCUMENT)"
           :modificationCredentialId="credentials.CREDENTIAL_DOCUMENT_MODIFICATION_ID"
           :uri="uri"
         ></DocumentTabList>
 
         <AnnotationList
-          v-else-if="currentTab === 'annotations'"
+          v-else-if="isFacilityTab(FacilityTab.ANNOTATIONS)"
           ref="annotationList"
           :target="uri"
           :displayTargetColumn="false"
@@ -99,20 +95,20 @@
   const annotationsService: AnnotationsService = $opensilex.getService<AnnotationsService>('opensilex.AnnotationsService');
   const documentsService: DocumentsService = $opensilex.getService<DocumentsService>('opensilex.DocumentsService');
 
-  const tabLabels = [
-    {label: t('FacilityView.details')},
-    {label: t('FacilityView.overview')},
-    {label: t('component.annotation.list-title')},
-    {label: t('FacilityView.document')},
-    {label: t('component.common.geometry.positions')}
-  ];
+  enum FacilityTab {
+    DETAILS = 'details',
+    OVERVIEW = 'overview',
+    ANNOTATIONS = 'annotations',
+    DOCUMENT = 'document',
+    POSITIONS = 'positions',
+  }
   //#endregion
 
   //#region: Value refs
 
   const name = ref("");
   /** Number of elements shown next to a tab label, by tab key. Undefined while loading or for tabs without one */
-  const tabCounts = ref<Record<string, number | undefined>>({});
+  const tabCounts = ref<Partial<Record<FacilityTab, number>>>({});
   //#endregion
 
   //#region: Component Refs
@@ -150,12 +146,20 @@
         });
     }
 
-    loadTabCount('annotations', annotationsService.countAnnotations(uri.value));
-    loadTabCount('document', documentsService.countDocuments(uri.value));
-    loadTabCount('positions', locationsService.countLocations(uri.value));
+    loadTabCount(FacilityTab.ANNOTATIONS, annotationsService.countAnnotations(uri.value));
+    loadTabCount(FacilityTab.DOCUMENT, documentsService.countDocuments(uri.value));
+    loadTabCount(FacilityTab.POSITIONS, locationsService.countLocations(uri.value));
   }
 
-  async function loadTabCount(tabKey: string, countRequest: Promise<HttpResponse<OpenSilexResponse<number>>>) {
+  function isFacilityTab(tab: FacilityTab): boolean {
+    return $route.path.startsWith(`/facility/${tab}/`);
+  }
+
+  function facilityTabPath(tab: FacilityTab): string {
+    return `/facility/${tab}/${encodeURIComponent(uri.value!)}`;
+  }
+
+  async function loadTabCount(tabKey: FacilityTab, countRequest: Promise<HttpResponse<OpenSilexResponse<number>>>) {
     try {
       const http = await countRequest;
       tabCounts.value[tabKey] = http.response.result;
@@ -177,65 +181,26 @@
     return $store.state.credentials;
   });
 
+  interface TabItem {
+    key: FacilityTab;
+    label: string;
+    count?: number;
+  }
 
-  const tabs = computed(() => {
-    if (!uri.value) return []
+  const tabs = computed<TabItem[]>(() => [
+    { key: FacilityTab.DETAILS, label: t('FacilityView.details') },
+    { key: FacilityTab.OVERVIEW, label: t('FacilityView.overview') },
+    { key: FacilityTab.ANNOTATIONS, label: t('component.annotation.list-title'),
+      count: tabCounts.value[FacilityTab.ANNOTATIONS] },
+    { key: FacilityTab.DOCUMENT, label: t('FacilityView.document'),
+      count: tabCounts.value[FacilityTab.DOCUMENT] },
+    { key: FacilityTab.POSITIONS, label: t('component.common.geometry.positions'),
+      count: tabCounts.value[FacilityTab.POSITIONS] },
+  ]);
 
-    return [
-      {
-        key: 'details',
-        label: t('FacilityView.details'),
-        to: `/facility/details/${encodeURIComponent(uri.value)}`
-      },
-      {
-        key: 'overview',
-        label: t('FacilityView.overview'),
-        to: `/facility/overview/${encodeURIComponent(uri.value)}`
-      },
-      {
-        key: 'annotations',
-        label: t('component.annotation.list-title'),
-        to: `/facility/annotations/${encodeURIComponent(uri.value)}`
-      },
-      {
-        key: 'document',
-        label: t('FacilityView.document'),
-        to: `/facility/document/${encodeURIComponent(uri.value)}`
-      },
-      {
-        key: 'positions',
-        label: t('component.common.geometry.positions'),
-        to: `/facility/positions/${encodeURIComponent(uri.value)}`
-      }
-    ]
-  });
-
-  const currentTab = computed(() => {
-    const tab = $route.path.split('/')[2];
-
-    if (
-      tab === 'details' ||
-      tab === 'overview' ||
-      tab === 'annotations' ||
-      tab === 'document' ||
-      tab === 'positions'
-    ) {
-      return tab;
-    }
-
-    return 'details';
-  })
   //#endregion
 
 </script>
-
-<style scoped lang="scss">
-.tab {
-  text-decoration: none;
-  color: var(--color-dark);
-}
-
-</style>
 
 <i18n>
 en:

@@ -1,21 +1,28 @@
-```vue
 <template>
   <Overlay :show="isSearching && !isGlobalLoaderVisible">
-    <n-tree
-        class="async-tree"
-        cascade
-        :data="nodeList"
-        key-field="key"
-        label-field="title"
-        block-line
-        :expanded-keys="expandedKeys"
-        :selected-keys="selectedKeys"
-        @update:expanded-keys="(keys) => (expandedKeys = keys)"
-        @update:selected-keys="handleSelectedKeys"
-        :on-load="onLoad"
-        :render-label="renderLabel"
-        :render-switcher-icon="renderSwitcherIcon"
-    />
+    <div class="async-tree-wrapper">
+      <div class="async-tree-header">
+        <span class="async-tree-header-selection"><slot name="headerSelection"></slot></span>
+        <span class="async-tree-header-name">{{ t('component.common.name') }}</span>
+        <span class="async-tree-type">{{ t('component.common.type') }}</span>
+        <span v-if="!noButtons && slots.buttons" class="async-tree-header-actions">{{ t('component.common.actions') }}</span>
+      </div>
+      <n-tree
+          class="async-tree"
+          cascade
+          :data="nodeList"
+          key-field="key"
+          label-field="title"
+          block-line
+          :expanded-keys="expandedKeys"
+          :selected-keys="selectedKeys"
+          @update:expanded-keys="(keys) => (expandedKeys = keys)"
+          @update:selected-keys="handleSelectedKeys"
+          :on-load="onLoad"
+          :render-label="renderLabel"
+          :render-switcher-icon="renderSwitcherIcon"
+      />
+    </div>
   </Overlay>
 </template>
 
@@ -67,18 +74,17 @@ const slots = defineSlots<{
 }>();
 
 const selectedKeys = ref<string[]>([]);
-
 const nodeList = ref<any[]>([]);
+const rootTotalCount = ref<number>(0);
 const expandedKeys = ref<string[]>([]);
-const isSearching = ref(false);
-const rootPage = ref(0);
-const isLoadingMoreRoots = ref(false);
+const isSearching = ref<boolean>(false);
+const rootPage = ref<number>(0);
+const isLoadingMoreRoots = ref<boolean>(false);
 const rootLoadingSentinelEl = ref<Element | null>(null);
 const observer = ref<IntersectionObserver | null>(null);
 
-const isGlobalLoaderVisible = computed(
-    () => store.state.loaderVisible
-);
+const loadedRootCount = computed<number>(() => nodeList.value.filter(node => node.data).length);
+const isGlobalLoaderVisible = computed<boolean>(() => store.state.loaderVisible);
 
 const ROOT_LOADING_NODE_KEY = "__root_loading_more__";
 
@@ -113,6 +119,7 @@ function appendRootNodes(
     totalCount: number
 ) {
   nodeList.value = nodeList.value.concat(nodes);
+  rootTotalCount.value = totalCount;
 
   if (nodeList.value.length < totalCount) {
     nodeList.value.push(
@@ -400,165 +407,99 @@ onBeforeUnmount(() => {
   observer.value?.disconnect();
 });
 
-function renderLabel(
-    info: { option: any }
-): VNodeChild {
+function renderLabel(info: { option: any }): VNodeChild {
   const node = info.option;
 
   if (node.data == null) {
     return h(
-        "span",
-        {
-          ref: (
-              el: Element | null
-          ) => {
-            rootLoadingSentinelEl.value = el;
-          },
-        },
-        t(
-            "TreeViewAsync.loading-more"
-        )
+      "span",
+      { ref: (el: Element | null) => { rootLoadingSentinelEl.value = el; } },
+      t("TreeViewAsync.loading-more")
     );
   }
 
-  const childCount =
-      node.data?.child_count;
-
-  const childrenLoaded =
-      Array.isArray(node.children);
-
-  const loadedCount =
-      childrenLoaded
-          ? node.children.length
-          : 0;
-
+  const childCount = node.data?.child_count;
+  const childrenLoaded = Array.isArray(node.children);
+  const loadedCount = childrenLoaded ? node.children.length : 0;
   const hasMoreChildren =
-      childrenLoaded &&
-      typeof childCount === "number" &&
-      childCount > loadedCount;
+    childrenLoaded && typeof childCount === "number" && childCount > loadedCount;
 
-  return h(
+  return h("span", { class: "async-tree-node" }, [
+    props.enableSelection
+      ? h(
+          "span",
+          {
+            class: "async-tree-checkbox",
+            onClick: (e: Event) => e.stopPropagation(),
+          },
+          [
+            h(NCheckbox, {
+              class: "selection-box",
+              checked: getSelection(node.data.uri),
+              "onUpdate:checked": () => onSelectionChange(node.data.uri),
+            }),
+          ]
+        )
+      : null,
+
+    /**
+     * Titre.
+     */
+    h("span", { class: "async-tree-title" }, [
+      slots.node ? slots.node({ node }) : node.title,
+    ]),
+
+    /**
+     * Informations complémentaires.
+     */
+    h(
       "span",
-      {
-        class: "async-tree-node",
-      },
-      [
-        props.enableSelection
-            ? h(
-                "span",
-                {
-                  class:
-                      "async-tree-checkbox",
-                  onClick: (
-                      e: Event
-                  ) =>
-                      e.stopPropagation(),
+      { class: "async-tree-action" },
+      hasMoreChildren
+        ? [
+            ` (${loadedCount}/${childCount} - `,
+            h(
+              "a",
+              {
+                href: "#",
+                onClick: (e: Event) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  loadMoreChildren(node);
                 },
-                [
-                  h(NCheckbox, {
-                    class:
-                        "selection-box",
+              },
+              t("TreeViewAsync.load-more")
+            ),
+            ")",
+          ]
+        : null
+    ),
 
-                    checked:
-                        getSelection(
-                            node.data.uri
-                        ),
+    /**
+     * Type.
+     */
+    h("span", { class: "async-tree-type" }, node.data.rdf_type_name),
 
-                    "onUpdate:checked":
-                        () =>
-                            onSelectionChange(
-                                node.data.uri
-                            ),
-                  }),
-                ]
-            )
-            : null,
-
-        /**
-         * Titre.
-         */
-        h(
-            "span",
-            {
-              class:
-                  "async-tree-title",
-            },
-            [
-              slots.node
-                  ? slots.node({node})
-                  : node.title,
-            ]
-        ),
-
-        /**
-         * Informations complémentaires.
-         */
-        h(
-            "span",
-            {
-              class:
-                  "async-tree-action",
-            },
-            hasMoreChildren
-                ? [
-                  ` (${node.data.rdf_type_name} - ${loadedCount}/${childCount} - `,
-
-                  h(
-                      "a",
-                      {
-                        href: "#",
-
-                        onClick: (
-                            e: Event
-                        ) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-
-                          loadMoreChildren(
-                              node
-                          );
-                        },
-                      },
-
-                      t(
-                          "TreeViewAsync.load-more"
-                      )
-                  ),
-
-                  ")",
-                ]
-                : ` (${node.data.rdf_type_name})`
-        ),
-
-        /**
-         * Boutons d'action.
-         */
-        !props.noButtons &&
-        slots.buttons
-            ? h(
-                "span",
-                {
-                  class:
-                      "tree-button-group",
-
-                  onClick: (
-                      e: Event
-                  ) =>
-                      e.stopPropagation(),
-                },
-                [
-                  slots.buttons({
-                    node,
-                  }),
-                ]
-            )
-            : null,
-      ]
-  );
+    /**
+     * Boutons d'action.
+     */
+    !props.noButtons && slots.buttons
+      ? h(
+          "span",
+          {
+            class: "tree-button-group",
+            onClick: (e: Event) => e.stopPropagation(),
+          },
+          [slots.buttons({ node })]
+        )
+      : null,
+  ]);
 }
 
 defineExpose({
   nodeList,
+  rootTotalCount,
+  loadedRootCount,
   isSearching,
   refresh,
   reloadNodeChildren,
@@ -566,12 +507,84 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
-:deep(.async-tree) {
-  border: 1px solid #dee2e6;
+
+.async-tree-wrapper {
+  --tree-type-width: 200px;
+  --tree-actions-width: 140px;
+  border: 1px solid #efeff5;
+  border-radius: 3px;
   background-color: white;
-  color: #545454;
-  max-height: 300px;
+  max-height: 500px;
   overflow-y: auto;
+}
+
+.async-tree-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 47px;
+  padding-right: 0.3rem;
+  background-color: #fafafc;
+  border-bottom: 1px solid #efeff5;
+  color: black;
+  font-weight: 500;
+}
+
+.async-tree-header-selection {
+  display: flex;
+  align-items: center;
+  flex: 0 0 51px;
+  padding-left: 29px;
+}
+
+.async-tree-header-name {
+  flex: 1 1 auto;
+}
+
+.async-tree-header-actions {
+  flex: 0 0 auto;
+  width: var(--tree-actions-width);
+}
+
+/*
+ * Séparateurs de colonnes de l'en-tête, comme ceux des n-data-table.
+ */
+.async-tree-header > .async-tree-type,
+.async-tree-header-actions {
+  position: relative;
+}
+
+.async-tree-header > .async-tree-type::before,
+.async-tree-header-actions::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -8px;
+  width: 2px;
+  height: 50%;
+  background-color: #efeff5;
+  transform: translateY(-50%);
+}
+
+:deep(.async-tree) {
+  color: black;
+}
+
+:deep(.n-tree-node-wrapper) {
+  padding: 0;
+}
+
+:deep(.n-tree-node) {
+  min-height: 56px;
+  box-sizing: border-box;
+  align-items: center;
+  border-bottom: 1px solid #efeff5;
+}
+
+:deep(.n-tree-node-wrapper:nth-child(even) .n-tree-node) {
+  background-color: rgba(0, 0, 100, 0.02);
 }
 
 /*
@@ -579,8 +592,10 @@ defineExpose({
  */
 :deep(.n-tree-node-content) {
   width: 100%;
+  min-height: 55px;
   padding-right: 0.3rem;
   padding-left: 0.3rem;
+  color: black;
 }
 
 /*
@@ -597,7 +612,7 @@ defineExpose({
  * Notre contenu de label prend toute la largeur
  * qui lui est donnée par NTree.
  */
-.async-tree-node {
+:deep(.async-tree-node) {
   display: flex;
   align-items: center;
   width: 100%;
@@ -605,28 +620,31 @@ defineExpose({
   cursor: pointer;
 }
 
-/*
- * Titre flexible.
- */
-.async-tree-title {
+:deep(.async-tree-title) {
   min-width: 0;
 }
 
-/*
- * Partie informative.
- */
-.async-tree-action {
+:deep(.async-tree-action) {
+  flex: 0 1 auto;
+  margin-left: 4px;
+  font-size: 0.8rem;
   font-style: italic;
+}
+
+:deep(.async-tree-type) {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: var(--tree-type-width);
 }
 
 /*
  * Checkbox.
  */
-.async-tree-checkbox {
+:deep(.async-tree-checkbox) {
   flex: 0 0 auto;
 }
 
-.selection-box {
+:deep(.selection-box) {
   display: inline-block;
   margin-right: 6px;
 }
@@ -634,32 +652,32 @@ defineExpose({
 /*
  * Boutons à droite.
  */
-.tree-button-group {
+:deep(.tree-button-group) {
   flex: 0 0 auto;
-  margin-left: auto;
+  width: var(--tree-actions-width);
 }
 
 /*
  * Hover de toute la ligne.
  */
 :deep(.n-tree-node-content:hover) {
-  color: #545454;
+  color: black;
   cursor: pointer;
-  background-color: #f3f3f3;
+  background-color: #fafafc;
 }
 
 /*
  * Ligne sélectionnée.
  */
 :deep(.n-tree-node--selected .n-tree-node-content) {
-  color: #545454;
-  background-color: #e9e9e9;
+  color: black;
+  background-color: #f3f3f7;
 }
 
 /*
  * Lien "Load more".
  */
-.async-tree-action a:hover {
+:deep(.async-tree-action a:hover) {
   text-decoration: underline;
   cursor: pointer;
 }

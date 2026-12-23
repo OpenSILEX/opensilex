@@ -1,7 +1,7 @@
 <template>
   <div>
     <div v-if="!safeFacilities.length" id="no-facilities">
-      {{ t('FacilitiesModalList.no_facilities') }}
+      {{ t('component.facility.no-facilities') }}
     </div>
 
     <n-button
@@ -27,13 +27,13 @@
 
     <n-modal v-model:show="show" class="facilities-modal">
       <n-card
-        :title="t('FacilitiesModalList.title', [hostNameForTitle])"
+        :title="t('component.facility.modal-title', [hostNameForTitle])"
         closable
         style="width: 65%; height: 90%;"
         @close="show = false"
       >
         <div id="facility-view">
-          <opensilex-FacilitiesView
+          <FacilitiesView
             :withActions="true"
             @onUpdate="emitOnCRUD"
             @onCreate="emitOnCRUD"
@@ -54,6 +54,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { NButton, NModal, NCard } from 'naive-ui'
 import type { NamedResourceDTO } from 'opensilex-core/model/namedResourceDTO'
+import FacilitiesView from "@/components/facilities/FacilitiesView.vue";
 
 const { t } = useI18n()
 
@@ -96,14 +97,3 @@ function showPopup() {
 //   width: fit-content;
 // }
 </style>
-
-<i18n>
-en:
-  FacilitiesModalList:
-    title: "Facilities of {0}"
-    no_facilities: "No facilities"
-fr:
-  FacilitiesModalList:
-    title: "Installations de {0}"
-    no_facilities: "Aucune installation"
-</i18n>

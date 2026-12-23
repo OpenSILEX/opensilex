@@ -8,30 +8,17 @@
     ></PageHeader>
 
     <PageActions
-      :tabs="[]"
       :returnButton="true"
     >
       <template v-slot>
         <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
             class="nav-link ml-3 tab"
-            :class="{ active: isFactorTab(FactorTab.DETAILS) }"
-            :to="factorTabPath(FactorTab.DETAILS)"
+            :class="{ active: isFactorTab(tab.key) }"
+            :to="factorTabPath(tab.key)"
         >
-          {{ t('component.common.details-label') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isFactorTab(FactorTab.DOCUMENT) }"
-            :to="factorTabPath(FactorTab.DOCUMENT)"
-        >
-          {{ t('component.common.details.document') }}
-        </router-link>
-        <router-link
-            class="nav-link ml-3 tab"
-            :class="{ active: isFactorTab(FactorTab.ANNOTATIONS) }"
-            :to="factorTabPath(FactorTab.ANNOTATIONS)"
-        >
-          {{ t('component.annotation.list-title') }}
+          {{ tab.label }}
         </router-link>
         <AnnotationModalForm
           v-if="
@@ -181,6 +168,17 @@ enum FactorTab {
   ANNOTATIONS = 'annotations',
   DOCUMENT = 'document',
 }
+
+interface TabItem {
+  key: FactorTab;
+  label: string;
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: FactorTab.DETAILS, label: t('component.common.details-label') },
+  { key: FactorTab.DOCUMENT, label: t('component.common.details.document') },
+  { key: FactorTab.ANNOTATIONS, label: t('component.annotation.list-title') },
+]);
 
 function loadFactor(uri: string) {
   service

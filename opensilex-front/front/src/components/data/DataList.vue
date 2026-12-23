@@ -1,40 +1,5 @@
 <template>
     <div>
-        <n-space justify="end" align="center" class="dataListCount">
-            <div v-if="paginationInfo.hasResults">
-                <strong>
-                    <span class="ml-1">
-                        {{
-                            t('component.common.list.pagination.nbEntries', {
-                                limit: paginationInfo.start,
-                                offset: paginationInfo.end,
-                                totalRow: totalCountLoaded ? n(paginationInfo.total) : '...'
-                            })
-                        }}
-                    </span>
-                </strong>
-
-                <OButton
-                    :small="true"
-                    @click="loadTotalCount"
-                    :label='t("component.common.list.pagination.showTotalCount")'
-                    class="totalCountDetailButton"
-                >
-                    <template v-slot:icon>
-                        <OIcon icon="fa#eye" />
-                    </template>
-                </OButton>
-            </div>
-
-            <div v-else>
-                <strong>
-                    <span class="ml-1">
-                        {{ t('component.common.list.pagination.noEntries') }}
-                    </span>
-                </strong>
-            </div>
-        </n-space>
-
         <TableAsyncView
             ref="tableRef"
             :searchMethod="searchDataList"
@@ -43,6 +8,41 @@
             defaultSortBy="date"
             :defaultSortDesc="true"
         >
+            <template #count>
+                <div v-if="paginationInfo.hasResults" class="totalCountDisplay">
+                    <strong>
+                        <span class="ml-1">
+                            {{
+                                t('component.common.list.pagination.nbEntries', {
+                                    limit: paginationInfo.start,
+                                    offset: paginationInfo.end,
+                                    totalRow: totalCountLoaded ? n(paginationInfo.total) : '...'
+                                })
+                            }}
+                        </span>
+                    </strong>
+
+                    <OButton
+                        :small="true"
+                        @click="loadTotalCount"
+                        :label='t("component.common.list.pagination.showTotalCount")'
+                        class="totalCountDetailButton"
+                    >
+                        <template v-slot:icon>
+                            <OIcon icon="fa#eye" />
+                        </template>
+                    </OButton>
+                </div>
+
+                <div v-else>
+                    <strong>
+                        <span class="ml-1">
+                            {{ t('component.common.list.pagination.noEntries') }}
+                        </span>
+                    </strong>
+                </div>
+            </template>
+
             <template v-slot:cell(target)="{ data }">
                 <UriLink v-if="uriLinks.has(data.item.target)" v-bind="uriLinks.get(data.item.target)" />
             </template>
@@ -414,14 +414,17 @@ defineExpose({
     margin-left: 15px;
 }
 
-.dataListCount {
-    margin-bottom: 10px;
+.totalCountDisplay {
+    display: flex;
+    align-items: center;
 }
 
 .totalCountDetailButton {
     background: none;
     border: none;
     color: var(--main-color-theme);
+    padding: 0 4px;
+    line-height: 1;
 }
 
 .totalCountDetailButton:focus {

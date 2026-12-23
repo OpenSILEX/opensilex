@@ -1,11 +1,13 @@
 <template>
-  <div class="container-fluid">
-    <CreateButton
-      @click="groupForm.showCreateForm()"
-      label="component.group.add"
-      class="createButton"
-    >
-    </CreateButton>
+  <div>
+    <div class="container-fluid topActions">
+      <CreateButton
+        @click="groupForm.showCreateForm()"
+        label="component.group.add"
+        class="createButton"
+      >
+      </CreateButton>
+    </div>
 
     <PageContent>
       <template v-slot>
@@ -60,6 +62,11 @@ function showEditForm(dto: any){
 </script>
 
 <style scoped lang="scss">
+
+.topActions {
+  display: flex;
+  align-items: center;
+}
 
 .createButton{
   margin-bottom: 10px;

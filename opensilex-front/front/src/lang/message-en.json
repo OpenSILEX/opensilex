@@ -83,6 +83,7 @@
             "comment": "Comment",
             "details-label": "Description",
             "list-label": "List",
+            "return-to-list": "Return to the list",
             "element": "The element",
             "keyword": "Keyword",
             "keywords": "Keywords",
@@ -240,6 +241,8 @@
                 "remove": "Remove from favorites"
             },
             "list": {
+                "selected": "Selected elements",
+                "all": "All elements",
                 "buttons": {
                     "interoperability": "References",
                     "update": "Update",
@@ -264,6 +267,7 @@
             "addDocument": "Add document",
             "editDocument": "Edit document",
             "warningInstruction" : "Experimental feature",
+            "facilities": "Facilities",
             "organization": {
                 "description": "Manage and configure organizations",
                 "site": "Site",
@@ -505,6 +509,22 @@
         },
         "variable" : {
             "modal-title": "Selected variables",
+            "list": {
+                "name-placeholder": "Enter variable name",
+                "label-filter-placeholder": "Search variables, plant height, plant, humidity, image processing, percentage, air.*humidity, etc. This filter applies on variable name.",
+                "add-groupVariable": "Add to an existing group of variables",
+                "add-newGroupVariable": "Add to a new group of variables",
+                "export-variables": "Export variable list",
+                "export-variables-details": "Export detailed variable list",
+                "import-variables-from-shared-resources": "Import from the shared source",
+                "variablesGroup": "Variable used in one or many groups of variables",
+                "not-used-in-variablesGroup": "Variable not used in any group of variables",
+                "selected-all": "All variables",
+                "withoutGroup": "Not in group",
+                "withoutGroup-info": "Select the checkbox to filter the variables that are not included in the selected group",
+                "group-actions": "Groups",
+                "import-export-actions": "Import / Export"
+            },
             "entity" : {
                 "entity" : "Entity",
                 "add-entity": "Add entity",
@@ -829,7 +849,6 @@
             "delete": "Delete experiment",
             "all": "All experiments",
             "selected": "Selected experiments",
-            "selected-scientific-object": "Objects Scientifiques Sélectionnés",
             "category": "Category",
             "funding-placeholder": "Select funding",
             "filter-search-no-result": "No funding found",
@@ -1034,7 +1053,6 @@
         "scientificObjects": {
             "description": "Manage and configure scientific objects",
             "list": {
-                "selected": "Selected scientific objects",
                 "selected-all": "All scientific objects",
                 "not-used-in-experiments": "Scientific object not used in any experiment",
                 "experiments": "Scientific object used in experiment(s)"
@@ -1170,6 +1188,16 @@
         },
         "organization": {
             "title": "Organizations",
+            "add": "Add organization",
+            "filter": {
+                "type-placeholder": "Filter by type",
+                "parent-organizations": "Parents of",
+                "parent-organizations-help": "Only direct parents of this organization will be displayed",
+                "child-organizations": "Children of",
+                "child-organizations-help": "Only direct children of this organization will be displayed"
+            },
+            "parent-placeholder": "Select parent organization",
+            "child-placeholder": "Select child organization",
             "exception": {
                 "siteMustHaveParent": "A site must have at least one parent organization.",
                 "siteFacilityInvalidAddress": "The site '{site}' and the facility '{facility}' must have the same address."
@@ -1183,6 +1211,7 @@
             "select_devices": "Select Devices",
             "add": "Add device",
             "update": "Update device",
+            "help": "Devices include objects, machines, electrical, electronic or mechanical devices, etc.",
             "import" : {
                 "success-message": "device(s) imported",
                 "title": "Import device(s)",
@@ -1213,13 +1242,17 @@
             "create": "Add site",
             "update": "Update site",
             "delete": "Delete site",
-            "city": "City",
-            "facilities": "Facilities"
+            "city": "City"
         },
         "facility": {
             "title": "Facility",
             "description": "Manage and configure facilities",
             "the-facility": "The facility",
+            "add": "Add facility",
+            "help": "Facilities correspond to the various fixed installations of an organization. These can be greenhouses, fields, culture chambers, growth chambers...",
+            "experiment-count": "Current experiments",
+            "modal-title": "Facilities of {0}",
+            "no-facilities": "No facilities",
             "warning": {
                 "facility-should-have-unique-site": "It is not recommended to associate a facility with multiple sites. Please verify which site this facility belongs to.",
                 "facility-default-date": "Default date"
@@ -1244,7 +1277,13 @@
         "provenance": {
             "description": "Describe data provenance",
             "all_provenances": "All Provenances",
-            "search-provenances": "Search provenances"
+            "search-provenances": "Search provenances",
+            "selected": "Selected provenances",
+            "update": "Update provenance",
+            "delete": "Delete provenance",
+            "name-placeholder": "Enter provenance name",
+            "activity-type": "Activity type",
+            "activity-type-placeholder": "Select a type of activity"
         },
         "data": {
             "lastMedianData": "Last median value",

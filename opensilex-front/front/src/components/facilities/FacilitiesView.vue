@@ -1,39 +1,23 @@
 <template>
   <div>
     <!-- CreateButton position on top for FacilityListView -->
-    <div class="container-fluid">
+    <div class="container-fluid topActions">
+      <h5 class="helpIcon">
+        <n-tooltip trigger="hover" placement="top">
+          <template #trigger>
+            <OIcon icon="fa#question-circle" class="facilitiesHelp" />
+          </template>
+          {{ t('component.facility.help') }}
+        </n-tooltip>
+      </h5>
+
       <CreateButton
         v-if="user.hasCredential(credentials.CREDENTIAL_FACILITY_MODIFICATION_ID)"
         @click="facilityFormRef?.showCreateForm?.()"
-        :label="t(createButtonLabel)"
+        :label="createButtonLabel"
         class="createButton"
       />
     </div>
-
-    <div class="card">
-      <div class="card-header d-flex align-items-start justify-content-between">
-        <h5>
-          {{ t('FacilitiesView.facilities') }}
-
-          <!-- CreateButton position on card for OrganizationView -->
-          <span v-if="!withActions">
-            <CreateButton
-              v-if="user.hasCredential(credentials.CREDENTIAL_FACILITY_MODIFICATION_ID)"
-              @click="facilityFormRef?.showCreateForm?.()"
-              :label="t(createButtonLabel)"
-              class="createButton"
-            />
-          </span>
-          &nbsp;
-
-          <n-tooltip trigger="hover" placement="top">
-            <template #trigger>
-              <font-awesome-icon icon="question-circle" class="facilitiesHelp" />
-            </template>
-            {{ t('FacilitiesView.facility-help') }}
-          </n-tooltip>
-        </h5>
-      </div>
 
       <!-- Facilities table -->
       <TableView
@@ -95,9 +79,7 @@
         :initForm="initForm"
       />
     </div>
-  </div>
 </template>
-
 <script setup lang="ts">
 import { computed, inject, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -118,6 +100,7 @@ import type { ExperimentGetListDTO } from 'opensilex-core/model/experimentGetLis
 import type HttpResponse from '@/lib/HttpResponse'
 import type { OpenSilexResponse } from '@/lib/HttpResponse'
 import CreateButton from "@/components/common/buttons/CreateButton.vue";
+import OIcon from "opensilex-vue-library/components/common/OIcon.vue";
 import TableView from "@/components/common/views/TableView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
 import ExperimentsModalList from "@/components/experiments/ExperimentsModalList.vue";
@@ -149,7 +132,7 @@ const props = withDefaults(
     isSelectable: false,
     withActions: false,
     fetchAndShowCurrentExperiments: false,
-    createButtonLabel: 'FacilitiesView.add'
+    createButtonLabel: 'component.facility.add'
   }
 )
 
@@ -213,7 +196,7 @@ const fields = computed(() => {
   ]
 
   if (props.fetchAndShowCurrentExperiments) {
-    f.push({ key: 'experiment_count', label: t('FacilitiesView.experiment_count'), sortable: true })
+    f.push({ key: 'experiment_count', label: t('component.facility.experiment-count'), sortable: true })
   }
 
   if (props.withActions) {
@@ -238,7 +221,7 @@ async function deleteFacility(uri: string) {
   try {
     await service.deleteFacility(uri)
 
-    const title = t('component.facility.the-facility', {}, { default: t('FacilitiesView.facilities') })
+    const title = t('component.facility.the-facility')
     const msg = `${title} ${uri} ${t('component.common.success.delete-success-message')}`
 
     $opensilex.showSuccessToast(msg);
@@ -314,7 +297,21 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
+.helpIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  margin: -15px 10px 10px 0;
+}
+
 .facilitiesHelp {
+  display: inline-flex;
   font-size: 1.3em;
   background: #f1f1f1;
   color: var(--main-color-theme);
@@ -328,24 +325,3 @@ defineExpose({
   margin-bottom: -20px !important;
 }
 </style>
-
-<i18n>
-en:
-  FacilitiesView:
-    update: Update facility
-    delete: Delete facility
-    add: Add facility
-    facilities: Facilities
-    facility-help: "Factilities correspond to the various fixed installations of an organization.
-                                  These can be greenhouses, fields, culture chambers, growth chambers ..."
-    experiment_count: "Current experiments"
-fr:
-  FacilitiesView:
-    update: Modifier l'installation environnementale
-    delete: Supprimer l'installation environnementale
-    add: Ajouter une installation environnementale
-    facilities: Installations environnementales
-    facility-help: "Les installations environnementales correspondent aux différentes installations fixes d'une organisation.
-                                  Il peut s'agir de serres, champs, chambres de culture, chambres de croissance ..."
-    experiment_count: "Expériences en cours"
-</i18n>

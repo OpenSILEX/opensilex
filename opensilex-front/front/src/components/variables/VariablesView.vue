@@ -13,19 +13,20 @@
     <PageActions :actions="actions" />
 
     <!-- Onglets -->
-    <nav class="tabs mb-3">
-      <button
-        v-for="tab in tabs"
-        :key="tab.key"
-        :class="['tab', { active: currentTab === tab.key }]"
-        @click="currentTab = tab.key"
-      >
-        {{ tab.label }}
-      </button>
-    </nav>
+    <PageActions>
+      <template v-slot>
+        <router-link
+            v-for="tab in tabs"
+            :key="tab.key"
+            class="nav-link ml-3 tab"
+            :class="{ active: isVariablesTab(tab.key) }"
+            :to="variablesTabPath(tab.key)"> {{ tab.label }}
+        </router-link>
+      </template>
+    </PageActions>
 
     <!-- Actions secondaires -->
-    <PageActions>
+    <PageActions class="pageActionsBtns">
       <HelpButton
         @click="openHelpModal"
         label="component.common.help-button"
@@ -45,7 +46,7 @@
     <component
       v-if="currentTabComponent"
       :is="currentTabComponent"
-      v-on="currentTab === 'variables' ? variableListeners : {}"
+      v-on="isVariablesTab(VariablesTab.VARIABLES) ? variableListeners : {}"
       :ref="currentTabRef"
       :elementType="elementType"
     />
@@ -122,7 +123,7 @@
       <div v-if="showHelpModal" class="modal-backdrop">
         <div class="modal-content">
           <component
-            :is="currentTab === 'groups' ? 'opensilex-GroupVariablesHelp' : 'opensilex-VariableHelp'"
+            :is="isVariablesTab(VariablesTab.GROUPS) ? 'opensilex-GroupVariablesHelp' : 'opensilex-VariableHelp'"
             @close="closeHelpModal"
           />
         </div>
@@ -132,10 +133,10 @@
 </template>
 
 <script setup lang="ts">
-import {computed, defineAsyncComponent, inject, nextTick, ref, type Ref, watch} from 'vue'
+import {computed, defineAsyncComponent, inject, nextTick, ref, type Ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import type OpenSilexVuePlugin from '@/models/OpenSilexVuePlugin'
-import {useRoute, useRouter} from 'vue-router'
+import {useRoute} from 'vue-router'
 import {DataService, VariablesService} from 'opensilex-core/index'
 import HttpResponse, {OpenSilexResponse} from 'opensilex-core/HttpResponse'
 import {useStore} from 'vuex'
@@ -163,32 +164,79 @@ const store = useStore()
 const user = computed(() => store.state.user)
 const credentials = computed(() => store.state.credentials)
 const route = useRoute()
-const router = useRouter()
 
 // ----------------------
 // Onglets
 // ----------------------
+enum VariablesTab {
+  VARIABLES = 'variables',
+  ENTITIES = 'entities',
+  INTEREST_ENTITY = 'interestEntity',
+  CHARACTERISTICS = 'characteristics',
+  METHODS = 'methods',
+  UNITS = 'units',
+  GROUPS = 'groups',
+}
+
 const tabDefinitions = [
-  { key: 'variables',       labelKey: 'component.menu.variables',     component: () => import('./VariableList.vue'),         refKey: 'variableList' },
-  { key: 'entities',        labelKey: 'VariableView.entity',          component: () => import('./views/EntitiesView.vue'),   refKey: 'entitiesView' },
-  { key: 'interestEntity',  labelKey: 'VariableView.entityOfInterest',component: () => import('./views/EntityOfInterestView.vue'), refKey: 'entityOfInterestView' },
-  { key: 'characteristics', labelKey: 'VariableView.characteristic',  component: () => import('./views/CharacteristicsView.vue'), refKey: 'characteristicsView' },
-  { key: 'methods',         labelKey: 'VariableView.method',          component: () => import('./views/MethodView.vue'),    refKey: 'methodView' },
-  { key: 'units',           labelKey: 'VariableView.unit',            component: () => import('./views/UnitsView.vue'),     refKey: 'unitView' },
-  { key: 'groups',          labelKey: 'VariableView.groupVariable',   component: () => import('./../groupVariable/GroupVariablesView.vue'), refKey: 'groupVariablesView' }
+  { key: VariablesTab.VARIABLES,       component: () => import('./VariableList.vue'),         refKey: 'variableList' },
+  { key: VariablesTab.ENTITIES,        component: () => import('./views/EntitiesView.vue'),   refKey: 'entitiesView' },
+  { key: VariablesTab.INTEREST_ENTITY, component: () => import('./views/EntityOfInterestView.vue'), refKey: 'entityOfInterestView' },
+  { key: VariablesTab.CHARACTERISTICS, component: () => import('./views/CharacteristicsView.vue'), refKey: 'characteristicsView' },
+  { key: VariablesTab.METHODS,         component: () => import('./views/MethodView.vue'),    refKey: 'methodView' },
+  { key: VariablesTab.UNITS,           component: () => import('./views/UnitsView.vue'),     refKey: 'unitView' },
+  { key: VariablesTab.GROUPS,          component: () => import('./../groupVariable/GroupVariablesView.vue'), refKey: 'groupVariablesView' }
 ] as const
 
-const tabs = computed(() =>
-  tabDefinitions.map(({ key, labelKey }) => ({ key, label: t(labelKey) }))
-)
+const tabToElementType: Record<VariablesTab, string> = {
+  [VariablesTab.VARIABLES]: 'Variable',
+  [VariablesTab.ENTITIES]: 'Entity',
+  [VariablesTab.INTEREST_ENTITY]: 'InterestEntity',
+  [VariablesTab.CHARACTERISTICS]: 'Characteristic',
+  [VariablesTab.METHODS]: 'Method',
+  [VariablesTab.UNITS]: 'Unit',
+  [VariablesTab.GROUPS]: 'VariableGroup'
+}
 
-const currentTab = ref<'variables' | 'entities' | 'interestEntity' | 'characteristics' | 'methods' | 'units' | 'groups'>('variables')
+const elementTypeToTab = Object.fromEntries(
+  Object.entries(tabToElementType).map(([key, value]) => [value, key])
+) as Record<string, VariablesTab>
+
+// L'onglet courant est déterminé par le paramètre elementType de l'URL
+const currentTab = computed<VariablesTab>(() => {
+  const elementType = route.query.elementType
+  return (typeof elementType === 'string' && elementTypeToTab[elementType]) || VariablesTab.VARIABLES
+})
+
+function isVariablesTab(tab: VariablesTab): boolean {
+  return currentTab.value === tab
+}
+
+function variablesTabPath(tab: VariablesTab) {
+  return { path: '/variables', query: { elementType: tabToElementType[tab] } }
+}
+
+interface TabItem {
+  key: VariablesTab
+  label: string
+}
+
+const tabs = computed<TabItem[]>(() => [
+  { key: VariablesTab.VARIABLES, label: t('component.menu.variables') },
+  { key: VariablesTab.ENTITIES, label: t('VariableView.entity') },
+  { key: VariablesTab.INTEREST_ENTITY, label: t('VariableView.entityOfInterest') },
+  { key: VariablesTab.CHARACTERISTICS, label: t('VariableView.characteristic') },
+  { key: VariablesTab.METHODS, label: t('VariableView.method') },
+  { key: VariablesTab.UNITS, label: t('VariableView.unit') },
+  { key: VariablesTab.GROUPS, label: t('VariableView.groupVariable') },
+])
+
 const readyTabs = new Set<string>()
 
 // Composants asynchrones
 const tabComponents = Object.fromEntries(
   tabDefinitions.map(tab => [tab.key, defineAsyncComponent(tab.component)])
-) as Record<(typeof tabDefinitions)[number]['key'], any>
+) as Record<VariablesTab, any>
 
 // ----------------------
 // Refs centralisées
@@ -277,7 +325,7 @@ const tabRefMap: Record<string, Ref<any>> = {
 }
 
 function showCreateForm() {
-  if (currentTab.value === 'groups') {
+  if (isVariablesTab(VariablesTab.GROUPS)) {
     loadGroupForm.value = true
     nextTick(() => {
       tabRefMap[currentTab.value]?.value?.showCreateForm?.()
@@ -307,57 +355,7 @@ function onExternalResourceCreatedOrUpdated(type: keyof typeof externalViewRefs,
   view?.onFormSuccess?.(form)
 }
 
-// ----------------------
-// URL / routing : elementType dans la query
-// ----------------------
-const tabToElementType = {
-  variables: 'Variable',
-  entities: 'Entity',
-  interestEntity: 'InterestEntity',
-  characteristics: 'Characteristic',
-  methods: 'Method',
-  units: 'Unit',
-  groups: 'VariableGroup'
-} as const
-
-const elementType = computed(() => tabToElementType[currentTab.value] || 'Variable')
-
-const elementTypeToTab = Object.fromEntries(
-  Object.entries(tabToElementType).map(([key, value]) => [value, key])
-) as Record<string, keyof typeof tabToElementType>
-
-watch(currentTab, key => {
-  const val = tabToElementType[key]
-  const currentEl = typeof route.query.elementType === 'string' ? route.query.elementType : undefined
-
-  if (currentEl === val) {
-    router.replace({ query: { ...route.query, elementType: val } })
-  } else {
-    const { selected, ...rest } = route.query
-    router.replace({ query: { ...rest, elementType: val } })
-  }
-})
-
-const initTabFromQuery = () => {
-  const pathElementType = route.query.elementType as string | undefined
-  if (pathElementType && elementTypeToTab[pathElementType]) {
-    currentTab.value = elementTypeToTab[pathElementType]
-  }
-}
-initTabFromQuery()
-
-watch(
-  () => route.query.elementType,
-  pathElementType => {
-    if (
-      typeof pathElementType === 'string' &&
-      elementTypeToTab[pathElementType] &&
-      currentTab.value !== elementTypeToTab[pathElementType]
-    ) {
-      currentTab.value = elementTypeToTab[pathElementType]
-    }
-  }
-)
+const elementType = computed(() => tabToElementType[currentTab.value])
 
 // ----------------------
 // Variables : édition / suppression
@@ -472,13 +470,18 @@ const variableListeners = {
 
 
 <style scoped>
+.pageActionsBtns {
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+
 .createButton {
-  margin: -10px 15px 5px -10px
+  margin: 5px 15px 5px -10px;
 }
 
 .helpButton {
   min-width: 40px;
-  margin: -10px 15px 5px 0
+  margin: 5px 15px 5px 0;
 }
 
 .modal-backdrop {

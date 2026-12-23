@@ -1,11 +1,13 @@
 <template>
-  <div class="container-fluid">
-    <CreateButton
-      id="createSiteButton"
-      @click="onCreateClick"
-      :label="t('component.site.create')"
-      class="createButton"
-    />
+  <div>
+    <div class="container-fluid topActions">
+      <CreateButton
+        id="createSiteButton"
+        @click="onCreateClick"
+        label="component.site.create"
+        class="createButton"
+      />
+    </div>
 
     <PageContent>
       <template v-slot>
@@ -63,6 +65,11 @@ function onCreateClick() {
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
+
 #createSiteButton {
   margin-bottom: 10px;
   margin-top: -15px;

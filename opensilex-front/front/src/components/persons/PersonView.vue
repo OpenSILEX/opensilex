@@ -1,10 +1,12 @@
 <template>
-  <div class="container-fluid">
-    <CreateButton
-      @click="onCreateButtonClick"
-      :label="t('component.person.add')"
-      class="createButton">
-    </CreateButton>
+  <div>
+    <div class="container-fluid topActions">
+      <CreateButton
+        @click="onCreateButtonClick"
+        label="component.person.add"
+        class="createButton">
+      </CreateButton>
+    </div>
 
     <PageContent>
       <template v-slot>
@@ -58,6 +60,10 @@ function onPersonListEdit(dto){
 </script>
 
 <style scoped lang="scss">
+.topActions {
+  display: flex;
+  align-items: center;
+}
 
 .createButton{
   margin-bottom: 10px;

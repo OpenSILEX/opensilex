@@ -8,7 +8,7 @@
       class="detail-element-header"
     />
 
-    <PageActions :tabs="false" :returnButton="true" />
+    <PageActions :returnButton="true" />
 
     <div class="detail-content">
       <div class="left-side">
@@ -36,7 +36,6 @@
           :isSelectable="false"
           :facilities="selected.facilities"
           :fetchAndShowCurrentExperiments="true"
-          :createButtonLabel="t('OrganizationDetailView.create-facility')"
           @onUpdate="refresh"
           @onCreate="refresh"
           @onDelete="refresh"
@@ -49,7 +48,6 @@
 <script setup lang="ts">
 import { inject, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useI18n } from 'vue-i18n';
 import { NCard } from "naive-ui";
 import type HttpResponse from "../../lib/HttpResponse";
 import type { OpenSilexResponse } from "../../lib/HttpResponse";
@@ -67,7 +65,6 @@ import {useStore} from "vuex";
 const $opensilex = inject<OpenSilexVuePlugin>("$opensilex")!;
 const route = useRoute();
 const router = useRouter();
-const { t } = useI18n();
 
 const selected = ref<OrganizationGetDTO | null>(null);
 const uri = ref<string>("");
@@ -125,12 +122,3 @@ function deleteOrganization() {
   margin-top: 2.4vh;
 }
 </style>
-
-<i18n>
-en:
-  OrganizationDetailView:
-    create-facility: "Create facility"
-fr:
-  OrganizationDetailView:
-    create-facility: "Créer une installation environnementale"
-</i18n>

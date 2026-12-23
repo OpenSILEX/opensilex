@@ -1,6 +1,7 @@
 <template>
-  <div>
+  <div class="listContainer">
     <StringFilter
+        class="groupFilter"
         v-model:filter="filter"
         @update="updateFilter()"
         placeholder="component.group.filter-placeholder"
@@ -179,4 +180,7 @@ defineExpose({
 </script>
 
 <style scoped lang="scss">
+.groupFilter {
+  margin-bottom: 16px;
+}
 </style>

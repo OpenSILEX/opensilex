@@ -2,7 +2,7 @@
   <div>
     <opensilex-UriListView
       :label="t('PositionView.targets')"
-      :list="uriLinkDescriptions"
+      :list="targets"
     />
 
     <opensilex-GeometryView
@@ -34,9 +34,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { GeoJsonObject } from 'opensilex-core/model/geoJsonObject'
+import type { UriLinkDescription } from '@/components/common/views/UriListView.vue'
 
 export interface PositionFormObject {
   point?: GeoJsonObject
@@ -48,24 +48,12 @@ export interface PositionFormObject {
 
 const { t } = useI18n();
 
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
   positionObject?: PositionFormObject
-  targetUris?: string[]
-  targetLabelsByUri?: Record<string, string>
-  targetUriPathsByUri?: Record<string, string>
+  targets?: UriLinkDescription[]
 }>(), {
   positionObject: undefined,
-  targetUris: () => [],
-  targetLabelsByUri: () => ({}),
-  targetUriPathsByUri: () => ({})
-})
-
-const uriLinkDescriptions = computed(() => {
-  return props.targetUris.map((targetUri) => ({
-    uri: targetUri,
-    value: props.targetLabelsByUri[targetUri] ?? targetUri,
-    to: props.targetUriPathsByUri[targetUri]
-  }))
+  targets: () => []
 })
 </script>
 

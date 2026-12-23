@@ -21,7 +21,7 @@
             <br>
             <StringView class="overflow-auto" style="height: 100px" :label="t('EventModalView.targets')" :uri="event.targets">
               <div v-for="targetURI in event.targets" :key="targetURI">
-                <UriLink :uri="targetURI" :value="uriLabels[targetURI]" :to="{ path: uriPaths[targetURI] }" />
+                <UriLink v-if="uriLinks.has(targetURI)" v-bind="uriLinks.get(targetURI)" />
               </div>
             </StringView>
           </div>
@@ -29,23 +29,34 @@
           <div v-if="event && isMove()">
             <MoveView
               :event="event"
-              :positionsUriLabels="positionsUriLabels"
-              :positionsUriPaths="positionsUriPaths"
+              :uriLinks="uriLinks"
             />
           </div>
           <div v-if="hasRelations(event)" class="card-body">
             <br>
             <p><b>{{ t('EventModalView.specific-properties') }} ({{ event.rdf_type_name }})</b></p>
             <hr />
-            <div v-for="(relation, index) in event.relations" :key="index">
-              <UriView
-                :uri="relation.value"
-                :value="specificPropertiesLabels[relation.value] || relation.value"
-                :title="getPropertyName(relation.property)"
-                :to="specificPropertiesPaths[relation.value] ? { path: specificPropertiesPaths[relation.value] } : null"
-                customClass="specificProperties"
+            <template v-for="[property, values] in valuesByProperty" :key="property">
+              <UriListView
+                v-if="objectPropertyUris.has(property)"
+                :label="eventPropertyByUri.get(property).name"
+                :list="getLinks(values)"
               />
-            </div>
+              <div v-else class="static-field">
+                <span class="field-view-title">{{ eventPropertyByUri.get(property)?.name ?? property }}</span>
+                <span class="static-field-line">
+                  <template v-for="(value, index) in values" :key="index">
+                    <component
+                      v-if="eventPropertyByUri.get(property)?.view_component"
+                      :is="eventPropertyByUri.get(property).view_component"
+                      :value="value"
+                    />
+                    <template v-else>{{ value }}</template>
+                    <span v-if="index + 1 < values.length">, </span>
+                  </template>
+                </span>
+              </div>
+            </template>
           </div>
           <br>
 
@@ -68,11 +79,12 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive, computed, nextTick, inject } from 'vue';
+import { ref, reactive, computed, inject } from 'vue';
 import { useStore } from 'vuex';
-import { EventDetailsDTO, MoveDetailsDTO } from 'opensilex-core/index';
-import { VueJsOntologyExtensionService, VueRDFTypeDTO } from '../../../lib';
-import { OntologyService } from 'opensilex-core/api/ontology.service';
+import type { EventDetailsDTO, MoveDetailsDTO } from 'opensilex-core/index';
+import type HttpResponse from 'opensilex-core/HttpResponse';
+import type { OpenSilexResponse } from 'opensilex-core/HttpResponse';
+import type { VueJsOntologyExtensionService, VueRDFTypePropertyDTO } from '../../../lib';
 import OpenSilexVuePlugin from '../../../models/OpenSilexVuePlugin';
 import { useI18n } from 'vue-i18n'
 import UriView from "@/components/common/views/UriView.vue";
@@ -80,6 +92,8 @@ import TextView from "@/components/common/views/TextView.vue";
 import TypeView from "@/components/common/views/TypeView.vue";
 import StringView from "@/components/common/views/StringView.vue";
 import UriLink from "@/components/common/views/UriLink.vue";
+import UriListView, { type UriLinkDescription } from "@/components/common/views/UriListView.vue";
+import useUriLinks from "@/composables/useUriLinks";
 import MoveView from "@/components/events/view/MoveView.vue";
 import DocumentTabList from "@/components/documents/DocumentTabList.vue";
 
@@ -95,19 +109,26 @@ const store = useStore();
 const { t } = useI18n()
 const $opensilex = inject<OpenSilexVuePlugin>("$opensilex")!;
 const $vueJsOntologyService = $opensilex.getService("opensilex.VueJsOntologyExtensionService") as VueJsOntologyExtensionService;
-const ontologyService = $opensilex.getService("opensilex.OntologyService") as OntologyService;
+/** uriLinks contains the links of the targets, of the relations and of the locations of the event */
+const { uriLinks, loadUriLinks } = useUriLinks();
 
-const uriLabels = reactive<{ [key: string]: string }>({});
-const uriPaths = reactive<{ [key: string]: string }>({});
-const specificPropertiesLabels = reactive<{ [key: string]: string }>({});
-const specificPropertiesPaths = reactive<{ [key: string]: string }>({});
-const positionsUriLabels = reactive<{ [key: string]: string }>({});
-const positionsUriPaths = reactive<{ [key: string]: string }>({});
 const event = ref<EventDetailsDTO | null>(null);
-const type = ref<string | undefined>(undefined);
-const eventPropertyByUri = reactive<Map<string, VueRDFTypeDTO>>(new Map());
+/** Properties specific to the type of the event, by short URI */
+const eventPropertyByUri = reactive<Map<string, VueRDFTypePropertyDTO>>(new Map());
+/** Short URIs of the properties of `eventPropertyByUri` whose values are objects */
+const objectPropertyUris = reactive<Set<string>>(new Set());
 
 const credentials = computed(() => store.state.credentials);
+
+/** Values of the relations of the event, by short URI of their property, to display them on a single line */
+const valuesByProperty = computed(() => {
+  const map = new Map<string, string[]>();
+  event.value?.relations?.forEach(relation => {
+    const property = $opensilex.getShortUri(relation.property);
+    map.set(property, [...(map.get(property) ?? []), relation.value]);
+  });
+  return map;
+});
 
 function formatDate(date: string) {
   return new Date(date).toLocaleString();
@@ -128,70 +149,46 @@ function displayPublisher(publisher: any) {
     : publisher.uri;
 }
 
-function getPropertyName(propertyUri: string) {
-  return propertyUri ? eventPropertyByUri.get(propertyUri)?.name : undefined;
-}
-
-async function show(getEventPromiseHttpResult: any) {
-  const ev: EventDetailsDTO = getEventPromiseHttpResult.response.result;
-
-  if (ev.targets?.length) {
-    const [targetLabels, targetTypes] = await Promise.all([
-      ontologyService.getURILabelsList(ev.targets),
-      ontologyService.getURITypes(ev.targets),
-    ]);
-    targetLabels.response.result.forEach(el => uriLabels[el.uri] = el.name);
-    targetTypes.response.result.forEach(el => {
-      uriPaths[el.uri] = $opensilex.getTargetPath(el.uri, null, $opensilex.getPathFromUriTypes(el.rdf_types));
-    });
-  }
-
-  if (ev.relations?.length) {
-    const relationURIs = ev.relations.map(r => r.value);
-    const [labels, types] = await Promise.all([
-      ontologyService.getURILabelsList(relationURIs),
-      ontologyService.getURITypes(relationURIs),
-    ]);
-    labels.response.result.forEach(el => specificPropertiesLabels[el.uri] = el.name);
-    types.response.result.forEach(el => {
-      specificPropertiesPaths[el.uri] = $opensilex.getTargetPath(el.uri, null, $opensilex.getPathFromUriTypes(el.rdf_types));
-    });
-  }
-
-  if (isMove(ev) && (ev as MoveDetailsDTO).targets_positions) {
-    const targetUris = (ev as MoveDetailsDTO).targets_positions.map(p => p.target);
-    try {
-      const [labelsRes, typesRes] = await Promise.all([
-        ontologyService.getURILabelsList(targetUris),
-        ontologyService.getURITypes(targetUris),
-      ]);
-      labelsRes.response.result.forEach(el => positionsUriLabels[el.uri] = el.name);
-      typesRes.response.result.forEach(el => positionsUriPaths[el.uri] =
-        $opensilex.getTargetPath(el.uri, null, $opensilex.getPathFromUriTypes(el.rdf_types))
-      );
-    } catch (error) {
-      console.error("Error processing move positions:", error);
-    }
-  }
-
+async function show(getEventPromiseHttpResult: HttpResponse<OpenSilexResponse<EventDetailsDTO>>) {
+  const ev = getEventPromiseHttpResult.response.result;
   event.value = ev;
-  type.value = ev.rdf_type;
-
-  buildPropertyMap();
-  await nextTick();
-  buildPropertyMap();
   isVisible.value = true;
+
+  await loadEventProperties(ev.rdf_type);
+
+  // Another event may have been opened while the properties were loading: it loads its own links
+  if (event.value.uri === ev.uri) {
+    const location = (ev as MoveDetailsDTO).location;
+    loadUriLinks([
+      ...(ev.targets ?? []),
+      ...[...objectPropertyUris].flatMap(property => valuesByProperty.value.get(property) ?? []),
+      ...[location?.from, location?.to].filter(Boolean)
+    ]);
+  }
 }
 
-function buildPropertyMap() {
-  if (!type.value || $opensilex.Oeev.checkURIs(type.value, $opensilex.Oeev.EVENT_TYPE_URI)) return;
-  $vueJsOntologyService.getRDFTypeProperties(type.value, $opensilex.Oeev.EVENT_TYPE_URI)
-    .then(http => {
-      eventPropertyByUri.clear();
-      http.response.result.data_properties.forEach(p => eventPropertyByUri.set(p.uri, p));
-      http.response.result.object_properties.forEach(p => eventPropertyByUri.set(p.uri, p));
-    })
-    .catch($opensilex.errorHandler);
+/**
+ * Fills `eventPropertyByUri` and `objectPropertyUris` with the properties specific to a type of event.
+ */
+async function loadEventProperties(type: string) {
+  eventPropertyByUri.clear();
+  objectPropertyUris.clear();
+  if (!type || $opensilex.Oeev.checkURIs(type, $opensilex.Oeev.EVENT_TYPE_URI)) return;
+  try {
+    const http = await $vueJsOntologyService.getRDFTypeProperties(type, $opensilex.Oeev.EVENT_TYPE_URI);
+    const {data_properties, object_properties} = http.response.result;
+    [...data_properties, ...object_properties].forEach(p => eventPropertyByUri.set($opensilex.getShortUri(p.uri), p));
+    object_properties.forEach(p => objectPropertyUris.add($opensilex.getShortUri(p.uri)));
+  } catch (error) {
+    $opensilex.errorHandler(error);
+  }
+}
+
+/**
+ * Returns the links of the given URIs, without the ones that are not loaded yet.
+ */
+function getLinks(uris: string[]): UriLinkDescription[] {
+  return uris.map(uri => uriLinks.value.get(uri)).filter(link => link !== undefined);
 }
 
 function hide() {

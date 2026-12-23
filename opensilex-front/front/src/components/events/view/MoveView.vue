@@ -7,14 +7,14 @@
     </p>
     <hr>
 
-    <StringView
-      :label="t('MoveView.from')"
-      :value="fromLabel"
+    <UriListView
+      label="component.experiment.moveView.from"
+      :list="getLinks([event.location?.from])"
     />
 
-    <StringView
-      :label="t('component.experiment.moveView.to')"
-      :value="toLabel"
+    <UriListView
+      label="component.experiment.moveView.to"
+      :list="getLinks([event.location?.to])"
     />
 
     <div v-if="hasPosition">
@@ -27,9 +27,7 @@
 
       <PositionView
         :positionObject="positionObjectFromLocation"
-        :targetUris="event.targets"
-        :targetLabelsByUri="targetLabelsByUri"
-        :targetUriPathsByUri="targetUriPathsByUri"
+        :targets="getLinks(event.targets)"
       />
     </div>
   </div>
@@ -41,32 +39,26 @@ import { useI18n } from 'vue-i18n'
 
 import type { MoveDetailsDTO } from 'opensilex-core/index'
 import type { PositionFormObject } from '../../positions/view/PositionView.vue'
-import StringView from "@/components/common/views/StringView.vue";
+import UriListView, { type UriLinkDescription } from "@/components/common/views/UriListView.vue";
 import PositionView from "@/components/positions/list/view/PositionView.vue";
 
 const props = withDefaults(defineProps<{
   event?: MoveDetailsDTO
-  targetLabelsByUri?: Record<string, string>
-  targetUriPathsByUri?: Record<string, string>
-  facilitiesUriLabels?: Record<string, string>
+  /** Links of the targets and of the locations of the move, by URI. See useUriLinks */
+  uriLinks?: Map<string, UriLinkDescription>
 }>(), {
   event: undefined,
-  targetLabelsByUri: () => ({}),
-  targetUriPathsByUri: () => ({}),
-  facilitiesUriLabels: () => ({})
+  uriLinks: () => new Map()
 })
 
 const { t } = useI18n()
 
-const fromLabel = computed(() => {
-  const from = props.event?.location?.from
-  return from ? props.facilitiesUriLabels[from] ?? from : ''
-})
-
-const toLabel = computed(() => {
-  const to = props.event?.location?.to
-  return to ? props.facilitiesUriLabels[to] ?? to : ''
-})
+/**
+ * Returns the links of the given URIs, without the ones that are not loaded yet.
+ */
+function getLinks(uris: string[] = []): UriLinkDescription[] {
+  return uris.map((uri) => props.uriLinks.get(uri)).filter((link) => link !== undefined)
+}
 
 const hasPosition = computed(() => {
   const location = props.event?.location

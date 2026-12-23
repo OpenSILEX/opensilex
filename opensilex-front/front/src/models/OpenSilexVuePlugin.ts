@@ -142,9 +142,6 @@ export default class OpenSilexVuePlugin {
      * @return if no type matches: return an empty string. Otherwise, return the path for the matching type.
      */
     getPathFromUriTypes(types) {
-        console.log("getPathFromUriTypes")
-        console.log("types : ", types)
-        console.log("routes : ", this.config)
         let path = "";
         types.forEach(type => {
             // let route = this.config.routes.find(route => route.rdfType == type)

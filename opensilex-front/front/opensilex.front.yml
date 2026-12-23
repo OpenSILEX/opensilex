@@ -306,9 +306,11 @@ menu:
 routes:
   - path: /organization/details/:uri
     component: opensilex-OrganizationDetailView
+    rdfType: http://xmlns.com/foaf/0.1/Organization
     icon: bi#bi-globe
   - path: /organization/site/details/:uri
     component: opensilex-SiteDetailView
+    rdfType: http://www.w3.org/ns/org#Site
   # The details tab keeps its own top level route (the rdfType lookup only reads top level paths), whose single
   - path: /experiment/details/:uri
     component: opensilex-ExperimentView
@@ -403,6 +405,7 @@ routes:
 
   - path: /project/details/:uri
     component: opensilex-ProjectDetails
+    rdfType: vocabulary:Project
   - path: /project/documents/:uri
     component: opensilex-ProjectDetails
   - path: /project/annotations/:uri
@@ -439,6 +442,7 @@ routes:
 
   - path: /document/details/:uri
     component: opensilex-DocumentDetails
+    rdfType: vocabulary:Document
     credentials: [ ]
   - path: /device/details/:uri
     component: opensilex-DeviceDetails
@@ -500,6 +504,7 @@ routes:
     credentials: [ ]
   - path: /provenances/details/:uri
     component: opensilex-ProvenanceDetailsPage
+    rdfType: vocabulary:Provenance
     credentials: [ ]
   - path: /provenances/annotations/:uri
     component: opensilex-ProvenanceDetailsPage

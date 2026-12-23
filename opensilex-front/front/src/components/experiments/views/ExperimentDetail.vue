@@ -362,7 +362,6 @@ function loadGroups() {
   }
 }
 
-//TODO MAX mention in the MR that we removed the record_author code, as it was not present as a field in the backend
 function loadPersons() {
   let service: SecurityService = opensilex.getService(
       "opensilex.SecurityService"

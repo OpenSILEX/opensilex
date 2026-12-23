@@ -29,7 +29,8 @@
       </nav>
     </PageActions>
 
-    <PageContent v-slot>
+    <!-- The key recreates the current tab when the page is reused for another facility -->
+    <PageContent v-slot :key="uri">
 
         <FacilityDetails
           v-if="currentTab === 'details'"
@@ -69,7 +70,7 @@
 <script setup lang="ts">
 
 
-  import {ref, computed, inject, onMounted} from "vue";
+  import {ref, computed, inject, onMounted, watch} from "vue";
   import {OrganizationsService, FacilityGetDTO} from "opensilex-core/index";
   import HttpResponse, {OpenSilexResponse} from "opensilex-core/HttpResponse";
   import OpenSilexVuePlugin from "../../models/OpenSilexVuePlugin";
@@ -120,6 +121,24 @@
 
   //#region: Hooks
   onMounted(() => {
+    loadHeader();
+  });
+
+  // Vue reuses this page when a link leads from a facility to another
+  watch(() => $route.params.uri, () => {
+    // The URL also changes when leaving this page, just before it is destroyed
+    if ($route.path.startsWith('/facility/')) {
+      loadHeader();
+    }
+  });
+  //#endregion
+
+  //#region: Functions
+  /**
+   * Updates the title of the page and the counts of the tabs, for the facility of the URL.
+   */
+  function loadHeader() {
+    tabCounts.value = {};
     if (uri.value) {
       service
         .getFacility(uri.value)
@@ -134,10 +153,8 @@
     loadTabCount('annotations', annotationsService.countAnnotations(uri.value));
     loadTabCount('document', documentsService.countDocuments(uri.value));
     loadTabCount('positions', locationsService.countLocations(uri.value));
-  });
-  //#endregion
+  }
 
-  //#region: Functions
   async function loadTabCount(tabKey: string, countRequest: Promise<HttpResponse<OpenSilexResponse<number>>>) {
     try {
       const http = await countRequest;

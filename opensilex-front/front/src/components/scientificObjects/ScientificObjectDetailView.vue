@@ -32,7 +32,7 @@ import { ScientificObjectDetailByExperimentsDTO } from 'opensilex-core/index';
 import {ExperimentsService} from "opensilex-core/api/experiments.service";
 import {ScientificObjectDetailDTO} from "opensilex-core/model/scientificObjectDetailDTO";
 import {ExperimentGetDTO} from "opensilex-core/model/experimentGetDTO";
-import {computed, inject, onMounted, ref} from "vue";
+import {computed, inject, onMounted, ref, watch} from "vue";
 import {useRoute, useRouter} from "vue-router";
 import PageHeader from "@/components/layout/PageHeader.vue";
 
@@ -55,6 +55,25 @@ const experiment = ref<string>(null);
 onMounted(() => {
   refresh();
 })
+
+/**
+ * Empties the displayed object, then loads the one of the new URL. Vue reuses this page when a link leads from a
+ * scientific object to another. Emptying `selected` destroys the tabs, so that they start again with the new object.
+ */
+watch(
+  // One getter per value: a single getter returning an array would also react to a change of tab
+  [() => $route.params.uri, () => $route.params.experiment || null],
+  () => {
+    // The URL also changes when leaving this page, just before it is destroyed
+    if (!$route.path.startsWith('/scientific-objects/details/')) {
+      return;
+    }
+    selected.value = null;
+    objectByContext.value = [];
+    experiment.value = null;
+    refresh();
+  }
+)
 //#endregion
 
 //#region Event handlers
@@ -101,6 +120,8 @@ function refresh() {
  * Fills the selected and objectByContext ref values from an OS URI and an XP URI
  * Does this by calling the getScientificObjectDetail and getExperiment webservices and by placing the result in the badly named
  * ScientificObjectDetailByExperimentsDTO , which is basically an OS DTO but with a singular experiment URI and experiment name.
+ *
+ * A relation can lead to an object that is not in the experiment: the page is then redirected to the global view of the object.
  */
 function getObjectFromExperiment(objectUri: string, experimentUri: string){
 
@@ -124,7 +145,15 @@ function getObjectFromExperiment(objectUri: string, experimentUri: string){
     selected.value = objectByXpDto;
     objectByContext.value.push(objectByXpDto);
 
-  })).catch($opensilex.errorHandler);
+  })).catch((error) => {
+    // The second condition avoids redirecting a user who has already left this page
+    if (error.status === 404 && decodeURIComponent($route.params.experiment as string) === experimentUri) {
+      // A path and not a route name: with a name, vue-router would keep the experiment of the current URL
+      $router.replace('/scientific-objects/details/' + encodeURIComponent(objectUri));
+    } else {
+      $opensilex.errorHandler(error);
+    }
+  });
 }
 
 /**

@@ -815,7 +815,6 @@
             "alias": "Alias",
             "technicalSupervisors": "Technical supervisors",
             "scientificSupervisors": "Scientific supervisors",
-            "record_author": "Declared by",
             "organizations": "Organizations",
             "facilities": "Facilities",
             "filter-label-placeholder": "Enter a name",

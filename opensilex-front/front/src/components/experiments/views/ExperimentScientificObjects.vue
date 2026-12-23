@@ -350,7 +350,8 @@ function defaultFilters(): ScientificObjectFilters {
   }
 }
 
-const uri = ref<string>('')
+// Set before the mount: the tree is mounted first, and without an experiment it would load the objects of all of them
+const uri = ref<string>(decodeURIComponent(route.params.uri as string))
 const searchFiltersToggle = ref<boolean>(true)
 const refreshKey = ref<number>(0)
 const filters = ref<ScientificObjectFilters>(defaultFilters())
@@ -518,9 +519,6 @@ const currentDetailTabListeners = computed(() => {
 let langUnwatcher: (() => void) | undefined
 
 onMounted(() => {
-  uri.value = decodeURIComponent(route.params.uri as string);
-  refresh();
-
   langUnwatcher = store.watch(
       () => store.getters.language,
       () => {

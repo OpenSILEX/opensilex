@@ -164,13 +164,6 @@
                 label="component.experiment.technicalSupervisors"
                 :list="technicalSupervisorsList"
             ></ContactsList>
-            <UriView
-                title="component.experiment.record_author"
-                v-if="recordAuthor"
-                :uri="recordAuthor.uri"
-                :value="recordAuthor.linked_person ? recordAuthor.person_first_name + ' ' + recordAuthor.person_last_name : recordAuthor.email"
-            >
-            </UriView>
           </template>
         </OCard>
       </div>
@@ -188,7 +181,7 @@ import {
   SpeciesDTO,
   SpeciesService
 } from "opensilex-core/index";
-import {AccountGetDTO, GroupDTO, SecurityService} from "opensilex-security/index";
+import {GroupDTO, SecurityService} from "opensilex-security/index";
 import HttpResponse, {OpenSilexResponse} from "opensilex-core/HttpResponse";
 import DTOConverter from "../../../models/DTOConverter";
 import {PersonDTO} from "opensilex-security/index";
@@ -199,7 +192,7 @@ import StringView from "@/components/common/views/StringView.vue";
 import UriView from "@/components/common/views/UriView.vue";
 import TextView from "@/components/common/views/TextView.vue";
 import MetadataView from "@/components/common/views/MetadataView.vue";
-import UriListView from "@/components/common/views/UriListView.vue";
+import UriListView, {type UriLinkDescription} from "@/components/common/views/UriListView.vue";
 import ContactsList from "@/components/persons/ContactsList.vue";
 import OpenSilexVuePlugin from "@/models/OpenSilexVuePlugin";
 import {useI18n} from "vue-i18n";
@@ -211,28 +204,28 @@ import {FactorGetDTO} from "opensilex-core/model/factorGetDTO";
 import DeleteButton from "@/components/common/buttons/DeleteButton.vue";
 import EditButton from "@/components/common/buttons/EditButton.vue";
 import {NButtonGroup} from "naive-ui";
+import type {OpenSilexStore} from "@/models/Store";
 
 //#region Private
 const opensilex = inject<OpenSilexVuePlugin>('$opensilex')
 const {t} = useI18n()
 const router = useRouter()
 const route = useRoute()
-const store = useStore()
+const store = useStore() as OpenSilexStore
 const uri = ref<string>()
 const period = ref<string>()
 const experimentForm = useTemplateRef<InstanceType<typeof ExperimentForm>>('experimentForm')
-const experiment = ref<any>()
+const experiment = ref<ExperimentGetDTO>()
 let experimentService = opensilex.getService<ExperimentsService>("opensilex.ExperimentsService")
 
-const speciesList = ref<any[]>([]);
-const factorsList = ref<any[]>([]);
-const groupsList = ref<any[]>([]);
-const projectsList = ref<any[]>([]);
+const speciesList = ref<UriLinkDescription[]>([]);
+const factorsList = ref<UriLinkDescription[]>([]);
+const groupsList = ref<UriLinkDescription[]>([]);
+const projectsList = ref<UriLinkDescription[]>([]);
 const scientificSupervisorsList = ref<PersonDTO[]>([]);
 const technicalSupervisorsList = ref<PersonDTO[]>([]);
-const organizationsList = ref<any[]>([]);
+const organizationsList = ref<UriLinkDescription[]>([]);
 
-const recordAuthor = ref<AccountGetDTO | null>(null)
 const routeArr = ref<string[]>(route.path.split("/"))
 
 onMounted(() => {
@@ -248,19 +241,17 @@ const displayedFundingUris = computed<string[]>(() => {
   return [...(experiment.value?.funding ?? [])].sort().slice(0, 3);
 })
 
-const organizationsListURIs = computed(() => {
-  let orgaUris = [];
-  for (let orga of organizationsList.value) {
-    orga.to = {
+const organizationsListURIs = computed<UriLinkDescription[]>(() => {
+  return organizationsList.value.map((orga) => ({
+    ...orga,
+    to: {
       path: "/organization/details/" + encodeURIComponent(orga.uri),
-    };
-    orgaUris.push(orga);
-  }
-  return orgaUris;
+    },
+  }));
 })
 
-const facilityListUris = computed(() => {
-  return experiment.value.facilities.map((facility: { uri: string | number | boolean; name: any; }) => {
+const facilityListUris = computed<UriLinkDescription[]>(() => {
+  return experiment.value.facilities.map((facility) => {
     return {
       uri: facility.uri,
       value: facility.name,
@@ -282,7 +273,7 @@ const credentials = computed(() => {
 //#region methods
 function created() {
   experimentService = opensilex.getService("opensilex.ExperimentsService");
-  uri.value = decodeURIComponent(route.params.uri as string) as any;
+  uri.value = decodeURIComponent(route.params.uri as string);
   localStorage.setItem("tabPath", routeArr.value[2]);
   localStorage.setItem("tabPage", "1");
   loadExperiment();
@@ -342,7 +333,7 @@ function loadOrganizations() {
       experiment.value.organisations &&
       experiment.value.organisations.length > 0
   ) {
-    experiment.value.organisations.forEach((organisation: { uri: any; name: any; }) => {
+    experiment.value.organisations.forEach((organisation) => {
       organizationsList.value.push({
         uri: organisation.uri,
         value: organisation.name,
@@ -371,6 +362,7 @@ function loadGroups() {
   }
 }
 
+//TODO MAX mention in the MR that we removed the record_author code, as it was not present as a field in the backend
 function loadPersons() {
   let service: SecurityService = opensilex.getService(
       "opensilex.SecurityService"
@@ -399,15 +391,6 @@ function loadPersons() {
         })
         .catch(opensilex.errorHandler);
   }
-  if (experiment.value.record_author &&
-      experiment.value.record_author.length > 0) {
-    service
-        .getAccount(experiment.value.record_author)
-        .then(accountResponse => {
-          recordAuthor.value = accountResponse.response.result;
-        })
-        .catch(opensilex.errorHandler);
-  }
 }
 
 function loadSpecies() {
@@ -419,17 +402,18 @@ function loadSpecies() {
     service
         .getAllSpecies()
         .then((http: HttpResponse<OpenSilexResponse<Array<SpeciesDTO>>>) => {
+          const matchingSpecies: SpeciesDTO[] = [];
           for (let i = 0; i < http.response.result.length; i++) {
             if (
                 experiment.value.species.find(
-                    (species: any) => opensilex.compareUris(species, http.response.result[i].uri)
+                    (species) => opensilex.compareUris(species, http.response.result[i].uri)
                 )
             ) {
-              speciesList.value.push(http.response.result[i]);
+              matchingSpecies.push(http.response.result[i]);
             }
           }
 
-          speciesList.value = speciesList.value.map((item) => {
+          speciesList.value = matchingSpecies.map((item) => {
             return {
               uri: item.uri,
               value: item.name,
@@ -460,17 +444,18 @@ function loadFactors() {
             0 // pageSize
         )
         .then((http: HttpResponse<OpenSilexResponse<Array<FactorGetDTO>>>) => {
+          const matchingFactors: FactorGetDTO[] = [];
           for (let i = 0; i < http.response.result.length; i++) {
             if (
                 experiment.value.factors.find(
                     (factors) => factors == http.response.result[i].uri
                 )
             ) {
-              factorsList.value.push(http.response.result[i]);
+              matchingFactors.push(http.response.result[i]);
             }
           }
 
-          factorsList.value = factorsList.value.map((item) => {
+          factorsList.value = matchingFactors.map((item) => {
             return {
               uri: item.uri,
               value: item.name,
@@ -494,7 +479,7 @@ function loadProjects() {
   );
   projectsList.value = [];
   if (experiment.value.projects) {
-    experiment.value.projects.forEach((project: { uri: string | number | boolean; name: any; }) => {
+    experiment.value.projects.forEach((project) => {
       projectsList.value.push({
         uri: project.uri,
         value: project.name,
@@ -506,7 +491,7 @@ function loadProjects() {
   }
 }
 
-function isEnded(experiment: { end_date: string | number | Date; }) {
+function isEnded(experiment: ExperimentGetDTO) {
   if (experiment.end_date) {
     return new Date(experiment.end_date).getTime() < new Date().getTime();
   }

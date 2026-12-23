@@ -41,6 +41,9 @@ const props = defineProps<{
 
 const internalValue = defineModel<string>("value");
 
+/**
+ * Loads the facilities that can be selected. They are returned as is: FormSelector converts them into options itself.
+ */
 function loadFacilities() {
   if (props.context?.experimentURI) {
     return opensilex
@@ -49,10 +52,7 @@ function loadFacilities() {
             props.context.experimentURI
         )
         .then(http => {
-          return http.response.result.map(facility => ({
-            id: facility.uri,
-            label: facility.name
-          }));
+          return http.response.result;
         });
   }
 
@@ -61,10 +61,7 @@ function loadFacilities() {
         ?.getService<OrganizationsService>("opensilex.OrganizationsService")
         .getOrganization(props.context.organizationURI)
         .then(http => {
-          return http.response.result.facilities.map(facility => ({
-            id: facility.uri,
-            label: facility.name
-          }));
+          return http.response.result.facilities;
         });
   }
 
@@ -72,10 +69,7 @@ function loadFacilities() {
       ?.getService<OrganizationsService>("opensilex.OrganizationsService")
       .getAllFacilities()
       .then(http => {
-        return http.response.result.map(facility => ({
-          id: facility.uri,
-          label: facility.name || facility.uri
-        }));
+        return http.response.result;
       });
 }
 </script>

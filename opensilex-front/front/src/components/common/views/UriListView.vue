@@ -31,7 +31,7 @@ export interface UriLinkDescription {
   uri: string
   value: string
   url?: string
-  to: UriLinkDestination
+  to?: UriLinkDestination
 }
 
 const props = withDefaults(defineProps<{

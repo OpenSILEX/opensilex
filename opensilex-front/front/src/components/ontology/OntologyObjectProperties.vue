@@ -1,29 +1,36 @@
 <template>
   <div>
     <div>
-      <div v-for="[key, property] in propertyMap" :key="key" class="static-field">
+      <template v-for="[key, property] in propertyMap" :key="key">
+        <UriListView
+          v-if="property.displayedAsLinks"
+          :label="property.detail.name"
+          :list="getLinks(property)"
+        ></UriListView>
+        <div v-else class="static-field">
             <span class="field-view-title" :class="{'multiple-values': property.detail.is_list}">
                 {{ property.detail.name }}
             </span>
-        <ul v-if="property.detail.is_list">
-          <li
-            v-for="(relation, index) in property.values"
-            :key="index"
-          >
-            <component
-              :is="property.detail.view_component"
-              :value="relation.value"
-              v-bind="additionalFieldProps"
-            ></component>
-          </li>
-        </ul>
-        <component
-          v-else
-          :is="property.detail.view_component"
-          :value="property.values[0].value"
-          v-bind="additionalFieldProps"
-        ></component>
-      </div>
+          <ul v-if="property.detail.is_list">
+            <li
+              v-for="(relation, index) in property.values"
+              :key="index"
+            >
+              <component
+                :is="property.detail.view_component"
+                :value="relation.value"
+                v-bind="additionalFieldProps"
+              ></component>
+            </li>
+          </ul>
+          <component
+            v-else
+            :is="property.detail.view_component"
+            :value="property.values[0].value"
+            v-bind="additionalFieldProps"
+          ></component>
+        </div>
+      </template>
     </div>
     <div v-if="showIncoming && incomingPropertyMap.size > 0">
       <div
@@ -49,11 +56,10 @@
               v-for="(relation, index) in property.values"
               :key="key + index"
             >
-              <component
-                :is="property.detail.view_component"
-                :value="relation.value"
-                v-bind="additionalFieldProps"
-              ></component>
+              <UriLink
+                v-if="uriLinks.has(relation.value)"
+                v-bind="uriLinks.get(relation.value)"
+              ></UriLink>
               <span class="inline-property">
                                 {{ property.detail.name }}
                             </span>
@@ -76,16 +82,22 @@ import {VueJsOntologyExtensionService, VueRDFTypeDTO, VueRDFTypePropertyDTO} fro
 import {NamedResourceDTO, RDFObjectRelationDTO} from "../../../../../opensilex-core/front/src/lib";
 import {inject, ref, watch} from "vue";
 import {useI18n} from "vue-i18n";
+import UriListView, {type UriLinkDescription} from "@/components/common/views/UriListView.vue";
+import UriLink from "@/components/common/views/UriLink.vue";
+import useUriLinks from "@/composables/useUriLinks";
 
 export interface PropertyDetail {
   detail: VueRDFTypePropertyDTO,
-  values: Array<RDFObjectRelationDTO>
+  values: Array<RDFObjectRelationDTO>,
+  /** True if the values are objects displayed as links on a single line, instead of with the view_component*/
+  displayedAsLinks: boolean
 }
 
 //#region Constants & Services
 const $opensilex = inject<OpenSilexVuePlugin>('$opensilex')!;
 const $vueOntologyService: VueJsOntologyExtensionService = $opensilex.getService<VueJsOntologyExtensionService>("opensilex.VueJsOntologyExtensionService");
 const { t } = useI18n();
+const { loadUriLinks } = useUriLinks();
 //#endregion
 
 //#region Props
@@ -119,6 +131,8 @@ const props = withDefaults(
 //#region Reactive data
 const propertyMap = ref<Map<string, PropertyDetail>>(new Map<string, PropertyDetail>());
 const incomingPropertyMap = ref<Map<string, PropertyDetail>>(new Map<string, PropertyDetail>());
+/** The links of the incoming relations, and of the values of the properties displayed as links, by URI*/
+const uriLinks = ref<Map<string, UriLinkDescription>>(new Map<string, UriLinkDescription>());
 const incomingPropertiesOpen = ref<boolean>(false);
 //#endregion
 
@@ -141,6 +155,18 @@ watch(
     // replaced while the type model was loading.
     propertyMap.value = buildPropertyMap(typeModel, relations, false, props.ignoredProperties);
     incomingPropertyMap.value = buildPropertyMap(typeModel, relations, true, props.ignoredProperties);
+
+    // The value of an incoming relation is always an object, whatever the property
+    const linkedUris = [
+      ...[...propertyMap.value.values()].filter(property => property.displayedAsLinks),
+      ...(props.showIncoming ? incomingPropertyMap.value.values() : [])
+    ].flatMap(property => property.values.map(relation => relation.value));
+    const links = await loadUriLinks(linkedUris, props.additionalFieldProps.experiment);
+
+    // The relations may have been replaced while the links were loading: the newer run sets its own links.
+    if (relations === props.relations) {
+      uriLinks.value = links;
+    }
   },
   {immediate: true}
 );
@@ -169,12 +195,36 @@ function buildPropertyMap(typeModel: VueRDFTypeDTO, relations: Array<RDFObjectRe
       if (!map.has(relation.property)) {
         map.set(relation.property, {
           detail: propertyDefinitions.find(definition => $opensilex.compareUris(definition.uri, relation.property)),
-          values: []
+          values: [],
+          displayedAsLinks: isDisplayedAsLinks(typeModel, relation.property)
         });
       }
       map.get(relation.property).values.push(relation);
     });
   return map;
+}
+
+/**
+ * Tells if the values of a property are displayed as links: it must be an object property, as the values of data
+ * properties are texts, numbers, dates... Factor levels keep their own view component, because their label and
+ * their path both come from their parent factor.
+ *
+ * @param typeModel the type model declaring the property
+ * @param propertyUri the property to check
+ */
+function isDisplayedAsLinks(typeModel: VueRDFTypeDTO, propertyUri: string): boolean {
+  const objectProperty = typeModel.object_properties.find(definition => $opensilex.compareUris(definition.uri, propertyUri));
+  return !!objectProperty?.target_property
+    && !$opensilex.compareUris(objectProperty.target_property, $opensilex.Oeso.FACTOR_LEVEL_URI);
+}
+
+/**
+ * Returns the links of the values of a property. The values whose link is not loaded yet are left out.
+ */
+function getLinks(property: PropertyDetail): UriLinkDescription[] {
+  return property.values
+    .map(relation => uriLinks.value.get(relation.value))
+    .filter(link => link !== undefined);
 }
 //#endregion
 

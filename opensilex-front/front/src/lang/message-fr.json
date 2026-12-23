@@ -132,6 +132,9 @@
             "no-results": "Aucun résultat",
             "show-details": "Afficher les détails",
             "hide-details": "Masquer les détails",
+            "attributes-display": {
+                "card-label": "Attributs supplémentaires"
+            },
             "attributes-filter": {
                 "attribute": "Nom de l'attribut",
                 "attribute-placeholder": "Sélectionner un attribut",

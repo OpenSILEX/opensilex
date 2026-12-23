@@ -123,13 +123,6 @@
                         </ul>
                     </opensilex-StringView>
 
-                    <!-- <opensilex-StringView :label="t('Event.lastPosition')">
-                      <pre pre>{{ lastPosition }}</pre>
-                      <br>
-                      <span> position </span>
-                      <pre>{{ JSON.stringify(lastPosition, null, 2) }}</pre>
-                    </opensilex-StringView> -->
-
                     <!-- Relations -->
                     <OntologyObjectProperties
                         v-if="device.rdf_type"
@@ -140,7 +133,7 @@
                         :showIncoming="false"
                     />
 
-                    <opensilex-MetadataView
+                    <MetadataView
                         v-if="device.publisher && device.publisher.uri"
                         :publisher="device.publisher"
                         :publicationDate="device.publication_date"
@@ -182,13 +175,13 @@
               </OCard>
             </div>
 
-            <!-- Informations additionnelles  -->
+            <!-- Mongo Extra Attributes Display -->
             <div
               v-if="addInfo.length !== 0"
               class="col-12"
             >
               <OCard
-                :label="t('DeviceDescription.additionalInfo')"
+                :label="t('component.common.attributes-display.card-label')"
                 icon="bi-clipboard"
               >
                 <template #body>
@@ -242,6 +235,7 @@ import type { SecurityService, PersonDTO } from 'opensilex-security/index'
 import DeviceForm from "@/components/devices/form/DeviceForm.vue";
 import OCard from "opensilex-vue-library/components/common/OCard.vue";
 import OntologyObjectProperties from "@/components/ontology/OntologyObjectProperties.vue";
+import MetadataView from "@/components/common/views/MetadataView.vue";
 
 const store = useStore()
 const route = useRoute()
@@ -536,7 +530,6 @@ en:
     position: Position
     update: Update device
     delete: Delete device
-    additionalInfo: Metadata
     removal: Removal
     attribute: Attribute
     value: Value
@@ -563,7 +556,6 @@ fr:
     position: Position
     update: Modifier cet appareil
     delete: Supprimer cet appareil
-    additionalInfo: Métadonnées
     removal: Date de mise hors service
     attribute: Attribut
     value: Valeur

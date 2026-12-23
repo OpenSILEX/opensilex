@@ -1,23 +1,27 @@
 <template>
-  <FormSelector
-    v-model:selected="attribute"
-    label="component.common.attributes-filter.attribute"
-    helpMessage="component.common.attributes-filter.attribute-help"
-    :placeholder="t('component.common.attributes-filter.attribute-placeholder')"
-    :optionsLoadingMethod="loadAttributeOptions"
-    @enterKey="emit('handlingEnterKey')"
-  />
+  <div class="attributes-filter">
+    <div class="attributes-filter-title">{{ t('component.common.attributes-display.card-label') }}</div>
 
-  <!-- Disabled until an attribute is selected. Keyed on the attribute, so that the proposed values are reloaded when it changes -->
-  <FormSelector
-    :key="attribute"
-    :disabled="!attribute"
-    v-model:selected="value"
-    label="component.common.attributes-filter.value"
-    :placeholder="t('component.common.attributes-filter.value-placeholder')"
-    :searchMethod="searchValueOptions"
-    @enterKey="emit('handlingEnterKey')"
-  />
+    <FormSelector
+      v-model:selected="attribute"
+      label="component.common.attributes-filter.attribute"
+      helpMessage="component.common.attributes-filter.attribute-help"
+      :placeholder="t('component.common.attributes-filter.attribute-placeholder')"
+      :optionsLoadingMethod="loadAttributeOptions"
+      @enterKey="emit('handlingEnterKey')"
+    />
+
+    <!-- Disabled until an attribute is selected. Keyed on the attribute, so that the proposed values are reloaded when it changes -->
+    <FormSelector
+      :key="attribute"
+      :disabled="!attribute"
+      v-model:selected="value"
+      label="component.common.attributes-filter.value"
+      :placeholder="t('component.common.attributes-filter.value-placeholder')"
+      :searchMethod="searchValueOptions"
+      @enterKey="emit('handlingEnterKey')"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -88,3 +92,22 @@ async function searchValueOptions(query: string, page: number, pageSize: number)
 
 //#endregion
 </script>
+
+<style scoped lang="scss">
+.attributes-filter {
+  margin-bottom: 16px;
+  padding: 10px 14px 4px;
+  border: 1px dashed color-mix(in srgb, var(--main-color-theme) 40%, transparent);
+  border-radius: 16px;
+}
+
+.attributes-filter-title {
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+/* Naive UI reserves a line under each field for its validation message, which these fields never have */
+.attributes-filter :deep(.n-form-item-feedback-wrapper) {
+  min-height: 8px;
+}
+</style>

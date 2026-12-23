@@ -32,6 +32,7 @@ export interface UriLinkDescription {
   value: string
   url?: string
   to?: UriLinkDestination
+  noExternalLink?: boolean
 }
 
 const props = withDefaults(defineProps<{

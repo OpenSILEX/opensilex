@@ -97,7 +97,8 @@ export interface PropertyDetail {
 const $opensilex = inject<OpenSilexVuePlugin>('$opensilex')!;
 const $vueOntologyService: VueJsOntologyExtensionService = $opensilex.getService<VueJsOntologyExtensionService>("opensilex.VueJsOntologyExtensionService");
 const { t } = useI18n();
-const { loadUriLinks } = useUriLinks();
+/** uriLinks contains the links of the incoming relations, and of the values of the properties displayed as links*/
+const { uriLinks, loadUriLinks } = useUriLinks();
 //#endregion
 
 //#region Props
@@ -131,8 +132,6 @@ const props = withDefaults(
 //#region Reactive data
 const propertyMap = ref<Map<string, PropertyDetail>>(new Map<string, PropertyDetail>());
 const incomingPropertyMap = ref<Map<string, PropertyDetail>>(new Map<string, PropertyDetail>());
-/** The links of the incoming relations, and of the values of the properties displayed as links, by URI*/
-const uriLinks = ref<Map<string, UriLinkDescription>>(new Map<string, UriLinkDescription>());
 const incomingPropertiesOpen = ref<boolean>(false);
 //#endregion
 
@@ -161,11 +160,10 @@ watch(
       ...[...propertyMap.value.values()].filter(property => property.displayedAsLinks),
       ...(props.showIncoming ? incomingPropertyMap.value.values() : [])
     ].flatMap(property => property.values.map(relation => relation.value));
-    const links = await loadUriLinks(linkedUris, props.additionalFieldProps.experiment);
 
-    // The relations may have been replaced while the links were loading: the newer run sets its own links.
+    // If the relations have been replaced in the meantime, the newer run loads its own links.
     if (relations === props.relations) {
-      uriLinks.value = links;
+      loadUriLinks(linkedUris, props.additionalFieldProps.experiment);
     }
   },
   {immediate: true}
